@@ -7,7 +7,7 @@ import { weddingData } from "../../data/weddingData";
 
 // Detik ke berapa video mulai diulang (loop point).
 // Misal: jika video 10 detik dan kamu mau loop dari detik ke-2, isi 2.
-const VIDEO_LOOP_START_SECOND = 2;
+const VIDEO_LOOP_START_SECOND = 8.2;
 
 // Detik ke berapa UI muncul (kotak tamu + tombol buka undangan).
 // Misal: 5 = UI akan muncul setelah video berjalan 5 detik.
@@ -16,13 +16,13 @@ const UI_APPEAR_AT_SECOND = 5;
 // ============================================================================
 
 export default function OpeningModal({ guestName, onOpen }) {
-  const [isClosing, setIsClosing]   = useState(false);
-  const [showUI, setShowUI]         = useState(false);   // kontrol animasi muncul UI
-  const videoRef                    = useRef(null);
-  const timerRef                    = useRef(null);
+  const [isClosing, setIsClosing] = useState(false);
+  const [showUI, setShowUI] = useState(false); // kontrol animasi muncul UI
+  const videoRef = useRef(null);
+  const timerRef = useRef(null);
 
-  const { groom, bride }    = weddingData.couple;
-  const { dateFormatted }   = weddingData.events.akad;
+  const { groom, bride } = weddingData.couple;
+  const { dateFormatted } = weddingData.events.akad;
 
   // --------------------------------------------------------------------------
   // Pemutaran video & deteksi waktu
@@ -40,7 +40,7 @@ export default function OpeningModal({ guestName, onOpen }) {
       const t = video.currentTime;
 
       // Loop: saat video mendekati akhir (0.3 detik sebelum end), lompat ke loop start
-      if (video.duration && t >= video.duration - 0.3) {
+      if (video.duration && t >= video.duration - 0.5) {
         video.currentTime = VIDEO_LOOP_START_SECOND;
         video.play().catch(() => {});
       }
@@ -56,7 +56,7 @@ export default function OpeningModal({ guestName, onOpen }) {
       video.removeEventListener("timeupdate", handleTimeUpdate);
       clearTimeout(timerRef.current);
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // --------------------------------------------------------------------------
@@ -108,10 +108,10 @@ export default function OpeningModal({ guestName, onOpen }) {
       <div
         className={`absolute left-0 right-0 flex flex-col items-center px-6 gap-4 transition-all duration-700 ease-out ${
           showUI
-            ? "opacity-100 translate-y-0"       // ← muncul
+            ? "opacity-100 translate-y-0" // ← muncul
             : "opacity-0 translate-y-6 pointer-events-none" // ← tersembunyi
         }`}
-        style={{ top: "70%" }}  // ← UBAH ANGKA INI untuk geser posisi vertikal
+        style={{ top: "70%" }} // ← UBAH ANGKA INI untuk geser posisi vertikal
       >
         {/* ==================================================================
             KOTAK 1: Kepada Yth. / Nama Tamu
