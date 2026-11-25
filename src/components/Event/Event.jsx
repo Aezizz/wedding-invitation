@@ -27,8 +27,8 @@ export default function Event() {
           py-12/14 = tinggi banner | mb-6 = jarak heading ke countdown
       ========================================================================= */}
       <div
-        className="w-full relative py-12 sm:py-14 px-4 bg-cover bg-center overflow-hidden flex flex-col items-center shadow-md"
-        style={{ backgroundImage: "url('/images/FotoPrewed_2.webp')" }}
+        className="w-full relative py-15 sm:py-14 px-4 bg-cover bg-center overflow-hidden flex flex-col items-center shadow-md"
+        style={{ backgroundImage: "url('/images/FotoPrewed_11.webp')" }}
       >
         {/* Overlay gelap transparan */}
         <div className="absolute inset-0 bg-black/40 backdrop-blur-[0.5px]" />
@@ -48,7 +48,6 @@ export default function Event() {
           2. RANGKAIAN ACARA: Karangan Bunga Atas + Frame Card
       ========================================================================= */}
       <div className="relative w-full flex flex-col items-center pb-20">
-
         {/* KARANGAN BUNGA ATAS
             -mb-14 sm:-mb-18 = overlap ke bawah agar nempel ke frame
             w-full max-w-[440px] = lebar garland (ubah max-w untuk resize) */}
@@ -66,7 +65,6 @@ export default function Event() {
             px-3 = padding kiri-kanan */}
         <div className="relative z-10 w-full max-w-[400px] px-3">
           <div className="relative w-full">
-
             {/* Frame dekoratif (Frame_4_crop.webp) */}
             <img
               src="/images/Frame_4_crop.webp"
