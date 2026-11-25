@@ -153,20 +153,40 @@ export default function App() {
         {isOpen && (
           <div className="animate-fade-in-up pb-24">
             <main className="w-full">
-              {/* Hero Banner */}
+              {/* =========================================================================
+                  BAGIAN 1: HERO BANNER (Halaman Pembuka Pertama Setelah Buka Undangan)
+                  Komponen: src/components/Hero/Hero.jsx
+                  Isi: Nama Mempelai, Tanggal, & Foto Prewedding Utama
+              ========================================================================= */}
               <Hero />
 
-              {/* Mempelai */}
+              {/* =========================================================================
+                  BAGIAN 2 & 3: AYAT SUCI AL-QUR'AN & PASANGAN MEMPELAI
+                  Komponen: src/components/BrideGroom/BrideGroom.jsx
+                  - Sub-Bagian 1: Ayat Suci QS. Ar-Rum: 21 (Frame_1.webp)
+                  - Sub-Bagian 2: Profil Mempelai Pria & Wanita (Frame_4.webp + Janur)
+              ========================================================================= */}
               <BrideGroom />
 
-              {/* Rangkaian Acara & Countdown */}
+              {/* =========================================================================
+                  BAGIAN 4 & 5: SAVE THE DATE & RANGKAIAN ACARA
+                  Komponen: src/components/Event/Event.jsx
+                  - Sub-Bagian 1: Banner Save the Date & 4 Kotak Countdown (FotoPrewed_2.webp)
+                  - Sub-Bagian 2: Rangkaian Acara Akad & Resepsi (Frame_4.webp + Karangan Bunga 5)
+              ========================================================================= */}
               <Event />
 
-              {/* Kisah Cinta (Story) */}
+              {/* =========================================================================
+                  BAGIAN 6: KISAH CINTA / LOVE STORY
+                  Komponen: src/components/Story/Story.jsx
+                  Isi: Timeline perjalanan cinta kedua mempelai
+              ========================================================================= */}
               <Story />
 
-              {/* Bagian 6: Galeri Prewedding (ROTATE / FLIPPED - bg1-flipped.webp) */}
-              {/* Swipeable Card Stack (Card Deck) Interaction via Swiper */}
+              {/* =========================================================================
+                  BAGIAN 7: GALERI FOTO PREWEDDING (Card Stack Swiper)
+                  Isi: Koleksi foto interaktif yang bisa digeser (swipe) + Lightbox Zoom
+              ========================================================================= */}
               <section
                 id="gallery"
                 className="min-h-screen w-full py-12 px-4 text-center flex flex-col items-center justify-center relative overflow-hidden bg-cover bg-center bg-no-repeat"
@@ -187,6 +207,12 @@ export default function App() {
                       effect="cards"
                       grabCursor={true}
                       modules={[EffectCards]}
+                      speed={380}
+                      cardsEffect={{
+                        slideShadows: false,
+                        perSlideOffset: 7,
+                        perSlideRotate: 3,
+                      }}
                       className="w-full h-full"
                     >
                       {weddingData.gallery.map((item, idx) => {
@@ -275,11 +301,17 @@ export default function App() {
                 </div>
               </section>
 
-              {/* Milestone Kado & Pembayaran Online Native */}
+              {/* =========================================================================
+                  BAGIAN 8: KADO PERNIKAHAN / WEDDING GIFT & AMPAO ONLINE
+                  Komponen: src/components/GiftSection.jsx
+                  Isi: Nomor Rekening Bank BCA/Mandiri, Tombol Salin No. Rek, & Kirim Hadiah Fisik
+              ========================================================================= */}
               <GiftSection />
 
-              {/* Bagian 8: RSVP & Buku Tamu (ROTATE / FLIPPED - bg1-flipped.webp) */}
-              {/* Pas 1 layar (min-h-screen) dengan Tab Switcher agar background tidak ter-zoom/pecah */}
+              {/* =========================================================================
+                  BAGIAN 9: RSVP & BUKU UCAPAN TAMU (Wishes & Greetings)
+                  Isi: Form konfirmasi kehadiran (Hadir/Tidak) & Daftar ucapan doa dari tamu
+              ========================================================================= */}
               <section
                 id="rsvp"
                 className="min-h-screen w-full py-16 px-6 text-center flex flex-col items-center justify-center relative overflow-hidden bg-cover bg-center bg-no-repeat"

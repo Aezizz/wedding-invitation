@@ -1,5 +1,7 @@
 /* Import Google Fonts: Playfair Display, Cormorant Garamond, Inter */
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap");
+/* Import Google Fonts: Amiri Quran (Arab) & Roboto (Latin) */
+@import url("https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap");
 
 /* Entry point utama untuk Tailwind CSS v4 */
 @import "tailwindcss";
@@ -19,6 +21,17 @@
   --font-serif: "Playfair Display", Georgia, serif;
   --font-display: "Cormorant Garamond", serif;
   --font-sans: "Inter", sans-serif;
+  --font-amiri: "Amiri Quran", serif;
+  --font-roboto: "Roboto", sans-serif;
+}
+
+/* Custom Typography Utilities */
+.font-amiri {
+  font-family: "Amiri Quran", serif;
+}
+
+.font-roboto {
+  font-family: "Roboto", sans-serif;
 }
 
 /* Reset dasar DOM */
@@ -176,4 +189,125 @@ img {
 
 .animate-lightbox-image {
   animation: zoomSpringIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Swiper Card Stack GPU Smoothness Booster */
+.swiper-cards {
+  /* Aktifkan GPU compositing layer untuk seluruh Swiper */
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  will-change: transform;
+  /* Touch: satu-jari hanya scroll horizontal */
+  touch-action: pan-y;
+}
+
+.swiper-cards .swiper-slide {
+  /* Tiap kartu punya layer GPU sendiri agar transisi tidak bikin jank */
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  /* Nonaktifkan touch callout (tahan gambar di iOS) agar seret tidak terputus */
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.swiper-cards .swiper-slide img {
+  /* Cegah event pointer mengganggu drag Swiper */
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  /* Render gambar lebih halus saat dirotasi/diskala */
+  image-rendering: auto;
+}
+
+/* Floral Sway Gentle Breeze Animations */
+@keyframes floralSwayBottomLeft {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  38% {
+    transform: rotate(2.5deg) translate3d(2px, -2px, 0);
+  }
+  72% {
+    transform: rotate(-1.8deg) translate3d(-2px, 1px, 0);
+  }
+}
+
+@keyframes floralSwayTopRight {
+  0%, 100% {
+    transform: rotate(180deg) translate3d(0, 0, 0);
+  }
+  38% {
+    transform: rotate(182.5deg) translate3d(2px, -2px, 0);
+  }
+  72% {
+    transform: rotate(177.5deg) translate3d(-2px, 2px, 0);
+  }
+}
+
+@keyframes floralSwayTopLeft {
+  0%, 100% {
+    transform: rotate(180deg) translate3d(0, 0, 0);
+  }
+  38% {
+    transform: rotate(182.5deg) translate3d(2px, 2px, 0);
+  }
+  72% {
+    transform: rotate(177.5deg) translate3d(-1px, -1px, 0);
+  }
+}
+
+@keyframes floralSwayBottomRight {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  38% {
+    transform: rotate(-2.5deg) translate3d(-2px, -2px, 0);
+  }
+  72% {
+    transform: rotate(1.8deg) translate3d(1px, 1px, 0);
+  }
+}
+
+.animate-sway-flower-bl {
+  transform: rotate(0deg);
+  transform-origin: bottom left;
+  animation: floralSwayBottomLeft 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sway-flower-tr {
+  transform: rotate(180deg);
+  transform-origin: center;
+  animation: floralSwayTopRight 6.8s ease-in-out infinite 0.8s;
+  will-change: transform;
+}
+
+.animate-sway-flower-tl {
+  transform: rotate(180deg);
+  transform-origin: center;
+  animation: floralSwayTopLeft 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sway-flower-br {
+  transform: rotate(0deg);
+  transform-origin: bottom right;
+  animation: floralSwayBottomRight 6.8s ease-in-out infinite 0.8s;
+  will-change: transform;
+}
+
+@keyframes floralGarlandSway {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(0.4deg) translate3d(0, 1px, 0);
+  }
+}
+
+.animate-sway-garland {
+  transform-origin: top center;
+  animation: floralGarlandSway 7s ease-in-out infinite;
+  will-change: transform;
 }

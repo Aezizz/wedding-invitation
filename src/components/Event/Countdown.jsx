@@ -2,14 +2,17 @@ import React from "react";
 import useCountdown from "../../hooks/useCountdown";
 import { weddingData } from "../../data/weddingData";
 
-export default function Countdown() {
+export default function Countdown({
+  maxWidth = "max-w-[360px]",
+  className = "",
+}) {
   const { days, hours, minutes, seconds, isTimeUp } = useCountdown(
     weddingData.events.targetCountdown,
   );
 
   if (isTimeUp) {
     return (
-      <div className="text-center font-serif text-lg text-accent font-semibold my-6 py-4 px-6 glass-card rounded-2xl border border-accent/40 animate-pulse">
+      <div className="text-center font-serif text-lg text-white font-semibold my-4 py-3 px-6 bg-white/20 backdrop-blur-md rounded-2xl border border-white/30">
         🎉 Momen Bahagia Sedang Berlangsung!
       </div>
     );
@@ -23,16 +26,18 @@ export default function Countdown() {
   ];
 
   return (
-    <div className="flex justify-center items-center gap-2.5 sm:gap-3.5 my-8">
+    <div
+      className={`grid grid-cols-4 gap-2.5 sm:gap-3 mx-auto w-full ${maxWidth} ${className}`}
+    >
       {timeBlocks.map((block, idx) => (
         <div
           key={idx}
-          className="flex flex-col items-center justify-center w-[72px] h-[76px] sm:w-20 sm:h-20 glass-card rounded-2xl border border-accent/25 shadow-sm hover:border-accent/50 transition-all duration-300"
+          className="flex flex-col items-center justify-center aspect-square bg-black/25 backdrop-blur-md rounded-2xl border border-white/30 shadow-lg p-2 transition-transform hover:scale-105"
         >
-          <span className="font-serif text-2xl sm:text-3xl font-bold text-secondary">
+          <span className="font-serif text-2xl sm:text-3xl font-bold text-white drop-shadow-md">
             {String(block.value).padStart(2, "0")}
           </span>
-          <span className="text-[10px] text-charcoal-muted uppercase font-semibold tracking-widest mt-1">
+          <span className="font-serif italic text-xs text-white/95 mt-0.5 drop-shadow-sm">
             {block.label}
           </span>
         </div>

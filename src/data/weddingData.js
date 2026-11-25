@@ -12,13 +12,13 @@ export const weddingData = {
     title: "The Wedding of",
     groom: {
       shortName: "Rama",
-      fullName: "Rama Rizqullah Fahrizal, S.T, M.M ",
+      fullName: "Rama Rizqullah Fahrizal, S.T, M.M",
       title: "Putra Pertama dari",
       fatherName: "Bapak dr. Yarra Rendy Fahrizal MARS.",
-      motherName: "Ibu dr. Irma Kurniati M.biomed ",
+      motherName: "Ibu dr. Irma Kurniati M.biomed",
+      turutMengundang: "Sumedi sekeluarga",
       instagram: "galaxyeyes16",
-      photo:
-        "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80",
+      photo: "/images/FotoPrewed_8.webp",
       bio: "Seorang pengembara teknologi yang akhirnya menemukan pelabuhan terakhirnya di hati sang bidadari.",
     },
     bride: {
@@ -27,6 +27,7 @@ export const weddingData = {
       title: "Putri pertama dari",
       fatherName: "Bapak Sutopo (alm)",
       motherName: "Ibu Endang Murniyati, M. Pd",
+      turutMengundang: "Sumedi sekeluarga",
       instagram: "apsarid",
       photo: "/images/FotoPrewed_4.webp",
       bio: "Pecinta seni dan kesederhanaan yang percaya bahwa cinta sejati selalu menemukan jalannya pulang.",
