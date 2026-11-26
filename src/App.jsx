@@ -177,128 +177,137 @@ export default function App() {
               <Event />
 
               {/* =========================================================================
-                  BAGIAN 6: KISAH CINTA / LOVE STORY
-                  Komponen: src/components/Story/Story.jsx
-                  Isi: Timeline perjalanan cinta kedua mempelai
+                  BAGIAN 6 & 7: KISAH CINTA (OUR JOURNEY) & GALERI BAHAGIA
+                  Background: Background_2.webp (panjang 5759px untuk 2 section sekaligus)
+                  Ornamen: Gigi balang_atas di awal Story & Gigi balang_bawah di akhir Galeri
               ========================================================================= */}
-              <Story />
-
-              {/* =========================================================================
-                  BAGIAN 7: GALERI FOTO PREWEDDING (Card Stack Swiper)
-                  Isi: Koleksi foto interaktif yang bisa digeser (swipe) + Lightbox Zoom
-              ========================================================================= */}
-              <section
-                id="gallery"
-                className="min-h-screen w-full py-12 px-4 text-center flex flex-col items-center justify-center relative overflow-hidden bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/bg1-flipped.webp')" }}
+              <div
+                className="relative w-full bg-cover bg-top bg-no-repeat overflow-hidden"
+                style={{ backgroundImage: "url('/images/Background_2.webp')" }}
               >
-                <div className="w-full max-w-md flex flex-col items-center">
-                  <span className="text-xs tracking-[0.3em] font-medium text-accent uppercase block mb-1">
-                    Moments
-                  </span>
-                  <h2 className="font-serif text-3xl md:text-4xl text-accent-light font-medium tracking-wide drop-shadow-sm">
-                    Galeri Bahagia
-                  </h2>
-                  <div className="w-12 h-[1px] bg-accent/50 mx-auto mt-2 mb-2" />
+                {/* Ornamen Gigi Balang Atas */}
+                <img
+                  src="/images/Gigi balang_atas.webp"
+                  alt="Ornamen Atas"
+                  className="absolute top-0 left-0 w-full z-10 pointer-events-none select-none"
+                />
 
-                  {/* Swiper Card Stack Container */}
-                  <div className="w-[270px] sm:w-[310px] aspect-[3/4] mx-auto py-8">
-                    <Swiper
-                      effect="cards"
-                      grabCursor={true}
-                      modules={[EffectCards]}
-                      speed={380}
-                      cardsEffect={{
-                        slideShadows: false,
-                        perSlideOffset: 7,
-                        perSlideRotate: 3,
-                      }}
-                      className="w-full h-full"
-                    >
-                      {weddingData.gallery.map((item, idx) => {
-                        // Jika tipe kartu Duo Landscape (2 foto atas-bawah dalam 1 kartu)
-                        if (item.type === "duo" && item.photos?.length >= 2) {
-                          const topPhoto = item.photos[0];
-                          const botPhoto = item.photos[1];
+                {/* BAGIAN 6: KISAH CINTA / LOVE STORY */}
+                <Story />
+
+                {/* BAGIAN 7: GALERI FOTO PREWEDDING (Card Stack Swiper) */}
+                <section
+                  id="gallery"
+                  className="min-h-screen w-full py-12 px-4 text-center flex flex-col items-center justify-center relative overflow-hidden"
+                >
+                  <div className="w-full max-w-md flex flex-col items-center relative z-20">
+                    <span className="text-xs tracking-[0.3em] font-medium text-accent uppercase block mb-1">
+                      Moments
+                    </span>
+                    <h2 className="font-serif text-3xl md:text-4xl text-accent-light font-medium tracking-wide drop-shadow-sm">
+                      Galeri Bahagia
+                    </h2>
+                    <div className="w-12 h-[1px] bg-accent/50 mx-auto mt-2 mb-2" />
+
+                    {/* Swiper Card Stack Container */}
+                    <div className="w-[270px] sm:w-[310px] aspect-[3/4] mx-auto py-8">
+                      <Swiper
+                        effect="cards"
+                        grabCursor={true}
+                        modules={[EffectCards]}
+                        speed={380}
+                        cardsEffect={{
+                          slideShadows: false,
+                          perSlideOffset: 7,
+                          perSlideRotate: 3,
+                        }}
+                        className="w-full h-full"
+                      >
+                        {weddingData.gallery.map((item, idx) => {
+                          // Jika tipe kartu Duo Landscape (2 foto atas-bawah dalam 1 kartu)
+                          if (item.type === "duo" && item.photos?.length >= 2) {
+                            const topPhoto = item.photos[0];
+                            const botPhoto = item.photos[1];
+                            return (
+                              <SwiperSlide
+                                key={idx}
+                                className="rounded-2xl border border-[#D4A359]/40 shadow-xl overflow-hidden relative bg-charcoal/20 flex flex-col"
+                              >
+                                {/* Foto Landscape Atas */}
+                                <div
+                                  className="relative w-full h-1/2 overflow-hidden cursor-pointer group/top border-b border-[#D4A359]/30"
+                                  onClick={() => setActiveLightbox(topPhoto.url)}
+                                >
+                                  <img
+                                    src={topPhoto.url}
+                                    alt={topPhoto.caption}
+                                    className="w-full h-full object-cover select-none group-hover/top:scale-105 transition-transform duration-500"
+                                    loading="lazy"
+                                  />
+                                  {topPhoto.caption && (
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-2.5 text-left pointer-events-none">
+                                      <span className="text-white text-[11px] font-serif font-medium drop-shadow-md tracking-wide">
+                                        {topPhoto.caption}
+                                      </span>
+                                    </div>
+                                  )}
+                                </div>
+
+                                {/* Foto Landscape Bawah */}
+                                <div
+                                  className="relative w-full h-1/2 overflow-hidden cursor-pointer group/bot"
+                                  onClick={() => setActiveLightbox(botPhoto.url)}
+                                >
+                                  <img
+                                    src={botPhoto.url}
+                                    alt={botPhoto.caption}
+                                    className="w-full h-full object-cover select-none group-hover/bot:scale-105 transition-transform duration-500"
+                                    loading="lazy"
+                                  />
+                                  {botPhoto.caption && (
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-2.5 text-left pointer-events-none">
+                                      <span className="text-white text-[11px] font-serif font-medium drop-shadow-md tracking-wide">
+                                        {botPhoto.caption}
+                                      </span>
+                                    </div>
+                                  )}
+                                </div>
+                              </SwiperSlide>
+                            );
+                          }
+
+                          // Kartu Foto Single Portrait Normal
                           return (
                             <SwiperSlide
                               key={idx}
-                              className="rounded-2xl border border-[#D4A359]/40 shadow-xl overflow-hidden relative bg-charcoal/20 flex flex-col"
+                              className="rounded-2xl border border-[#D4A359]/40 shadow-xl overflow-hidden cursor-pointer relative group bg-charcoal/20"
+                              onClick={() => setActiveLightbox(item.url)}
                             >
-                              {/* Foto Landscape Atas */}
-                              <div
-                                className="relative w-full h-1/2 overflow-hidden cursor-pointer group/top border-b border-[#D4A359]/30"
-                                onClick={() => setActiveLightbox(topPhoto.url)}
-                              >
-                                <img
-                                  src={topPhoto.url}
-                                  alt={topPhoto.caption}
-                                  className="w-full h-full object-cover select-none group-hover/top:scale-105 transition-transform duration-500"
-                                  loading="lazy"
-                                />
-                                {topPhoto.caption && (
-                                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-2.5 text-left pointer-events-none">
-                                    <span className="text-white text-[11px] font-serif font-medium drop-shadow-md tracking-wide">
-                                      {topPhoto.caption}
-                                    </span>
-                                  </div>
-                                )}
-                              </div>
-
-                              {/* Foto Landscape Bawah */}
-                              <div
-                                className="relative w-full h-1/2 overflow-hidden cursor-pointer group/bot"
-                                onClick={() => setActiveLightbox(botPhoto.url)}
-                              >
-                                <img
-                                  src={botPhoto.url}
-                                  alt={botPhoto.caption}
-                                  className="w-full h-full object-cover select-none group-hover/bot:scale-105 transition-transform duration-500"
-                                  loading="lazy"
-                                />
-                                {botPhoto.caption && (
-                                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-2.5 text-left pointer-events-none">
-                                    <span className="text-white text-[11px] font-serif font-medium drop-shadow-md tracking-wide">
-                                      {botPhoto.caption}
-                                    </span>
-                                  </div>
-                                )}
-                              </div>
+                              <img
+                                src={item.url}
+                                alt={item.caption || `Galeri ${idx + 1}`}
+                                className="w-full h-full object-cover select-none pointer-events-none group-hover:scale-105 transition-transform duration-500"
+                                loading="lazy"
+                              />
+                              {item.caption && (
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-4 text-left pointer-events-none">
+                                  <span className="text-white text-xs font-serif font-medium drop-shadow-md tracking-wide">
+                                    {item.caption}
+                                  </span>
+                                </div>
+                              )}
                             </SwiperSlide>
                           );
-                        }
+                        })}
+                      </Swiper>
+                    </div>
 
-                        // Kartu Foto Single Portrait Normal
-                        return (
-                          <SwiperSlide
-                            key={idx}
-                            className="rounded-2xl border border-[#D4A359]/40 shadow-xl overflow-hidden cursor-pointer relative group bg-charcoal/20"
-                            onClick={() => setActiveLightbox(item.url)}
-                          >
-                            <img
-                              src={item.url}
-                              alt={item.caption || `Galeri ${idx + 1}`}
-                              className="w-full h-full object-cover select-none pointer-events-none group-hover:scale-105 transition-transform duration-500"
-                              loading="lazy"
-                            />
-                            {item.caption && (
-                              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-4 text-left pointer-events-none">
-                                <span className="text-white text-xs font-serif font-medium drop-shadow-md tracking-wide">
-                                  {item.caption}
-                                </span>
-                              </div>
-                            )}
-                          </SwiperSlide>
-                        );
-                      })}
-                    </Swiper>
+                    {/* Subtle Swipe Hint */}
+                    <p className="text-[11px] text-white/70 mt-2 italic flex items-center justify-center gap-1.5">
+                      <span>Geser kartu untuk melihat foto lainnya</span>
+                    </p>
                   </div>
-
-                  {/* Subtle Swipe Hint */}
-                  <p className="text-[11px] text-white/70 mt-2 italic flex items-center justify-center gap-1.5">
-                    <span>Geser kartu untuk melihat foto lainnya</span>
-                  </p>
-                </div>
+                </section>
 
                 {/* Ornamen Gigi Balang Bawah */}
                 <img
@@ -306,7 +315,7 @@ export default function App() {
                   alt="Ornamen Bawah"
                   className="absolute bottom-0 left-0 w-full z-10 pointer-events-none select-none"
                 />
-              </section>
+              </div>
 
               {/* =========================================================================
                   BAGIAN 8: KADO PERNIKAHAN / WEDDING GIFT & AMPAO ONLINE
