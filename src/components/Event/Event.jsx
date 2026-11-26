@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { weddingData } from "../../data/weddingData";
 import Countdown from "./Countdown";
+import TypewriterOnScroll from "../Animations/TypewriterOnScroll";
 
 export default function Event() {
   const { akad, resepsi } = weddingData.events;
@@ -136,14 +137,14 @@ export default function Event() {
                 {/* Garis pemisah */}
                 <div className="w-16 h-[1px] bg-[#3b5368]/20 my-1" />
 
-                {/* Nama venue */}
+                {/* Nama venue — Animasi Opsi 3: Typewriter on Scroll */}
                 <p className="font-roboto text-xs sm:text-[13px] font-semibold text-[#1e293b] mt-1.5">
-                  {currentEvent.venue}
+                  <TypewriterOnScroll key={currentEvent.venue} text={currentEvent.venue} speed={30} />
                 </p>
 
-                {/* Alamat — line-clamp-2 agar tidak overflow frame */}
+                {/* Alamat — Animasi Opsi 3: Typewriter on Scroll */}
                 <p className="font-roboto text-[11px] sm:text-xs text-[#475569] mt-0.5 max-w-[280px] leading-relaxed line-clamp-2">
-                  {currentEvent.address}
+                  <TypewriterOnScroll key={currentEvent.address} text={currentEvent.address} speed={20} delay={350} />
                 </p>
                 <span>
                   <p className="font-roboto font-bold text-[15px] sm:text-xs text-[#475569] mt-0.5 max-w-[280px] leading-relaxed line-clamp-2">

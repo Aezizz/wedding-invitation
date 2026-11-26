@@ -1,13 +1,85 @@
-import React from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { weddingData } from "../../data/weddingData";
+
+/**
+ * Item Timeline Scrollytelling (Animasi Opsi 4: Scrollytelling)
+ * Mengukur posisi kartu terhadap tengah layar. Saat berada di fokus scroll,
+ * kartu dan dot timeline akan menyala (highlight emas, zoom halus, teks pekat).
+ */
+function ScrollytellingCard({ item, index }) {
+  const cardRef = useRef(null);
+  const [isActive, setIsActive] = useState(index === 0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!cardRef.current) return;
+      const rect = cardRef.current.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      const cardCenter = rect.top + rect.height / 2;
+
+      // Elemen aktif saat berada di zona fokus pandangan pengguna (22% s/d 72% tinggi layar)
+      const isCardInFocus =
+        cardCenter > windowHeight * 0.22 && cardCenter < windowHeight * 0.72;
+      setIsActive(isCardInFocus);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <div ref={cardRef} className="relative transition-all duration-500 ease-out">
+      {/* Dot Bulat Timeline — membesar dan bersinar saat aktif */}
+      <div
+        className={`absolute top-2 rounded-full border-2 border-primary shadow-sm flex items-center justify-center transition-all duration-500 ${
+          isActive
+            ? "w-4 h-4 -left-[28px] bg-accent ring-4 ring-accent/35 scale-110"
+            : "w-3.5 h-3.5 -left-[27px] bg-accent/60 scale-100"
+        }`}
+      />
+
+      {/* Card Cerita — beralih dari redup ke terang saat di-scroll */}
+      <div
+        className={`p-4 rounded-2xl border transition-all duration-500 shadow-sm ${
+          isActive
+            ? "glass-card bg-white/95 border-accent/60 shadow-lg scale-[1.02] -translate-y-0.5"
+            : "bg-white/60 border-secondary/15 opacity-60 scale-100"
+        }`}
+      >
+        {item.year && (
+          <span
+            className={`text-[11px] font-bold font-serif tracking-wider block mb-0.5 transition-colors duration-300 ${
+              isActive ? "text-accent-dark" : "text-accent/70"
+            }`}
+          >
+            {item.year}
+          </span>
+        )}
+        <h3
+          className={`font-serif text-base font-semibold mb-1 transition-colors duration-300 ${
+            isActive ? "text-secondary font-bold" : "text-secondary/80 font-medium"
+          }`}
+        >
+          {item.title}
+        </h3>
+        <p
+          className={`text-[11px] leading-relaxed transition-colors duration-300 ${
+            isActive ? "text-charcoal/90 font-medium" : "text-charcoal/65"
+          }`}
+        >
+          {item.description}
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export default function Story() {
   const { story } = weddingData;
 
   if (!story || story.length === 0) return null;
 
-  // Bagian 5: Kisah Cinta (NORMAL - bg1.webp)
-  // Pas 1 layar (min-h-screen) sehingga background tajam & rasio 9:16 asli
   return (
     <section
       id="story"
@@ -23,26 +95,10 @@ export default function Story() {
         </h2>
         <div className="w-12 h-[1px] bg-accent/50 mx-auto mt-2 mb-6" />
 
-        {/* Timeline Container */}
+        {/* Timeline Container dengan Scrollytelling */}
         <div className="relative border-l-2 border-accent/35 ml-2 md:ml-4 pl-5 flex flex-col gap-4 text-left w-full max-w-xs">
           {story.map((item, index) => (
-            <div key={index} className="relative group">
-              {/* Dot Bulat Timeline */}
-              <div className="absolute -left-[27px] top-1.5 w-3.5 h-3.5 rounded-full bg-accent border-2 border-primary shadow-sm flex items-center justify-center group-hover:scale-125 transition-transform duration-300" />
-
-              {/* Card Cerita */}
-              <div className="glass-card p-3.5 rounded-2xl border border-secondary/15 hover:border-accent/40 transition-all duration-300 shadow-sm">
-                <span className="text-[11px] font-bold font-serif text-accent tracking-wider block mb-0.5">
-                  {item.year}
-                </span>
-                <h3 className="font-serif text-base font-semibold text-secondary mb-1">
-                  {item.title}
-                </h3>
-                <p className="text-[11px] text-charcoal/75 leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            </div>
+            <ScrollytellingCard key={index} item={item} index={index} />
           ))}
         </div>
       </div>

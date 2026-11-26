@@ -1,5 +1,7 @@
 import React from "react";
 import { weddingData } from "../../data/weddingData";
+import ScrollHighlightText from "../Animations/ScrollHighlightText";
+import ScrollReveal from "../Animations/ScrollReveal";
 
 export default function BrideGroom() {
   const { groom, bride } = weddingData.couple;
@@ -41,13 +43,13 @@ export default function BrideGroom() {
                 لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
               </p>
 
-              {/* Terjemahan (Font Roboto) - Jarak bawah diatur oleh mb-6 sm:mb-8 */}
-              <p className="font-roboto text-[#334155] font-normal leading-relaxed mb-6 sm:mb-8 w-full text-xs sm:text-[13px] px-2 sm:px-4">
-                Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan
-                pasangan-pasangan untukmu dari jenismu sendiri, agar kamu
-                cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di
-                antaramu rasa kasih dan sayang.
-              </p>
+              {/* Terjemahan Ayat (Animasi Opsi 2: Scrubbed Text Highlight) */}
+              <ScrollHighlightText
+                text="Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+                className="font-roboto text-xs sm:text-[13px] font-normal leading-relaxed mb-6 sm:mb-8 w-full px-2 sm:px-4"
+                activeColor="#1e293b"
+                inactiveColor="rgba(51, 65, 85, 0.25)"
+              />
 
               {/* Sumber Ayat (Font Roboto) */}
               <p className="font-roboto font-semibold text-[#1e293b] text-xs sm:text-sm tracking-wider">
@@ -103,15 +105,13 @@ export default function BrideGroom() {
         />
 
         {/* =====================================================================
-            1. HEADING: "Pasangan Mempelai"
-            - Jarak atas: mt-4 (bisa diubah mt-0, mt-2, mt-6, dll)
-            - Jarak bawah ke kartu frame: mb-6 (bisa diubah mb-2, mb-4, mb-8, dll)
+            1. HEADING: "Pasangan Mempelai" (Animasi Opsi 1: Scroll Reveal)
         ===================================================================== */}
-        <div className="relative z-20 text-center mt-10 mb-12">
+        <ScrollReveal delay={100} yOffset={28} className="relative z-20 text-center mt-10 mb-12">
           <h2 className="font-serif text-2xl sm:text-4xl text-[#1e293b] font-medium tracking-wide">
             Pasangan Mempelai
           </h2>
-        </div>
+        </ScrollReveal>
 
         {/* =====================================================================
             2. CONTAINER KARTU MEMPELAI (RAMA & APSARI)
@@ -147,9 +147,9 @@ export default function BrideGroom() {
           </div>
 
           {/* -------------------------------------------------------------------
-              KARTU 1: Mempelai Pria (Rama)
+              KARTU 1: Mempelai Pria (Rama) — Animasi Opsi 1: Scroll Reveal
           ------------------------------------------------------------------- */}
-          <div className="relative w-full">
+          <ScrollReveal delay={150} yOffset={30} className="relative w-full">
             {/* Janur Kuning Aksesoris_2 (Top-Right) */}
             <img
               src="/images/Aksesoris_2.webp"
@@ -214,12 +214,12 @@ export default function BrideGroom() {
                 )}
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* -------------------------------------------------------------------
-              KARTU 2: Mempelai Wanita (Apsari)
+              KARTU 2: Mempelai Wanita (Apsari) — Animasi Opsi 1: Scroll Reveal
           ------------------------------------------------------------------- */}
-          <div className="relative w-full">
+          <ScrollReveal delay={150} yOffset={30} className="relative w-full">
             {/* Aksesoris_5 (Bunga Kiri Bawah) */}
             <img
               src="/images/Aksesoris_5.webp"
@@ -284,7 +284,7 @@ export default function BrideGroom() {
                 )}
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* Ornamen Gigi Balang Bawah */}
