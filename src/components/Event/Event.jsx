@@ -23,19 +23,22 @@ export default function Event() {
     >
       {/* =========================================================================
           1. BANNER SAVE THE DATE & COUNTDOWN
-          Background foto: FotoPrewed_2.webp
-          py-12/14 = tinggi banner | mb-6 = jarak heading ke countdown
+          Background foto: FotoPrewed_11.webp (bg-top agar atap rumah terlihat utuh)
+          pt-12 / pb-20 = proporsi banner agar pas dengan sample designer
       ========================================================================= */}
       <div
-        className="w-full relative py-20 sm:py-14 px-4 bg-cover bg-center overflow-hidden flex flex-col items-center shadow-md"
-        style={{ backgroundImage: "url('/images/FotoPrewed_11.webp')" }}
+        className="w-full relative pt-12 pb-20 px-4 bg-cover bg-top overflow-hidden flex flex-col items-center shadow-md"
+        style={{
+          backgroundImage: "url('/images/FotoPrewed_11.webp')",
+          backgroundPosition: "center top",
+        }}
       >
-        {/* Overlay gelap transparan */}
-        <div className="absolute inset-0 bg-black/40 backdrop-blur-[0.5px]" />
+        {/* Overlay lembut agar atap genteng tetap terlihat jelas */}
+        <div className="absolute inset-0 bg-black/25 backdrop-blur-[0.5px]" />
 
         <div className="relative z-10 flex flex-col items-center text-center w-full">
-          {/* Judul "Save the Date" — font-serif italic */}
-          <h2 className="font-serif italic text-3xl sm:text-4xl text-white font-normal tracking-wide drop-shadow-md mb-6">
+          {/* Judul "Save the Date" — font-serif tegak sesuai sample designer */}
+          <h2 className="font-serif text-3xl sm:text-4xl text-white font-normal tracking-wide drop-shadow-md mb-8">
             Save the Date
           </h2>
 
@@ -51,7 +54,7 @@ export default function Event() {
         {/* KARANGAN BUNGA ATAS
             -mb-14 sm:-mb-18 = overlap ke bawah agar nempel ke frame
             w-full max-w-[440px] = lebar garland (ubah max-w untuk resize) */}
-        <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none -mb-18 sm:-mb-18">
+        <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none -mb-18 sm:-mb-18 top-0">
           <img
             src="/images/Karangan_Bunga_5_top.webp"
             alt="Karangan Bunga Atas"
