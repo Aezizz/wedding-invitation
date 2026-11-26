@@ -299,6 +299,13 @@ export default function App() {
                     <span>Geser kartu untuk melihat foto lainnya</span>
                   </p>
                 </div>
+
+                {/* Ornamen Gigi Balang Bawah */}
+                <img
+                  src="/images/Gigi balang_bawah.webp"
+                  alt="Ornamen Bawah"
+                  className="absolute bottom-0 left-0 w-full z-10 pointer-events-none select-none"
+                />
               </section>
 
               {/* =========================================================================

@@ -14,6 +14,13 @@ export default function Story() {
       className="min-h-screen w-full py-16 px-6 text-center flex flex-col items-center justify-center relative overflow-hidden bg-cover bg-center bg-no-repeat"
       style={{ backgroundImage: "url('/images/bg1.webp')" }}
     >
+      {/* Ornamen Gigi Balang Atas */}
+      <img
+        src="/images/Gigi balang_atas.webp"
+        alt="Ornamen Atas"
+        className="absolute top-0 left-0 w-full z-10 pointer-events-none select-none"
+      />
+
       <div className="max-w-md w-full flex flex-col items-center">
         {/* Section Header */}
         <span className="text-xs tracking-[0.3em] font-medium text-accent uppercase block mb-1">
