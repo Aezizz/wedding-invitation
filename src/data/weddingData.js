@@ -64,9 +64,10 @@ export const weddingData = {
       dayName: "Jumat",
       dateFormatted: "25 Desember 2026",
       time: "08:00 - 10:00 WIB",
-      venue: "Masjid Agung Baiturrahman",
-      address: "Jl. Merdeka No. 1, Menteng, Jakarta Pusat",
-      mapsUrl: "https://maps.google.com/?q=Masjid+Agung+Baiturrahman",
+      venue: "Masjid Jami An-Nur",
+      address:
+        "Jl. Bella Casa Residence, Tirtajaya, Kec. Sukmajaya, Kota Depok, Jawa Barat 16412",
+      mapsUrl: "https://maps.app.goo.gl/jdomYHgHJUTFQqxaA",
       calendarLink:
         "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+Nikah+Resky+%26+Hana&dates=20261225T010000Z/20261225T030000Z&details=Pernikahan+Resky+%26+Hana&location=Masjid+Agung+Baiturrahman",
     },
@@ -87,22 +88,22 @@ export const weddingData = {
   // Perjalanan Kisah Cinta (Love Story)
   story: [
     {
-      year: "2020",
-      title: "Pertama Bertemu",
+      year: "2021",
+      title: "A Beginning We Never Expected",
       description:
-        "Sebuah pertemuan tak terduga di sebuah seminar teknologi di Bandung yang menjadi awal mula obrolan panjang tanpa akhir.",
+        "Tahun 2021 menjadi awal dari cerita kami. Dipertemukan melalui pekerjaan, saat bersama-sama mengurus kehalalan perusahaan kami dulu, kami memulai semuanya sebagai dua orang yang menjalani tanggung jawab yang berbeda tetapi dengan satu tujuan. Tak pernah terbayangkan bahwa dari sebuah urusan pekerjaan, akan tumbuh cerita yang begitu berarti.",
     },
     {
-      year: "2023",
-      title: "Komitmen Bersama",
+      year: "2022",
+      title: "A Date to Remember",
       description:
-        "Setelah melalui berbagai dinamika perjalanan, kami memutuskan untuk saling menggenggam dan melangkah ke arah masa depan yang sama.",
+        "Seiring waktu, pertemuan dan percakapan sederhana membuat kami semakin mengenal satu sama lain. Hingga pada 12 November 2022, kami memutuskan untuk memulai perjalanan bersama, bukan lagi sekadar sebagai rekan, melainkan sebagai dua hati yang saling memilih.",
     },
     {
       year: "2026",
-      title: "Menuju Hari Bahagia",
+      title: "Our Forever Begins",
       description:
-        "Dengan penuh keyakinan dan restu kedua orang tua, kami mengikat janji suci untuk saling menyempurnakan ibadah terpanjang.",
+        "Hari demi hari kami lalui dengan cerita, tawa, doa, dan proses untuk saling memahami. Perjalanan ini mengajarkan kami bahwa cinta bukan hanya tentang menemukan seseorang, tetapi tentang memilih untuk tetap bersama dan bertumbuh dalam setiap keadaan.\n Kini, dengan penuh rasa syukur, kami siap melangkah ke babak baru. Mengikat janji, menyatukan dua perjalanan, dan menjadikan pertemuan yang dahulu begitu sederhana sebagai awal dari selamanya.",
     },
   ],
 

@@ -57,14 +57,14 @@ export default function BrideGroom() {
 
             {/* Bunga Kiri Atas (Rotated 180 & Sway) */}
             <img
-              src="/images/Bunga_Corner.webp"
+              src="/images/Aksesoris_5.webp"
               alt="Bunga Kiri Atas"
-              className="absolute z-30 pointer-events-none select-none animate-sway-flower-tl drop-shadow-md"
+              className="absolute z-30 pointer-events-none select-none animate-sway-flower-tl drop-shadow-md rotate-195"
               draggable="false"
               style={{
-                width: "30%",
-                left: "-3%",
-                top: "-2%",
+                width: "80%",
+                left: "-10%",
+                top: "-43%",
               }}
             />
 
@@ -108,7 +108,7 @@ export default function BrideGroom() {
             - Jarak bawah ke kartu frame: mb-6 (bisa diubah mb-2, mb-4, mb-8, dll)
         ===================================================================== */}
         <div className="relative z-20 text-center mt-10 mb-12">
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#1e293b] font-medium tracking-wide">
+          <h2 className="font-serif text-2xl sm:text-4xl text-[#1e293b] font-medium tracking-wide">
             Pasangan Mempelai
           </h2>
         </div>
@@ -154,7 +154,7 @@ export default function BrideGroom() {
             <img
               src="/images/Aksesoris_2.webp"
               alt="Janur Kuning"
-              className="absolute -top-17 -right-10 w-100 sm:w-44 z-30 pointer-events-none select-none drop-shadow-md"
+              className="absolute -top-40 -right-48 w-100 sm:w-44 z-30 pointer-events-none select-none drop-shadow-md"
             />
 
             {/* Base Frame: Frame_4_crop.webp (Presisi tanpa ruang kosong di atas/bawah) */}
@@ -176,7 +176,7 @@ export default function BrideGroom() {
                 }}
               >
                 {/* Foto Bulat - Diameter diatur oleh w-24 h-24 (atau w-28 h-28) */}
-                <div className="w-36 h-36 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5 bg-white">
+                <div className="w-36 h-36  sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5 bg-white">
                   <img
                     src={groom.photo}
                     alt={groom.fullName}
@@ -224,7 +224,7 @@ export default function BrideGroom() {
             <img
               src="/images/Aksesoris_5.webp"
               alt="Bunga Kiri Bawah"
-              className="absolute -bottom-11 -left-6 w-80 sm:w-40 z-30 pointer-events-none select-none"
+              className="absolute -bottom-1 -left-30 w-80 sm:w-40 rotate-[8deg] origin-bottom z-30 pointer-events-none select-none"
             />
 
             {/* Base Frame: Frame_4_crop.webp */}

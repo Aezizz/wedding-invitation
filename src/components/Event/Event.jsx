@@ -27,7 +27,7 @@ export default function Event() {
           py-12/14 = tinggi banner | mb-6 = jarak heading ke countdown
       ========================================================================= */}
       <div
-        className="w-full relative py-15 sm:py-14 px-4 bg-cover bg-center overflow-hidden flex flex-col items-center shadow-md"
+        className="w-full relative py-20 sm:py-14 px-4 bg-cover bg-center overflow-hidden flex flex-col items-center shadow-md"
         style={{ backgroundImage: "url('/images/FotoPrewed_11.webp')" }}
       >
         {/* Overlay gelap transparan */}
@@ -51,11 +51,11 @@ export default function Event() {
         {/* KARANGAN BUNGA ATAS
             -mb-14 sm:-mb-18 = overlap ke bawah agar nempel ke frame
             w-full max-w-[440px] = lebar garland (ubah max-w untuk resize) */}
-        <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none -mb-14 sm:-mb-18">
+        <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none -mb-18 sm:-mb-18">
           <img
             src="/images/Karangan_Bunga_5_top.webp"
             alt="Karangan Bunga Atas"
-            className="w-full h-auto block animate-sway-garland drop-shadow-md"
+            className="w-full h-auto block animate-sway-garland drop-shadow-md "
             draggable="false"
           />
         </div>
@@ -142,6 +142,11 @@ export default function Event() {
                 <p className="font-roboto text-[11px] sm:text-xs text-[#475569] mt-0.5 max-w-[280px] leading-relaxed line-clamp-2">
                   {currentEvent.address}
                 </p>
+                <span>
+                  <p className="font-roboto font-bold text-[15px] sm:text-xs text-[#475569] mt-0.5 max-w-[280px] leading-relaxed line-clamp-2">
+                    NOTED: KHUSUS KELUARGA
+                  </p>
+                </span>
               </div>
 
               {/* ACTION BUTTONS
