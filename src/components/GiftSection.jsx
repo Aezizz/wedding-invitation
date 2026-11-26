@@ -25,22 +25,24 @@ export default function GiftSection() {
     >
       <div className="max-w-md w-full flex flex-col items-center">
         {/* Header Section */}
-        <span className="text-xs tracking-[0.3em] font-medium text-accent uppercase block mb-1">
-          Wedding Gift
-        </span>
-        <h2 className="font-serif text-3xl md:text-4xl text-secondary font-medium tracking-wide">
-          Tanda Kasih
-        </h2>
-        <div className="w-12 h-[1px] bg-accent/50 mx-auto mt-2 mb-3" />
+        <div className="reveal-on-scroll">
+          <span className="text-xs tracking-[0.3em] font-medium text-accent uppercase block mb-1">
+            Wedding Gift
+          </span>
+          <h2 className="font-serif text-3xl md:text-4xl text-secondary font-medium tracking-wide">
+            Tanda Kasih
+          </h2>
+          <div className="w-12 h-[1px] bg-accent/50 mx-auto mt-2 mb-3" />
 
-        <p className="text-[11px] text-charcoal/75 max-w-xs mx-auto mb-5 leading-relaxed">
-          Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Dan jika
-          memberi adalah ungkapan tanda kasih Anda, Anda dapat memberi kado secara
-          cashless:
-        </p>
+          <p className="text-[11px] text-charcoal/75 max-w-xs mx-auto mb-5 leading-relaxed">
+            Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Dan jika
+            memberi adalah ungkapan tanda kasih Anda, Anda dapat memberi kado secara
+            cashless:
+          </p>
+        </div>
 
         {/* Tab Switcher: Rekening Bank vs Kirim Kado Fisik */}
-        <div className="flex gap-1.5 p-1 rounded-2xl bg-secondary/10 backdrop-blur-md border border-secondary/15 mb-5 w-full max-w-xs shadow-xs">
+        <div className="flex gap-1.5 p-1 rounded-2xl bg-secondary/10 backdrop-blur-md border border-secondary/15 mb-5 w-full max-w-xs shadow-xs reveal-on-scroll">
           <button
             type="button"
             onClick={() => setActiveGiftTab("direct")}
@@ -67,7 +69,7 @@ export default function GiftSection() {
 
         {/* Tab 1: Transfer Bank Langsung */}
         {activeGiftTab === "direct" && (
-          <div className="w-full max-w-xs flex flex-col gap-3 animate-fade-in">
+          <div className="w-full max-w-xs flex flex-col gap-3 animate-fade-in reveal-on-scroll">
             {weddingData.gift.directAccounts.map((acc, i) => (
               <div
                 key={i}
@@ -98,7 +100,7 @@ export default function GiftSection() {
 
         {/* Tab 2: Alamat Kirim Kado Fisik */}
         {activeGiftTab === "shipping" && (
-          <div className="w-full max-w-xs p-5 bg-white/85 backdrop-blur-sm rounded-2xl border border-secondary/20 shadow-sm text-left animate-fade-in text-xs">
+          <div className="w-full max-w-xs p-5 bg-white/85 backdrop-blur-sm rounded-2xl border border-secondary/20 shadow-sm text-left animate-fade-in text-xs reveal-on-scroll">
             <span className="text-[10px] font-bold text-accent uppercase block mb-1 tracking-wider">
               Penerima Kado:
             </span>

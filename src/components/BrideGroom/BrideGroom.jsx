@@ -19,7 +19,7 @@ export default function BrideGroom() {
         style={{ backgroundImage: "url('/images/Background_1.webp')" }}
       >
         {/* Kontainer Bingkai Ayat: Mengatur lebar maksimal (max-w-[420px]) dan padding samping (px-3) */}
-        <div className="relative z-10 w-full max-w-[420px] px-3 flex items-center justify-center">
+        <div className="relative z-10 w-full max-w-[420px] px-3 flex items-center justify-center reveal-on-scroll-zoom">
           <div className="relative w-full">
             {/* Layer 1: Frame_1.webp (Bingkai Berombak Biru) */}
             <img
@@ -36,7 +36,7 @@ export default function BrideGroom() {
             >
               {/* Teks Arab (Font Amiri Quran) - Jarak bawah diatur oleh mb-6 sm:mb-8 */}
               <p
-                className="font-amiri text-[#1e293b] text-xl sm:text-xl font-normal leading-[2.2] sm:leading-[2.4] w-full text-center mb-6 sm:mb-8"
+                className="font-amiri text-[#1e293b] text-xl sm:text-xl font-normal leading-[2.2] sm:leading-[2.4] w-full text-center mb-6 sm:mb-8 reveal-on-scroll"
                 style={{ direction: "rtl" }}
               >
                 وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا
@@ -46,13 +46,13 @@ export default function BrideGroom() {
               {/* Terjemahan Ayat (Animasi Opsi 2: Scrubbed Text Highlight) */}
               <ScrollHighlightText
                 text="Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
-                className="font-roboto text-xs sm:text-[13px] font-normal leading-relaxed mb-6 sm:mb-8 w-full px-2 sm:px-4"
+                className="font-roboto text-xs sm:text-[13px] font-normal leading-relaxed mb-6 sm:mb-8 w-full px-2 sm:px-4 reveal-on-scroll"
                 activeColor="#1e293b"
                 inactiveColor="rgba(51, 65, 85, 0.25)"
               />
 
               {/* Sumber Ayat (Font Roboto) */}
-              <p className="font-roboto font-semibold text-[#1e293b] text-xs sm:text-sm tracking-wider">
+              <p className="font-roboto font-semibold text-[#1e293b] text-xs sm:text-sm tracking-wider reveal-on-scroll">
                 QS. Ar-Rum: 21
               </p>
             </div>
@@ -140,7 +140,7 @@ export default function BrideGroom() {
               - Ukuran teks: text-3xl sm:text-4xl (bisa diganti text-2xl s/d text-5xl)
               - Warna teks: text-white/90 (bisa diganti text-accent, text-[#1e293b], dll)
           =================================================================== */}
-          <div className="absolute top-135 left-1/2 -translate-x-1/2 -translate-y-1/2 z-25 pointer-events-none select-none text-center">
+          <div className="absolute top-135 left-1/2 -translate-x-1/2 -translate-y-1/2 z-25 pointer-events-none select-none text-center reveal-on-scroll-zoom">
             <span className="font-serif italic text-8xl sm:text-4xl text-white/90 drop-shadow-md font-normal leading-none block">
               &
             </span>

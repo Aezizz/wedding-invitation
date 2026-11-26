@@ -39,12 +39,12 @@ export default function Event() {
 
         <div className="relative z-10 flex flex-col items-center text-center w-full">
           {/* Judul "Save the Date" — font-serif tegak sesuai sample designer */}
-          <h2 className="font-serif text-3xl sm:text-4xl text-white font-normal tracking-wide drop-shadow-md mb-8">
+          <h2 className="font-serif text-3xl sm:text-4xl text-white font-normal tracking-wide drop-shadow-md mb-8 reveal-on-scroll">
             Save the Date
           </h2>
 
           {/* Countdown Timer — maxWidth mengontrol lebar kotak (ubah di sini) */}
-          <Countdown maxWidth="max-w-[360px]" />
+          <Countdown maxWidth="max-w-[360px]" className="reveal-on-scroll" />
         </div>
       </div>
 
@@ -55,7 +55,7 @@ export default function Event() {
         {/* KARANGAN BUNGA ATAS
             -mb-14 sm:-mb-18 = overlap ke bawah agar nempel ke frame
             w-full max-w-[440px] = lebar garland (ubah max-w untuk resize) */}
-        <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none -mb-18 sm:-mb-18 top-0">
+        <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none -mb-18 sm:-mb-18 top-0 reveal-on-scroll">
           <img
             src="/images/Karangan_Bunga_5_top.webp"
             alt="Karangan Bunga Atas"
@@ -67,7 +67,7 @@ export default function Event() {
         {/* FRAME CARD CONTAINER
             max-w-[400px] = lebar frame (ubah untuk resize)
             px-3 = padding kiri-kanan */}
-        <div className="relative z-10 w-full max-w-[400px] px-3">
+        <div className="relative z-10 w-full max-w-[400px] px-3 reveal-on-scroll-zoom">
           <div className="relative w-full">
             {/* Frame dekoratif (Frame_4_crop.webp) */}
             <img

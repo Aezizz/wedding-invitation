@@ -6,6 +6,7 @@ import Event from "./components/Event/Event";
 import Story from "./components/Story/Story";
 import GiftSection from "./components/GiftSection";
 import useScrollSpy from "./hooks/useScrollSpy";
+import useScrollReveal from "./hooks/useScrollReveal";
 import { submitRSVP, getRSVPs } from "./utils/api";
 import { weddingData } from "./data/weddingData";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -51,6 +52,9 @@ export default function App() {
     "hadiah",
     "rsvp",
   ]);
+
+  // Animasi Bi-directional Scroll Reveal (Reversible saat scroll naik & turun)
+  useScrollReveal(isOpen);
 
   // Baca Nama Tamu dari parameter URL (?to=NamaTamu)
   useEffect(() => {
@@ -201,16 +205,18 @@ export default function App() {
                   className="min-h-screen w-full py-12 px-4 text-center flex flex-col items-center justify-center relative overflow-hidden"
                 >
                   <div className="w-full max-w-md flex flex-col items-center relative z-20">
-                    <span className="text-xs tracking-[0.3em] font-medium text-accent uppercase block mb-1">
-                      Moments
-                    </span>
-                    <h2 className="font-serif text-3xl md:text-4xl text-accent-light font-medium tracking-wide drop-shadow-sm">
-                      Galeri Bahagia
-                    </h2>
-                    <div className="w-12 h-[1px] bg-accent/50 mx-auto mt-2 mb-2" />
+                    <div className="reveal-on-scroll">
+                      <span className="text-xs tracking-[0.3em] font-medium text-accent uppercase block mb-1">
+                        Moments
+                      </span>
+                      <h2 className="font-serif text-3xl md:text-4xl text-accent-light font-medium tracking-wide drop-shadow-sm">
+                        Galeri Bahagia
+                      </h2>
+                      <div className="w-12 h-[1px] bg-accent/50 mx-auto mt-2 mb-2" />
+                    </div>
 
                     {/* Swiper Card Stack Container */}
-                    <div className="w-[270px] sm:w-[310px] aspect-[3/4] mx-auto py-8">
+                    <div className="w-[270px] sm:w-[310px] aspect-[3/4] mx-auto py-8 reveal-on-scroll-zoom">
                       <Swiper
                         effect="cards"
                         grabCursor={true}
@@ -334,16 +340,18 @@ export default function App() {
                 style={{ backgroundImage: "url('/images/bg1-flipped.webp')" }}
               >
                 <div className="max-w-md w-full flex flex-col items-center">
-                  <span className="text-xs tracking-[0.3em] font-medium text-accent uppercase block mb-1">
-                    Wishes & Greetings
-                  </span>
-                  <h2 className="font-serif text-3xl md:text-4xl text-accent-light font-medium tracking-wide drop-shadow-sm">
-                    RSVP & Doa Restu
-                  </h2>
-                  <div className="w-12 h-[1px] bg-accent/50 mx-auto mt-2 mb-4" />
+                  <div className="reveal-on-scroll">
+                    <span className="text-xs tracking-[0.3em] font-medium text-accent uppercase block mb-1">
+                      Wishes & Greetings
+                    </span>
+                    <h2 className="font-serif text-3xl md:text-4xl text-accent-light font-medium tracking-wide drop-shadow-sm">
+                      RSVP & Doa Restu
+                    </h2>
+                    <div className="w-12 h-[1px] bg-accent/50 mx-auto mt-2 mb-4" />
+                  </div>
 
                   {/* Tab Switcher: Form vs Komentar Tamu */}
-                  <div className="flex gap-2 p-1.5 rounded-2xl bg-white/20 backdrop-blur-md border border-white/20 mb-4 w-full max-w-xs shadow-sm">
+                  <div className="flex gap-2 p-1.5 rounded-2xl bg-white/20 backdrop-blur-md border border-white/20 mb-4 w-full max-w-xs shadow-sm reveal-on-scroll">
                     <button
                       type="button"
                       onClick={() => setRsvpTab("form")}
@@ -372,7 +380,7 @@ export default function App() {
                   {rsvpTab === "form" && (
                     <form
                       onSubmit={handleRSVPSubmit}
-                      className="glass-card p-5 rounded-3xl text-left shadow-lg border border-secondary/20 w-full max-w-xs animate-fade-in"
+                      className="glass-card p-5 rounded-3xl text-left shadow-lg border border-secondary/20 w-full max-w-xs animate-fade-in reveal-on-scroll"
                     >
                       <div className="mb-3">
                         <label className="text-[10px] font-semibold uppercase text-charcoal/70 tracking-wider block mb-1">
@@ -464,20 +472,22 @@ export default function App() {
                 className="py-16 text-center text-xs text-charcoal/80 px-6 relative overflow-hidden bg-cover bg-center bg-no-repeat"
                 style={{ backgroundImage: "url('/images/bg1.webp')" }}
               >
-                <div className="w-10 h-10 rounded-full border border-accent/40 flex items-center justify-center text-accent text-xs mx-auto mb-3 font-serif">
-                  R&H
+                <div className="reveal-on-scroll">
+                  <div className="w-10 h-10 rounded-full border border-accent/40 flex items-center justify-center text-accent text-xs mx-auto mb-3 font-serif">
+                    R&H
+                  </div>
+                  <h3 className="font-serif text-2xl text-secondary font-semibold mb-2">
+                    {weddingData.couple.groom.shortName} & {weddingData.couple.bride.shortName}
+                  </h3>
+                  <p className="text-[11px] text-charcoal/75 max-w-xs mx-auto leading-relaxed mb-6 italic">
+                    Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i
+                    berkenan hadir dan memberikan doa restu.
+                  </p>
+                  <div className="w-12 h-[1px] bg-accent/40 mx-auto mb-4" />
+                  <p className="text-[10px] text-charcoal/50 font-mono tracking-wider">
+                    © 2026 {weddingData.couple.groom.shortName} & {weddingData.couple.bride.shortName} Wedding Invitation
+                  </p>
                 </div>
-                <h3 className="font-serif text-2xl text-secondary font-semibold mb-2">
-                  {weddingData.couple.groom.shortName} & {weddingData.couple.bride.shortName}
-                </h3>
-                <p className="text-[11px] text-charcoal/75 max-w-xs mx-auto leading-relaxed mb-6 italic">
-                  Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i
-                  berkenan hadir dan memberikan doa restu.
-                </p>
-                <div className="w-12 h-[1px] bg-accent/40 mx-auto mb-4" />
-                <p className="text-[10px] text-charcoal/50 font-mono tracking-wider">
-                  © 2026 {weddingData.couple.groom.shortName} & {weddingData.couple.bride.shortName} Wedding Invitation
-                </p>
               </footer>
             </main>
 
