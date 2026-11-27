@@ -58,7 +58,7 @@ export default function Event() {
           <img
             src="/images/Karangan_Bunga_5_top.webp"
             alt="Karangan Bunga Atas"
-            className="w-full h-auto block animate-sway-garland drop-shadow-md "
+            className="w-full h-auto block animate-sway-garland"
             draggable="false"
           />
         </div>
@@ -120,7 +120,8 @@ export default function Event() {
                     {currentEvent.dayName ? `${currentEvent.dayName},` : ""}
                   </span>
                   <span className="font-serif text-5xl sm:text-6xl text-[#1e293b] font-normal leading-none my-1 tracking-tight">
-                    {currentEvent.dateNumber || currentEvent.dateFormatted?.split(" ")[0]}
+                    {currentEvent.dateNumber ||
+                      currentEvent.dateFormatted?.split(" ")[0]}
                   </span>
                   <span className="font-serif text-base sm:text-lg text-[#1e293b] font-normal leading-tight">
                     {currentEvent.monthYear ||
@@ -137,7 +138,7 @@ export default function Event() {
                 <p className="font-serif text-sm sm:text-base text-[#1e293b] font-normal leading-snug max-w-[280px]">
                   {currentEvent.venue}
                 </p>
-
+                <div className="w-16 h-[1px] bg-[#3b5368]/20 my-1" />
                 {/* Alamat Tambahan (Hanya ditampilkan di Resepsi jika ada) */}
                 {activeTab !== 0 && currentEvent.address && (
                   <p className="font-roboto text-[11px] sm:text-xs text-[#475569] mt-1 max-w-[280px] leading-relaxed line-clamp-2">

@@ -52,11 +52,11 @@ export default function BrideGroom() {
               </p>
             </div>
 
-            {/* Bunga Kiri Atas (Rotated 180 & Sway) */}
+            {/* Bunga Kiri Atas (Rotated 195 & Smooth Sway) */}
             <img
               src="/images/Aksesoris_5.webp"
               alt="Bunga Kiri Atas"
-              className="absolute z-30 pointer-events-none select-none animate-sway-flower-tl drop-shadow-md rotate-195"
+              className="absolute z-30 pointer-events-none select-none animate-sway-flower-tl"
               draggable="false"
               style={{
                 width: "80%",
@@ -65,11 +65,11 @@ export default function BrideGroom() {
               }}
             />
 
-            {/* Bunga Kanan Bawah (Sway) */}
+            {/* Bunga Kanan Bawah (Smooth Sway) */}
             <img
               src="/images/Bunga_Corner.webp"
               alt="Bunga Kanan Bawah"
-              className="absolute z-30 pointer-events-none select-none animate-sway-flower-br drop-shadow-md"
+              className="absolute z-30 pointer-events-none select-none animate-sway-flower-br"
               draggable="false"
               style={{
                 width: "30%",
@@ -154,7 +154,7 @@ export default function BrideGroom() {
             <img
               src="/images/Aksesoris_2.webp"
               alt="Janur Kuning"
-              className="absolute -top-40 -right-48 w-100 sm:w-44 z-30 pointer-events-none select-none drop-shadow-md reveal-on-scroll-zoom reveal-delay-5"
+              className="absolute -top-40 -right-48 w-100 sm:w-44 z-30 pointer-events-none select-none reveal-on-scroll-zoom reveal-delay-5"
             />
 
             {/* Base Frame: Frame_4_crop.webp */}

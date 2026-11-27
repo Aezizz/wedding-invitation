@@ -220,40 +220,13 @@ img {
   image-rendering: auto;
 }
 
-/* Floral Sway Gentle Breeze Animations */
-@keyframes floralSwayBottomLeft {
-  0%, 100% {
-    transform: rotate(0deg) translate3d(0, 0, 0);
-  }
-  38% {
-    transform: rotate(2.5deg) translate3d(2px, -2px, 0);
-  }
-  72% {
-    transform: rotate(-1.8deg) translate3d(-2px, 1px, 0);
-  }
-}
-
-@keyframes floralSwayTopRight {
-  0%, 100% {
-    transform: rotate(180deg) translate3d(0, 0, 0);
-  }
-  38% {
-    transform: rotate(182.5deg) translate3d(2px, -2px, 0);
-  }
-  72% {
-    transform: rotate(177.5deg) translate3d(-2px, 2px, 0);
-  }
-}
-
+/* Floral Sway Gentle Breeze Animations — Ultra Smooth Harmonic Waves */
 @keyframes floralSwayTopLeft {
   0%, 100% {
-    transform: rotate(180deg) translate3d(0, 0, 0);
+    transform: rotate(195deg) translate3d(0, 0, 0);
   }
-  38% {
-    transform: rotate(182.5deg) translate3d(2px, 2px, 0);
-  }
-  72% {
-    transform: rotate(177.5deg) translate3d(-1px, -1px, 0);
+  50% {
+    transform: rotate(193deg) translate3d(1px, -1.5px, 0);
   }
 }
 
@@ -261,39 +234,22 @@ img {
   0%, 100% {
     transform: rotate(0deg) translate3d(0, 0, 0);
   }
-  38% {
-    transform: rotate(-2.5deg) translate3d(-2px, -2px, 0);
+  50% {
+    transform: rotate(1.8deg) translate3d(-1px, -1px, 0);
   }
-  72% {
-    transform: rotate(1.8deg) translate3d(1px, 1px, 0);
-  }
-}
-
-.animate-sway-flower-bl {
-  transform: rotate(0deg);
-  transform-origin: bottom left;
-  animation: floralSwayBottomLeft 6s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-sway-flower-tr {
-  transform: rotate(180deg);
-  transform-origin: center;
-  animation: floralSwayTopRight 6.8s ease-in-out infinite 0.8s;
-  will-change: transform;
 }
 
 .animate-sway-flower-tl {
-  transform: rotate(180deg);
+  transform: rotate(195deg);
   transform-origin: center;
-  animation: floralSwayTopLeft 6s ease-in-out infinite;
+  animation: floralSwayTopLeft 8.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
   will-change: transform;
 }
 
 .animate-sway-flower-br {
   transform: rotate(0deg);
   transform-origin: bottom right;
-  animation: floralSwayBottomRight 6.8s ease-in-out infinite 0.8s;
+  animation: floralSwayBottomRight 9.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
   will-change: transform;
 }
 
@@ -302,13 +258,13 @@ img {
     transform: rotate(0deg) translate3d(0, 0, 0);
   }
   50% {
-    transform: rotate(0.4deg) translate3d(0, 1px, 0);
+    transform: rotate(0.4deg) translate3d(0, 1.2px, 0);
   }
 }
 
 .animate-sway-garland {
   transform-origin: top center;
-  animation: floralGarlandSway 7s ease-in-out infinite;
+  animation: floralGarlandSway 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
   will-change: transform;
 }
 
