@@ -16,6 +16,7 @@ import "swiper/css/effect-cards";
 
 export default function App() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isCoverDismissed, setIsCoverDismissed] = useState(false);
   const [guestName, setGuestName] = useState("Tamu Undangan");
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeLightbox, setActiveLightbox] = useState(null);
@@ -87,6 +88,9 @@ export default function App() {
   // Buka Undangan & Putar Musik
   const handleOpenInvitation = () => {
     setIsOpen(true);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
     if (audioRef.current) {
       audioRef.current
         .play()
@@ -148,21 +152,24 @@ export default function App() {
         {/* Audio Element Background */}
         <audio ref={audioRef} loop src={weddingData.media.musicUrl} preload="auto" />
 
-        {/* 1. Cover Screen Opening */}
-        {!isOpen && (
-          <OpeningModal guestName={guestName} onOpen={handleOpenInvitation} />
+        {/* 1. Cover Screen Opening (Overlay Fixed z-50 di atas konten utama) */}
+        {!isCoverDismissed && (
+          <OpeningModal
+            guestName={guestName}
+            onOpen={handleOpenInvitation}
+            onCloseComplete={() => setIsCoverDismissed(true)}
+          />
         )}
 
-        {/* 2. Main Invitation Content */}
-        {isOpen && (
-          <div className="animate-fade-in-up pb-24">
-            <main className="w-full">
-              {/* =========================================================================
-                  BAGIAN 1: HERO BANNER (Halaman Pembuka Pertama Setelah Buka Undangan)
-                  Komponen: src/components/Hero/Hero.jsx
-                  Isi: Nama Mempelai, Tanggal, & Foto Prewedding Utama
-              ========================================================================= */}
-              <Hero />
+        {/* 2. Main Invitation Content (sudah siap di DOM di balik cover, zero white flash) */}
+        <div className="pb-24">
+          <main className="w-full">
+            {/* =========================================================================
+                BAGIAN 1: HERO BANNER (Halaman Pembuka Pertama Setelah Buka Undangan)
+                Komponen: src/components/Hero/Hero.jsx
+                Isi: Nama Mempelai, Tanggal, & Foto Prewedding Utama
+            ========================================================================= */}
+            <Hero isPlaying={isOpen} />
 
               {/* =========================================================================
                   BAGIAN 2 & 3: AYAT SUCI AL-QUR'AN & PASANGAN MEMPELAI
@@ -492,40 +499,43 @@ export default function App() {
             </main>
 
             {/* 3. Floating Bottom Navigation Bar */}
-            <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 glass-card px-4 py-2.5 rounded-full flex gap-4 sm:gap-5 shadow-xl backdrop-blur-md border border-accent/30 max-w-[390px] w-[90%] justify-around">
-              {navItems.map((item) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    className={`flex flex-col items-center transition-all duration-300 ${
-                      isActive ? "text-secondary scale-110 font-bold" : "text-charcoal/45 hover:text-charcoal"
-                    }`}
-                  >
-                    <span className="text-sm">{item.icon}</span>
-                    <span className="text-[9px] uppercase tracking-wider mt-0.5">
-                      {item.label}
-                    </span>
-                  </a>
-                );
-              })}
-            </nav>
+            {isOpen && (
+              <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 glass-card px-4 py-2.5 rounded-full flex gap-4 sm:gap-5 shadow-xl backdrop-blur-md border border-accent/30 max-w-[390px] w-[90%] justify-around animate-fade-in-up">
+                {navItems.map((item) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      className={`flex flex-col items-center transition-all duration-300 ${
+                        isActive ? "text-secondary scale-110 font-bold" : "text-charcoal/45 hover:text-charcoal"
+                      }`}
+                    >
+                      <span className="text-sm">{item.icon}</span>
+                      <span className="text-[9px] uppercase tracking-wider mt-0.5">
+                        {item.label}
+                      </span>
+                    </a>
+                  );
+                })}
+              </nav>
+            )}
 
             {/* 4. Floating Music Player (Spinning Disc) */}
-            <button
-              onClick={toggleAudio}
-              className={`fixed top-5 right-5 z-40 w-11 h-11 rounded-full glass-card flex items-center justify-center shadow-lg border border-accent/40 cursor-pointer active:scale-90 transition-transform ${
-                isPlaying ? "animate-spin-slow text-accent" : "text-charcoal/40"
-              }`}
-              title={isPlaying ? "Jeda Musik" : "Putar Musik"}
-            >
-              <div className="w-8 h-8 rounded-full bg-secondary/15 flex items-center justify-center text-sm">
-                {isPlaying ? "🎵" : "🔇"}
-              </div>
-            </button>
+            {isOpen && (
+              <button
+                onClick={toggleAudio}
+                className={`fixed top-5 right-5 z-40 w-11 h-11 rounded-full glass-card flex items-center justify-center shadow-lg border border-accent/40 cursor-pointer active:scale-90 transition-transform animate-fade-in ${
+                  isPlaying ? "animate-spin-slow text-accent" : "text-charcoal/40"
+                }`}
+                title={isPlaying ? "Jeda Musik" : "Putar Musik"}
+              >
+                <div className="w-8 h-8 rounded-full bg-secondary/15 flex items-center justify-center text-sm">
+                  {isPlaying ? "🎵" : "🔇"}
+                </div>
+              </button>
+            )}
           </div>
-        )}
       </div>
     </div>
 

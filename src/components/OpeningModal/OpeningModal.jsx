@@ -15,7 +15,7 @@ const UI_APPEAR_AT_SECOND = 5;
 
 // ============================================================================
 
-export default function OpeningModal({ guestName, onOpen }) {
+export default function OpeningModal({ guestName, onOpen, onCloseComplete }) {
   const [isClosing, setIsClosing] = useState(false);
   const [showUI, setShowUI] = useState(false); // kontrol animasi muncul UI
   const videoRef = useRef(null);
@@ -60,14 +60,20 @@ export default function OpeningModal({ guestName, onOpen }) {
   }, []);
 
   // --------------------------------------------------------------------------
-  // Klik tombol Buka Undangan
+  // Klik tombol Buka Undangan:
+  // 1. Langsung panggil onOpen() agar musik mulai berputar & Hero di belakang aktif
+  // 2. Berikan animasi fade-out + scale-105 halus pada overlay cover
+  // 3. Setelah transisi selesai (700ms), panggil onCloseComplete() untuk unmount
   // --------------------------------------------------------------------------
   const handleOpenClick = () => {
     setIsClosing(true);
-    // Delay 600ms untuk animasi fade-out sebelum unmount
+    if (onOpen) onOpen();
+
     setTimeout(() => {
-      onOpen();
-    }, 600);
+      if (onCloseComplete) {
+        onCloseComplete();
+      }
+    }, 700);
   };
 
   return (
@@ -111,15 +117,15 @@ export default function OpeningModal({ guestName, onOpen }) {
             ? "opacity-100 translate-y-0" // ← muncul
             : "opacity-0 translate-y-6 pointer-events-none" // ← tersembunyi
         }`}
-        style={{ top: "70%" }} // ← UBAH ANGKA INI untuk geser posisi vertikal
+        style={{ top: "50%" }} // ← UBAH ANGKA INI untuk geser posisi vertikal
       >
         {/* ==================================================================
             KOTAK 1: Kepada Yth. / Nama Tamu
             Kaca gelap semi-transparan dengan border tipis
         ================================================================== */}
         <div
-          className="w-full max-w-[300px] px-5 py-3.5 rounded-2xl text-center border border-white/30 shadow-2xl backdrop-blur-md"
-          style={{ background: "rgba(0,0,0,0.38)" }}
+          className="w-full max-w-[300px] px-5 py-1 rounded-2xl text-center"
+          // style={{ background: "rgba(0,0,0,0.38)" }}
         >
           <span className="text-[10px] text-white/70 uppercase tracking-[0.25em] block mb-1 font-medium">
             Kepada Yth. Bapak/Ibu/Saudara/i:
@@ -139,7 +145,7 @@ export default function OpeningModal({ guestName, onOpen }) {
         <div className="w-full max-w-[280px] flex flex-col items-center">
           <button
             onClick={handleOpenClick}
-            className="group w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-accent to-[#d8b056] text-charcoal font-semibold text-xs tracking-widest uppercase shadow-xl hover:shadow-accent/50 transition-all duration-300 active:scale-95 cursor-pointer flex items-center justify-center gap-2 animate-pulse-gold"
+            className="opacity-85 group w-full py-3.5 px-6 rounded-full bg-[#fffa93] text-charcoal font-semibold text-xs tracking-widest uppercase shadow-xl hover:shadow-accent/50 transition-all duration-300 active:scale-95 cursor-pointer flex items-center justify-center gap-2 animate-pulse-gold"
           >
             <span className="text-sm">✉️</span>
             <span>BUKA UNDANGAN</span>

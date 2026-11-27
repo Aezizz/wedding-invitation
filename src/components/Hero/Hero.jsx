@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from "react";
 import { weddingData } from "../../data/weddingData";
 
-export default function Hero() {
+export default function Hero({ isPlaying = false }) {
   const videoRef = useRef(null);
 
   // Batas waktu: putar intro 0 - 8 detik, potong akhir video, lalu loop di detik 6.0 - 8.0
@@ -9,7 +9,7 @@ export default function Hero() {
   const LOOP_END = 8.0;
 
   useEffect(() => {
-    if (videoRef.current) {
+    if (videoRef.current && isPlaying) {
       const playPromise = videoRef.current.play();
       if (playPromise !== undefined) {
         playPromise.catch((err) => {
@@ -17,7 +17,7 @@ export default function Hero() {
         });
       }
     }
-  }, []);
+  }, [isPlaying]);
 
   const handleTimeUpdate = (e) => {
     const video = e.target;
@@ -43,7 +43,6 @@ export default function Hero() {
       */}
       <video
         ref={videoRef}
-        autoPlay
         muted
         playsInline
         preload="auto"
