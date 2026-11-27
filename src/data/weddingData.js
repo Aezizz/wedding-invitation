@@ -57,31 +57,36 @@ export const weddingData = {
 
   // Agenda Acara (Akad & Resepsi)
   events: {
-    targetCountdown: "2026-12-25T08:00:00+07:00", // Format ISO
+    targetCountdown: "2026-12-20T08:00:00+07:00", // Format ISO
     akad: {
       number: "01",
       title: "Akad Nikah",
-      dayName: "Jumat",
-      dateFormatted: "25 Desember 2026",
-      time: "08:00 - 10:00 WIB",
-      venue: "Masjid Jami An-Nur",
+      dayName: "Minggu",
+      dateNumber: "20",
+      monthYear: "Desember 2026",
+      dateFormatted: "20 Desember 2026",
+      time: "08.00 - 10.00",
+      venue: "Masjid Baiturrahman",
       address:
         "Jl. Bella Casa Residence, Tirtajaya, Kec. Sukmajaya, Kota Depok, Jawa Barat 16412",
       mapsUrl: "https://maps.app.goo.gl/jdomYHgHJUTFQqxaA",
+      note: "Note : Khusus Keluarga",
       calendarLink:
-        "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+Nikah+Resky+%26+Hana&dates=20261225T010000Z/20261225T030000Z&details=Pernikahan+Resky+%26+Hana&location=Masjid+Agung+Baiturrahman",
+        "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+Nikah+Resky+%26+Hana&dates=20261220T010000Z/20261220T030000Z&details=Pernikahan+Resky+%26+Hana&location=Masjid+Agung+Baiturrahman",
     },
     resepsi: {
       number: "02",
       title: "Resepsi Pernikahan",
-      dayName: "Jumat",
-      dateFormatted: "25 Desember 2026",
-      time: "11:00 - 16:00 WIB",
+      dayName: "Minggu",
+      dateNumber: "20",
+      monthYear: "Desember 2026",
+      dateFormatted: "20 Desember 2026",
+      time: "11.00 - 16.00 WIB",
       venue: "Gedung Kencana Ballroom",
       address: "Jl. Jend. Sudirman Kav. 45, Semanggi, Jakarta Selatan",
       mapsUrl: "https://maps.google.com/?q=Gedung+Kencana+Ballroom",
       calendarLink:
-        "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi+Pernikahan+Resky+%26+Hana&dates=20261225T040000Z/20261225T090000Z&details=Resepsi+Pernikahan+Resky+%26+Hana&location=Gedung+Kencana+Ballroom",
+        "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi+Pernikahan+Resky+%26+Hana&dates=20261220T040000Z/20261220T090000Z&details=Resepsi+Pernikahan+Resky+%26+Hana&location=Gedung+Kencana+Ballroom",
     },
   },
 
@@ -103,7 +108,13 @@ export const weddingData = {
       year: "2026",
       title: "Our Forever Begins",
       description:
-        "Hari demi hari kami lalui dengan cerita, tawa, doa, dan proses untuk saling memahami. Perjalanan ini mengajarkan kami bahwa cinta bukan hanya tentang menemukan seseorang, tetapi tentang memilih untuk tetap bersama dan bertumbuh dalam setiap keadaan.\n Kini, dengan penuh rasa syukur, kami siap melangkah ke babak baru. Mengikat janji, menyatukan dua perjalanan, dan menjadikan pertemuan yang dahulu begitu sederhana sebagai awal dari selamanya.",
+        "Hari demi hari kami lalui dengan cerita, tawa, doa, dan proses untuk saling memahami. Perjalanan ini mengajarkan kami bahwa cinta bukan hanya tentang menemukan seseorang, tetapi tentang memilih untuk tetap bersama dan bertumbuh dalam setiap keadaan.",
+    },
+    {
+      year: "",
+      title: "Next Journey Of Love",
+      description:
+        " Kini, dengan penuh rasa syukur, kami siap melangkah ke babak baru. Mengikat janji, menyatukan dua perjalanan, dan menjadikan pertemuan yang dahulu begitu sederhana sebagai awal dari selamanya.",
     },
   ],
 

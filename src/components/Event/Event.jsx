@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { weddingData } from "../../data/weddingData";
 import Countdown from "./Countdown";
-import TypewriterOnScroll from "../Animations/TypewriterOnScroll";
 
 export default function Event() {
   const { akad, resepsi } = weddingData.events;
@@ -108,49 +107,50 @@ export default function Event() {
                 ))}
               </div>
 
-              {/* DETAIL ACARA (berubah sesuai tab aktif) */}
+              {/* DETAIL ACARA (Hierarki tipografi sesuai desain) */}
               <div className="w-full flex flex-col items-center text-center my-auto">
-                {/* Badge nomor acara */}
-                <div className="w-7 h-7 rounded-full bg-[#3b5368]/10 text-[#3b5368] border border-[#3b5368]/25 flex items-center justify-center mb-1.5 font-serif italic text-xs font-bold">
-                  {currentEvent.number}
-                </div>
-
-                {/* Judul acara */}
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#1e293b] tracking-wide mb-1.5">
+                {/* 1. Judul Acara */}
+                <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[#1e293b] tracking-wide mb-2 sm:mb-3">
                   {currentEvent.title}
                 </h3>
 
-                {/* Tanggal */}
-                <div className="flex items-center gap-1.5 font-roboto text-xs sm:text-[13px] font-medium text-[#334155] mb-1">
-                  <span>🗓️</span>
-                  <span>
-                    {currentEvent.dayName}, {currentEvent.dateFormatted}
+                {/* 2. Hierarki Tanggal: Hari -> Angka Tanggal Besar -> Bulan & Tahun */}
+                <div className="flex flex-col items-center my-0.5">
+                  <span className="font-serif text-base sm:text-lg text-[#1e293b] font-normal leading-tight">
+                    {currentEvent.dayName ? `${currentEvent.dayName},` : ""}
+                  </span>
+                  <span className="font-serif text-5xl sm:text-6xl text-[#1e293b] font-normal leading-none my-1 tracking-tight">
+                    {currentEvent.dateNumber || currentEvent.dateFormatted?.split(" ")[0]}
+                  </span>
+                  <span className="font-serif text-base sm:text-lg text-[#1e293b] font-normal leading-tight">
+                    {currentEvent.monthYear ||
+                      currentEvent.dateFormatted?.split(" ").slice(1).join(" ")}
                   </span>
                 </div>
 
-                {/* Waktu */}
-                <div className="flex items-center gap-1.5 font-roboto text-xs text-[#475569] mb-2">
-                  <span>⏰</span>
-                  <span>{currentEvent.time}</span>
-                </div>
-
-                {/* Garis pemisah */}
-                <div className="w-16 h-[1px] bg-[#3b5368]/20 my-1" />
-
-                {/* Nama venue — Animasi Opsi 3: Typewriter on Scroll */}
-                <p className="font-roboto text-xs sm:text-[13px] font-semibold text-[#1e293b] mt-1.5">
-                  <TypewriterOnScroll key={currentEvent.venue} text={currentEvent.venue} speed={30} />
+                {/* 3. Waktu Acara */}
+                <p className="font-serif text-sm sm:text-base text-[#1e293b] font-normal mt-2.5 sm:mt-3 mb-0.5">
+                  {currentEvent.time}
                 </p>
 
-                {/* Alamat — Animasi Opsi 3: Typewriter on Scroll */}
-                <p className="font-roboto text-[11px] sm:text-xs text-[#475569] mt-0.5 max-w-[280px] leading-relaxed line-clamp-2">
-                  <TypewriterOnScroll key={currentEvent.address} text={currentEvent.address} speed={20} delay={350} />
+                {/* 4. Nama Venue */}
+                <p className="font-serif text-sm sm:text-base text-[#1e293b] font-normal leading-snug max-w-[280px]">
+                  {currentEvent.venue}
                 </p>
-                <span>
-                  <p className="font-roboto font-bold text-[15px] sm:text-xs text-[#475569] mt-0.5 max-w-[280px] leading-relaxed line-clamp-2">
-                    NOTED: KHUSUS KELUARGA
+
+                {/* Alamat Tambahan (Hanya ditampilkan di Resepsi jika ada) */}
+                {activeTab !== 0 && currentEvent.address && (
+                  <p className="font-roboto text-[11px] sm:text-xs text-[#475569] mt-1 max-w-[280px] leading-relaxed line-clamp-2">
+                    {currentEvent.address}
                   </p>
-                </span>
+                )}
+
+                {/* 5. Catatan Khusus (HANYA untuk Akad Nikah, TIDAK digabung dengan Resepsi) */}
+                {activeTab === 0 && currentEvent.note && (
+                  <p className="font-serif italic text-sm sm:text-base text-[#1e293b] mt-3 sm:mt-4">
+                    {currentEvent.note}
+                  </p>
+                )}
               </div>
 
               {/* ACTION BUTTONS
