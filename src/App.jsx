@@ -4,7 +4,7 @@ import Hero from "./components/Hero/Hero";
 import BrideGroom from "./components/BrideGroom/BrideGroom";
 import Event from "./components/Event/Event";
 import Story from "./components/Story/Story";
-import GiftSection from "./components/GiftSection";
+import GiftRSVP from "./components/GiftRSVP/GiftRSVP";
 import useScrollSpy from "./hooks/useScrollSpy";
 import useScrollReveal from "./hooks/useScrollReveal";
 import { submitRSVP, getRSVPs } from "./utils/api";
@@ -330,149 +330,19 @@ export default function App() {
                 />
               </div>
 
-              {/* =========================================================================
-                  BAGIAN 8: KADO PERNIKAHAN / WEDDING GIFT & AMPAO ONLINE
-                  Komponen: src/components/GiftSection.jsx
-                  Isi: Nomor Rekening Bank BCA/Mandiri, Tombol Salin No. Rek, & Kirim Hadiah Fisik
+                            {/* =========================================================================
+                  BAGIAN 8 & 9: WEDDING GIFT + RSVP (GABUNGAN)
+                  Komponen: src/components/GiftRSVP/GiftRSVP.jsx
               ========================================================================= */}
-              <GiftSection />
-
-              {/* =========================================================================
-                  BAGIAN 9: RSVP & BUKU UCAPAN TAMU (Wishes & Greetings)
-                  Isi: Form konfirmasi kehadiran (Hadir/Tidak) & Daftar ucapan doa dari tamu
-              ========================================================================= */}
-              <section
-                id="rsvp"
-                className="min-h-screen w-full py-16 px-6 text-center flex flex-col items-center justify-center relative overflow-hidden bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/bg1-flipped.webp')" }}
-              >
-                <div className="max-w-md w-full flex flex-col items-center">
-                  <div className="reveal-on-scroll">
-                    <span className="text-xs tracking-[0.3em] font-medium text-accent uppercase block mb-1">
-                      Wishes & Greetings
-                    </span>
-                    <h2 className="font-serif text-3xl md:text-4xl text-accent-light font-medium tracking-wide drop-shadow-sm">
-                      RSVP & Doa Restu
-                    </h2>
-                    <div className="w-12 h-[1px] bg-accent/50 mx-auto mt-2 mb-4" />
-                  </div>
-
-                  {/* Tab Switcher: Form vs Komentar Tamu */}
-                  <div className="flex gap-2 p-1.5 rounded-2xl bg-white/20 backdrop-blur-md border border-white/20 mb-4 w-full max-w-xs shadow-sm reveal-on-scroll">
-                    <button
-                      type="button"
-                      onClick={() => setRsvpTab("form")}
-                      className={`flex-1 py-1.5 rounded-xl text-xs font-semibold tracking-wider transition-all duration-300 cursor-pointer ${
-                        rsvpTab === "form"
-                          ? "bg-secondary text-primary shadow-md"
-                          : "text-white/80 hover:text-white"
-                      }`}
-                    >
-                      ✍️ Kirim Ucapan
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setRsvpTab("comments")}
-                      className={`flex-1 py-1.5 rounded-xl text-xs font-semibold tracking-wider transition-all duration-300 cursor-pointer ${
-                        rsvpTab === "comments"
-                          ? "bg-secondary text-primary shadow-md"
-                          : "text-white/80 hover:text-white"
-                      }`}
-                    >
-                      💌 Doa Tamu ({comments.length})
-                    </button>
-                  </div>
-
-                  {/* Tab 1: Form Input RSVP */}
-                  {rsvpTab === "form" && (
-                    <form
-                      onSubmit={handleRSVPSubmit}
-                      className="glass-card p-5 rounded-3xl text-left shadow-lg border border-secondary/20 w-full max-w-xs animate-fade-in reveal-on-scroll"
-                    >
-                      <div className="mb-3">
-                        <label className="text-[10px] font-semibold uppercase text-charcoal/70 tracking-wider block mb-1">
-                          Nama Anda
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          placeholder="Nama lengkap Anda"
-                          className="w-full px-3.5 py-2 bg-white/80 border border-secondary/25 rounded-xl focus:outline-none focus:border-secondary text-xs text-charcoal"
-                          value={form.name}
-                          onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        />
-                      </div>
-
-                      <div className="mb-3">
-                        <label className="text-[10px] font-semibold uppercase text-charcoal/70 tracking-wider block mb-1">
-                          Konfirmasi Kehadiran
-                        </label>
-                        <select
-                          className="w-full px-3.5 py-2 bg-white/80 border border-secondary/25 rounded-xl focus:outline-none focus:border-secondary text-xs text-charcoal"
-                          value={form.attendance}
-                          onChange={(e) => setForm({ ...form, attendance: e.target.value })}
-                        >
-                          <option value="Hadir">🎉 Insya Allah Hadir</option>
-                          <option value="Tidak Hadir">🙏 Mohon Maaf Belum Bisa</option>
-                          <option value="Masih Ragu">⏳ Belum Pasti</option>
-                        </select>
-                      </div>
-
-                      <div className="mb-3.5">
-                        <label className="text-[10px] font-semibold uppercase text-charcoal/70 tracking-wider block mb-1">
-                          Ucapan & Doa Restu
-                        </label>
-                        <textarea
-                          rows="3"
-                          required
-                          placeholder="Tuliskan ucapan dan doa terbaik..."
-                          className="w-full px-3.5 py-2 bg-white/80 border border-secondary/25 rounded-xl focus:outline-none focus:border-secondary text-xs text-charcoal resize-none leading-relaxed"
-                          value={form.message}
-                          onChange={(e) => setForm({ ...form, message: e.target.value })}
-                        />
-                      </div>
-
-                      <button
-                        type="submit"
-                        disabled={submittingRSVP}
-                        className="w-full py-2.5 bg-secondary text-primary font-semibold rounded-xl text-xs tracking-wider uppercase shadow-md hover:bg-secondary/90 cursor-pointer active:scale-98 transition-all disabled:opacity-50 flex items-center justify-center gap-1.5"
-                      >
-                        {submittingRSVP ? "MENGIRIMKAN..." : "KIRIM UCAPAN DOA 💌"}
-                      </button>
-                    </form>
-                  )}
-
-                  {/* Tab 2: List Doa Tamu Undangan */}
-                  {rsvpTab === "comments" && (
-                    <div className="w-full max-w-xs max-h-[300px] overflow-y-auto text-left flex flex-col gap-2.5 pr-1 animate-fade-in">
-                      {comments.map((c, i) => (
-                        <div
-                          key={i}
-                          className="p-3.5 bg-white/80 backdrop-blur-sm border border-secondary/15 rounded-2xl text-xs shadow-xs"
-                        >
-                          <div className="flex items-center justify-between mb-1">
-                            <span className="font-semibold text-secondary text-xs">
-                              {c.name}
-                            </span>
-                            <span
-                              className={`text-[8px] font-bold px-2 py-0.5 rounded-full ${
-                                c.attendance === "Hadir"
-                                ? "bg-secondary/10 text-secondary border border-secondary/20"
-                                : "bg-accent/15 text-accent-dark border border-accent/25"
-                              }`}
-                            >
-                              {c.attendance}
-                            </span>
-                          </div>
-                          <p className="text-charcoal/80 leading-relaxed text-[11px]">
-                            "{c.message}"
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </section>
+              <GiftRSVP
+                form={form}
+                setForm={setForm}
+                rsvpTab={rsvpTab}
+                setRsvpTab={setRsvpTab}
+                comments={comments}
+                submittingRSVP={submittingRSVP}
+                handleRSVPSubmit={handleRSVPSubmit}
+              />
 
               {/* Bagian 9: Footer Penutup (NORMAL - bg1.webp) */}
               <footer

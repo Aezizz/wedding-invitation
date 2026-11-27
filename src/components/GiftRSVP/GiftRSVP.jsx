@@ -1,0 +1,362 @@
+import { useState } from "react";
+import { weddingData } from "../../data/weddingData";
+
+export default function GiftRSVP({
+  form,
+  setForm,
+  rsvpTab,
+  setRsvpTab,
+  comments,
+  submittingRSVP,
+  handleRSVPSubmit,
+}) {
+  const [copiedField, setCopiedField] = useState(null);
+  const [activeGiftTab, setActiveGiftTab] = useState("direct");
+
+  const handleCopy = (text, field) => {
+    navigator.clipboard.writeText(text);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 2000);
+  };
+
+  return (
+    // =========================================================================
+    // SECTION GIFT + RSVP (GABUNGAN)
+    // Background: Background_1.webp (krem — sama dengan Event)
+    // Layout: Dua frame Frame_1.webp (Kado & RSVP) seperti Rangkaian Acara
+    // =========================================================================
+    <section
+      id="hadiah"
+      className="w-full relative overflow-hidden flex flex-col items-center bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: "url('/images/Background_1.webp')" }}
+    >
+      {/* =========================================================================
+          HEADER SECTION — Judul & Dekorasi Atas
+      ========================================================================= */}
+      <div className="w-full flex flex-col items-center pt-14 pb-2 px-4">
+        <div className="reveal-on-scroll text-center">
+          <span className="text-[10px] tracking-[0.3em] font-medium text-[#8b6a2e] uppercase block mb-1">
+            Gift &amp; Wishes
+          </span>
+          <h2 className="font-serif text-3xl text-[#1e293b] font-normal tracking-wide">
+            Kasih &amp; Doa
+          </h2>
+          <div className="w-12 h-[1px] bg-[#c49d48]/50 mx-auto mt-2 mb-1" />
+        </div>
+      </div>
+
+      {/* =========================================================================
+          WRAPPER DUA FRAME (Kado & RSVP) — seperti susunan Rangkaian Acara
+      ========================================================================= */}
+      <div className="relative w-full flex flex-col items-center gap-0 pb-20">
+
+        {/* ===================================================================
+            FRAME 1: WEDDING GIFT / TANDA KASIH
+            Frame_1.webp + Karangan Bunga Atas
+        =================================================================== */}
+        <div className="relative w-full flex flex-col items-center">
+          {/* Karangan Bunga Atas Frame Kado */}
+          <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none -mb-14 top-0 reveal-on-scroll">
+            <img
+              src="/images/Karangan_Bunga_5_top.webp"
+              alt="Karangan Bunga Atas Kado"
+              className="w-full h-auto block animate-sway-garland"
+              draggable="false"
+            />
+          </div>
+
+          {/* Frame Card Kado */}
+          <div className="relative z-10 w-full max-w-[400px] px-3 reveal-on-scroll-zoom">
+            <div className="relative w-full">
+              {/* Frame dekoratif Frame_1.webp */}
+              <img
+                src="/images/Frame_1.webp"
+                alt="Bingkai Wedding Gift"
+                className="w-full h-auto block select-none"
+                draggable="false"
+              />
+
+              {/* CONTENT OVERLAY di atas frame */}
+              <div
+                className="absolute inset-0 z-20 flex flex-col items-center justify-between text-center"
+                style={{
+                  paddingTop: "14%",
+                  paddingBottom: "10%",
+                  paddingLeft: "8%",
+                  paddingRight: "8%",
+                }}
+              >
+                {/* Judul Kado */}
+                <div className="flex flex-col items-center mb-1">
+                  <span className="text-lg">🎁</span>
+                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#1e293b] tracking-wide">
+                    Wedding Gift
+                  </h3>
+                  <p className="font-roboto text-[10px] text-[#475569] max-w-[220px] mt-1 leading-relaxed">
+                    Doa restu Anda merupakan karunia yang sangat berarti. Jika berkenan memberi tanda kasih:
+                  </p>
+                </div>
+
+                {/* TAB PILLS: Transfer Bank | Kirim Kado */}
+                <div className="flex gap-2 w-full max-w-[260px] justify-center mb-2">
+                  {[
+                    { key: "direct", label: "💳 Transfer", emoji: "" },
+                    { key: "shipping", label: "📦 Kirim Kado", emoji: "" },
+                  ].map((tab) => (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      onClick={() => setActiveGiftTab(tab.key)}
+                      className={`flex-1 py-1.5 px-2 rounded-full text-[10px] font-semibold tracking-wider transition-all duration-300 cursor-pointer shadow-xs ${
+                        activeGiftTab === tab.key
+                          ? "bg-[#3b5368] text-white shadow-md scale-102"
+                          : "bg-white/60 hover:bg-white/80 text-[#475569] border border-[#3b5368]/20"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* TAB CONTENT: Transfer Bank */}
+                {activeGiftTab === "direct" && (
+                  <div className="w-full flex flex-col gap-2 my-auto">
+                    {weddingData.gift.directAccounts.map((acc, i) => (
+                      <div
+                        key={i}
+                        className="p-3 bg-white/80 backdrop-blur-sm rounded-xl border border-[#3b5368]/15 shadow-xs flex items-center justify-between text-left"
+                      >
+                        <div>
+                          <span className="text-[9px] font-bold text-[#c49d48] uppercase block tracking-wider mb-0.5">
+                            Bank {acc.bankName}
+                          </span>
+                          <span className="font-mono text-sm font-bold text-[#1e293b] tracking-wider block">
+                            {acc.accountNumber}
+                          </span>
+                          <span className="text-[10px] text-[#475569] block mt-0.5">
+                            a.n. {acc.accountHolder}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(acc.accountNumber, `direct-${i}`)}
+                          className="px-3 py-1.5 bg-[#3b5368] text-white text-[10px] font-bold rounded-lg hover:bg-[#2c3e50] transition-all cursor-pointer shadow-xs active:scale-95 whitespace-nowrap"
+                        >
+                          {copiedField === `direct-${i}` ? "✓ Disalin" : "Salin"}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* TAB CONTENT: Kirim Kado Fisik */}
+                {activeGiftTab === "shipping" && (
+                  <div className="w-full p-4 bg-white/80 backdrop-blur-sm rounded-xl border border-[#3b5368]/15 shadow-xs text-left my-auto">
+                    <span className="text-[9px] font-bold text-[#c49d48] uppercase block mb-1 tracking-wider">
+                      Penerima Kado:
+                    </span>
+                    <p className="font-semibold text-[#1e293b] mb-1 text-xs">
+                      {weddingData.gift.shippingAddress.recipient}{" "}
+                      <span className="font-normal text-[#475569]">
+                        ({weddingData.gift.shippingAddress.phone})
+                      </span>
+                    </p>
+                    <p className="text-[10px] text-[#475569] leading-relaxed mb-3">
+                      {weddingData.gift.shippingAddress.address}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleCopy(
+                          weddingData.gift.shippingAddress.address,
+                          "shipping"
+                        )
+                      }
+                      className="w-full py-2 bg-[#3b5368] text-white text-[10px] font-bold rounded-lg transition-all cursor-pointer text-center block shadow-xs active:scale-98 hover:bg-[#2c3e50]"
+                    >
+                      {copiedField === "shipping"
+                        ? "✓ Alamat Tersalin!"
+                        : "Salin Alamat Lengkap"}
+                    </button>
+                    {weddingData.gift.shippingAddress.notes && (
+                      <span className="text-[9px] text-[#475569]/60 italic text-center block mt-2">
+                        {weddingData.gift.shippingAddress.notes}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ===================================================================
+            FRAME 2: RSVP & UCAPAN DOA
+            Frame_1.webp — layout sama, tanpa garland atas (agar tidak terlalu padat)
+        =================================================================== */}
+        <div
+          id="rsvp"
+          className="relative w-full flex flex-col items-center mt-6"
+        >
+          {/* Frame Card RSVP */}
+          <div className="relative z-10 w-full max-w-[400px] px-3 reveal-on-scroll-zoom">
+            <div className="relative w-full">
+              {/* Frame dekoratif Frame_1.webp */}
+              <img
+                src="/images/Frame_1.webp"
+                alt="Bingkai RSVP"
+                className="w-full h-auto block select-none"
+                draggable="false"
+              />
+
+              {/* CONTENT OVERLAY di atas frame */}
+              <div
+                className="absolute inset-0 z-20 flex flex-col items-center justify-between text-center"
+                style={{
+                  paddingTop: "14%",
+                  paddingBottom: "10%",
+                  paddingLeft: "8%",
+                  paddingRight: "8%",
+                }}
+              >
+                {/* Judul RSVP */}
+                <div className="flex flex-col items-center mb-1">
+                  <span className="text-lg">💌</span>
+                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#1e293b] tracking-wide">
+                    RSVP &amp; Doa Restu
+                  </h3>
+                  <p className="font-roboto text-[10px] text-[#475569] mt-0.5">
+                    Wishes &amp; Greetings
+                  </p>
+                </div>
+
+                {/* TAB PILLS: Kirim Ucapan | Doa Tamu */}
+                <div className="flex gap-2 w-full max-w-[260px] justify-center mb-2">
+                  {[
+                    { key: "form", label: "✍️ Kirim Ucapan" },
+                    { key: "comments", label: `💌 Doa (${comments.length})` },
+                  ].map((tab) => (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      onClick={() => setRsvpTab(tab.key)}
+                      className={`flex-1 py-1.5 px-2 rounded-full text-[10px] font-semibold tracking-wider transition-all duration-300 cursor-pointer shadow-xs ${
+                        rsvpTab === tab.key
+                          ? "bg-[#3b5368] text-white shadow-md scale-102"
+                          : "bg-white/60 hover:bg-white/80 text-[#475569] border border-[#3b5368]/20"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* TAB 1: Form RSVP */}
+                {rsvpTab === "form" && (
+                  <form
+                    onSubmit={handleRSVPSubmit}
+                    className="w-full flex flex-col gap-2 my-auto text-left"
+                  >
+                    {/* Nama */}
+                    <div>
+                      <label className="text-[9px] font-semibold uppercase text-[#475569] tracking-wider block mb-0.5">
+                        Nama Anda
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="Nama lengkap Anda"
+                        className="w-full px-3 py-2 bg-white/80 border border-[#3b5368]/20 rounded-lg focus:outline-none focus:border-[#3b5368] text-[11px] text-[#1e293b]"
+                        value={form.name}
+                        onChange={(e) =>
+                          setForm({ ...form, name: e.target.value })
+                        }
+                      />
+                    </div>
+
+                    {/* Kehadiran */}
+                    <div>
+                      <label className="text-[9px] font-semibold uppercase text-[#475569] tracking-wider block mb-0.5">
+                        Konfirmasi Kehadiran
+                      </label>
+                      <select
+                        className="w-full px-3 py-2 bg-white/80 border border-[#3b5368]/20 rounded-lg focus:outline-none focus:border-[#3b5368] text-[11px] text-[#1e293b]"
+                        value={form.attendance}
+                        onChange={(e) =>
+                          setForm({ ...form, attendance: e.target.value })
+                        }
+                      >
+                        <option value="Hadir">🎉 Insya Allah Hadir</option>
+                        <option value="Tidak Hadir">
+                          🙏 Mohon Maaf Belum Bisa
+                        </option>
+                        <option value="Masih Ragu">⏳ Belum Pasti</option>
+                      </select>
+                    </div>
+
+                    {/* Ucapan */}
+                    <div>
+                      <label className="text-[9px] font-semibold uppercase text-[#475569] tracking-wider block mb-0.5">
+                        Ucapan &amp; Doa Restu
+                      </label>
+                      <textarea
+                        rows="3"
+                        required
+                        placeholder="Tuliskan ucapan dan doa terbaik..."
+                        className="w-full px-3 py-2 bg-white/80 border border-[#3b5368]/20 rounded-lg focus:outline-none focus:border-[#3b5368] text-[11px] text-[#1e293b] resize-none leading-relaxed"
+                        value={form.message}
+                        onChange={(e) =>
+                          setForm({ ...form, message: e.target.value })
+                        }
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={submittingRSVP}
+                      className="w-full py-2.5 bg-[#3b5368] hover:bg-[#2c3e50] text-white font-semibold rounded-lg text-[10px] tracking-wider uppercase shadow-sm cursor-pointer active:scale-98 transition-all disabled:opacity-50 flex items-center justify-center gap-1.5"
+                    >
+                      {submittingRSVP ? "MENGIRIMKAN..." : "KIRIM UCAPAN DOA 💌"}
+                    </button>
+                  </form>
+                )}
+
+                {/* TAB 2: Doa Tamu */}
+                {rsvpTab === "comments" && (
+                  <div className="w-full max-h-[200px] overflow-y-auto text-left flex flex-col gap-2 pr-0.5 my-auto">
+                    {comments.map((c, i) => (
+                      <div
+                        key={i}
+                        className="p-3 bg-white/80 backdrop-blur-sm border border-[#3b5368]/15 rounded-xl text-xs shadow-xs"
+                      >
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="font-semibold text-[#1e293b] text-[11px]">
+                            {c.name}
+                          </span>
+                          <span
+                            className={`text-[8px] font-bold px-2 py-0.5 rounded-full ${
+                              c.attendance === "Hadir"
+                                ? "bg-[#3b5368]/10 text-[#3b5368] border border-[#3b5368]/20"
+                                : "bg-[#c49d48]/15 text-[#8b6a2e] border border-[#c49d48]/25"
+                            }`}
+                          >
+                            {c.attendance}
+                          </span>
+                        </div>
+                        <p className="text-[#475569] leading-relaxed text-[10px]">
+                          "{c.message}"
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* End RSVP Frame */}
+      </div>
+      {/* End Wrapper */}
+    </section>
+  );
+}
