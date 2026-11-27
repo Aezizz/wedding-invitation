@@ -369,3 +369,12 @@ img {
   filter: blur(0px);
 }
 
+/* Staggered Delay Utilities untuk kemunculan objek bertahap (frame -> foto -> tulisan -> bunga) */
+.reveal-delay-1.is-revealed { transition-delay: 140ms; }
+.reveal-delay-2.is-revealed { transition-delay: 280ms; }
+.reveal-delay-3.is-revealed { transition-delay: 420ms; }
+.reveal-delay-4.is-revealed { transition-delay: 560ms; }
+.reveal-delay-5.is-revealed { transition-delay: 700ms; }
+.reveal-delay-6.is-revealed { transition-delay: 840ms; }
+
+

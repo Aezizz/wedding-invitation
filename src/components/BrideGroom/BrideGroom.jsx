@@ -1,7 +1,5 @@
 import React from "react";
 import { weddingData } from "../../data/weddingData";
-import ScrollHighlightText from "../Animations/ScrollHighlightText";
-import ScrollReveal from "../Animations/ScrollReveal";
 
 export default function BrideGroom() {
   const { groom, bride } = weddingData.couple;
@@ -43,13 +41,10 @@ export default function BrideGroom() {
                 لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
               </p>
 
-              {/* Terjemahan Ayat (Animasi Opsi 2: Scrubbed Text Highlight) */}
-              <ScrollHighlightText
-                text="Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
-                className="font-roboto text-xs sm:text-[13px] font-normal leading-relaxed mb-6 sm:mb-8 w-full px-2 sm:px-4 reveal-on-scroll"
-                activeColor="#1e293b"
-                inactiveColor="rgba(51, 65, 85, 0.25)"
-              />
+              {/* Terjemahan Ayat (Animasi Fade In/Out satu blok teks utuh) */}
+              <p className="font-roboto text-xs sm:text-[13px] font-normal text-[#1e293b] leading-relaxed mb-6 sm:mb-8 w-full px-2 sm:px-4 reveal-on-scroll">
+                Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.
+              </p>
 
               {/* Sumber Ayat (Font Roboto) */}
               <p className="font-roboto font-semibold text-[#1e293b] text-xs sm:text-sm tracking-wider reveal-on-scroll">
@@ -105,13 +100,13 @@ export default function BrideGroom() {
         />
 
         {/* =====================================================================
-            1. HEADING: "Pasangan Mempelai" (Animasi Opsi 1: Scroll Reveal)
+            1. HEADING: "Pasangan Mempelai" (Bi-directional Scroll Reveal)
         ===================================================================== */}
-        <ScrollReveal delay={100} yOffset={28} className="relative z-20 text-center mt-10 mb-12">
+        <div className="relative z-20 text-center mt-10 mb-12 reveal-on-scroll">
           <h2 className="font-serif text-2xl sm:text-4xl text-[#1e293b] font-medium tracking-wide">
             Pasangan Mempelai
           </h2>
-        </ScrollReveal>
+        </div>
 
         {/* =====================================================================
             2. CONTAINER KARTU MEMPELAI (RAMA & APSARI)
@@ -131,7 +126,7 @@ export default function BrideGroom() {
           <img
             src="/images/Karangan_Bunga_3_crop.webp"
             alt="Bunga Kiri Tengah"
-            className="absolute top-100 -translate-y-1/2 -left-4 sm:-left-5 w-28 sm:w-36 z-30 pointer-events-none select-none -scale-x-100 drop-shadow-md"
+            className="absolute top-100 -translate-y-1/2 -left-4 sm:-left-5 w-28 sm:w-36 z-30 pointer-events-none select-none -scale-x-100 reveal-on-scroll-left"
           />
 
           {/* ===================================================================
@@ -147,22 +142,28 @@ export default function BrideGroom() {
           </div>
 
           {/* -------------------------------------------------------------------
-              KARTU 1: Mempelai Pria (Rama) — Animasi Opsi 1: Scroll Reveal
+              KARTU 1: Mempelai Pria (Rama)
+              Animasi berurutan smooth (Object-by-Object):
+              1. Frame
+              2. Foto
+              3. Tulisan dari atas ke bawah (Nama -> Orang Tua -> Sosmed)
+              4. Aksesoris Bunga (Janur Kuning)
           ------------------------------------------------------------------- */}
-          <ScrollReveal delay={150} yOffset={30} className="relative w-full">
-            {/* Janur Kuning Aksesoris_2 (Top-Right) */}
+          <div className="relative w-full">
+            {/* Urutan 4: Aksesoris Bunga / Janur Kuning Aksesoris_2 (Top-Right) */}
             <img
               src="/images/Aksesoris_2.webp"
               alt="Janur Kuning"
-              className="absolute -top-40 -right-48 w-100 sm:w-44 z-30 pointer-events-none select-none drop-shadow-md"
+              className="absolute -top-40 -right-48 w-100 sm:w-44 z-30 pointer-events-none select-none drop-shadow-md reveal-on-scroll-zoom reveal-delay-5"
             />
 
-            {/* Base Frame: Frame_4_crop.webp (Presisi tanpa ruang kosong di atas/bawah) */}
+            {/* Base Frame: Frame_4_crop.webp */}
             <div className="relative z-20 w-full">
+              {/* Urutan 1: Frame muncul pertama */}
               <img
                 src="/images/Frame_4_crop.webp"
                 alt="Frame Mempelai Pria"
-                className="w-full h-auto block drop-shadow-lg"
+                className="w-full h-auto block drop-shadow-lg reveal-on-scroll-zoom"
               />
 
               {/* Konten Mempelai Pria: Bebas diatur padding atas, samping, dan bawah */}
@@ -175,8 +176,8 @@ export default function BrideGroom() {
                   paddingRight: "10%", // Jarak batas sisi kanan
                 }}
               >
-                {/* Foto Bulat - Diameter diatur oleh w-24 h-24 (atau w-28 h-28) */}
-                <div className="w-36 h-36  sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5 bg-white">
+                {/* Urutan 2: Foto Bulat */}
+                <div className="w-36 h-36 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5 bg-white reveal-on-scroll-zoom reveal-delay-1">
                   <img
                     src={groom.photo}
                     alt={groom.fullName}
@@ -184,55 +185,62 @@ export default function BrideGroom() {
                   />
                 </div>
 
-                {/* Nama Lengkap - Ukuran diatur oleh text-lg sm:text-xl */}
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1e293b] tracking-wide mb-1">
+                {/* Urutan 3: Tulisan dari atas ke bawah */}
+                {/* 3a. Nama Lengkap */}
+                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1e293b] tracking-wide mb-1 reveal-on-scroll reveal-delay-2">
                   {groom.fullName}
                 </h3>
 
-                {/* Info Orang Tua - Ukuran font diatur oleh text-[11px] sm:text-xs */}
-                <p className="font-serif text-[11px] sm:text-xs text-[#334155] leading-relaxed max-w-xs">
+                {/* 3b. Info Orang Tua */}
+                <p className="font-serif text-[11px] sm:text-xs text-[#334155] leading-relaxed max-w-xs reveal-on-scroll reveal-delay-3">
                   Putra pertama dari {groom.motherName} dan {groom.fatherName}
                 </p>
 
-                {/* Turut Mengundang */}
+                {/* 3c. Turut Mengundang */}
                 {groom.turutMengundang && (
-                  <p className="font-serif text-[10px] sm:text-[11px] text-[#475569] mt-1 italic">
+                  <p className="font-serif text-[10px] sm:text-[11px] text-[#475569] mt-1 italic reveal-on-scroll reveal-delay-3">
                     Yang turut mengundang : {groom.turutMengundang}
                   </p>
                 )}
 
-                {/* Instagram Pill Badge */}
+                {/* 3d. Instagram Pill Badge */}
                 {groom.instagram && (
                   <a
                     href={`https://instagram.com/${groom.instagram}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2.5 px-4 py-1 rounded-full bg-[#cbd5e1]/70 hover:bg-[#cbd5e1] text-[#334155] text-[11px] font-medium tracking-wide transition-colors flex items-center gap-1 shadow-xs cursor-pointer active:scale-95"
+                    className="mt-2.5 px-4 py-1 rounded-full bg-[#cbd5e1]/70 hover:bg-[#cbd5e1] text-[#334155] text-[11px] font-medium tracking-wide transition-colors flex items-center gap-1 shadow-xs cursor-pointer active:scale-95 reveal-on-scroll reveal-delay-4"
                   >
                     <span>@{groom.instagram}</span>
                   </a>
                 )}
               </div>
             </div>
-          </ScrollReveal>
+          </div>
 
           {/* -------------------------------------------------------------------
-              KARTU 2: Mempelai Wanita (Apsari) — Animasi Opsi 1: Scroll Reveal
+              KARTU 2: Mempelai Wanita (Apsari)
+              Animasi berurutan smooth (Object-by-Object):
+              1. Frame
+              2. Foto
+              3. Tulisan dari atas ke bawah (Nama -> Orang Tua -> Sosmed)
+              4. Aksesoris Bunga (Bunga Kiri Bawah)
           ------------------------------------------------------------------- */}
-          <ScrollReveal delay={150} yOffset={30} className="relative w-full">
-            {/* Aksesoris_5 (Bunga Kiri Bawah) */}
+          <div className="relative w-full">
+            {/* Urutan 4: Aksesoris_5 (Bunga Kiri Bawah) */}
             <img
               src="/images/Aksesoris_5.webp"
               alt="Bunga Kiri Bawah"
-              className="absolute -bottom-1 -left-30 w-80 sm:w-40 rotate-[8deg] origin-bottom z-30 pointer-events-none select-none"
+              className="absolute -bottom-1 -left-30 w-80 sm:w-40 rotate-[8deg] origin-bottom z-30 pointer-events-none select-none reveal-on-scroll-left reveal-delay-5"
             />
 
             {/* Base Frame: Frame_4_crop.webp */}
             <div className="relative z-20 w-full mb-30">
+              {/* Urutan 1: Frame muncul pertama */}
               <img
                 src="/images/Frame_4_crop.webp"
                 alt="Frame Mempelai Wanita"
-                className="w-full h-auto block drop-shadow-lg"
+                className="w-full h-auto block drop-shadow-lg reveal-on-scroll-zoom"
               />
 
               {/* Konten Mempelai Wanita: Bebas diatur padding atas, samping, dan bawah */}
@@ -245,8 +253,8 @@ export default function BrideGroom() {
                   paddingRight: "10%", // Jarak batas sisi kanan
                 }}
               >
-                {/* Foto Bulat */}
-                <div className="w-36 h-36 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5 bg-white">
+                {/* Urutan 2: Foto Bulat */}
+                <div className="w-36 h-36 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5 bg-white reveal-on-scroll-zoom reveal-delay-1">
                   <img
                     src={bride.photo}
                     alt={bride.fullName}
@@ -254,37 +262,38 @@ export default function BrideGroom() {
                   />
                 </div>
 
-                {/* Nama Lengkap */}
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1e293b] tracking-wide mb-1">
+                {/* Urutan 3: Tulisan dari atas ke bawah */}
+                {/* 3a. Nama Lengkap */}
+                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1e293b] tracking-wide mb-1 reveal-on-scroll reveal-delay-2">
                   {bride.fullName}
                 </h3>
 
-                {/* Info Orang Tua */}
-                <p className="font-serif text-[11px] sm:text-xs text-[#334155] leading-relaxed max-w-xs">
+                {/* 3b. Info Orang Tua */}
+                <p className="font-serif text-[11px] sm:text-xs text-[#334155] leading-relaxed max-w-xs reveal-on-scroll reveal-delay-3">
                   Putri pertama dari {bride.motherName} dan {bride.fatherName}
                 </p>
 
-                {/* Turut Mengundang */}
+                {/* 3c. Turut Mengundang */}
                 {bride.turutMengundang && (
-                  <p className="font-serif text-[10px] sm:text-[11px] text-[#475569] mt-1 italic">
+                  <p className="font-serif text-[10px] sm:text-[11px] text-[#475569] mt-1 italic reveal-on-scroll reveal-delay-3">
                     Yang turut mengundang : {bride.turutMengundang}
                   </p>
                 )}
 
-                {/* Instagram Pill Badge */}
+                {/* 3d. Instagram Pill Badge */}
                 {bride.instagram && (
                   <a
                     href={`https://instagram.com/${bride.instagram}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2.5 px-4 py-1 rounded-full bg-[#cbd5e1]/70 hover:bg-[#cbd5e1] text-[#334155] text-[11px] font-medium tracking-wide transition-colors flex items-center gap-1 shadow-xs cursor-pointer active:scale-95"
+                    className="mt-2.5 px-4 py-1 rounded-full bg-[#cbd5e1]/70 hover:bg-[#cbd5e1] text-[#334155] text-[11px] font-medium tracking-wide transition-colors flex items-center gap-1 shadow-xs cursor-pointer active:scale-95 reveal-on-scroll reveal-delay-4"
                   >
                     <span>@{bride.instagram}</span>
                   </a>
                 )}
               </div>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
 
         {/* Ornamen Gigi Balang Bawah */}
