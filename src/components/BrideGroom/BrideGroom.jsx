@@ -52,16 +52,16 @@ export default function BrideGroom() {
               </p>
             </div>
 
-            {/* Bunga Kiri Atas (Rotated 195 & Smooth Sway) */}
+            {/* Bunga Kiri (Sisi Kiri Frame — Smooth Sway) */}
             <img
-              src="/images/Aksesoris_5.webp"
-              alt="Bunga Kiri Atas"
+              src="/images/Aksesoris_5_crop.webp"
+              alt="Bunga Sisi Kiri"
               className="absolute z-30 pointer-events-none select-none animate-sway-flower-tl"
               draggable="false"
               style={{
-                width: "80%",
-                left: "-10%",
-                top: "-43%",
+                width: "42%",
+                left: "-12%",
+                top: "10%",
               }}
             />
 
