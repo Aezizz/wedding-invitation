@@ -126,7 +126,7 @@ export default function BrideGroom() {
           <img
             src="/images/Karangan_Bunga_3_crop.webp"
             alt="Bunga Kiri Tengah"
-            className="absolute top-100 -translate-y-1/2 -left-4 sm:-left-5 w-28 sm:w-36 z-30 pointer-events-none select-none -scale-x-100 reveal-on-scroll-left"
+            className="absolute top-100 -translate-y-1/2 -left-4 sm:-left-5 w-28 sm:w-36 z-30 pointer-events-none select-none animate-sway-flower-center reveal-on-scroll-left"
           />
 
           {/* ===================================================================
@@ -231,7 +231,7 @@ export default function BrideGroom() {
             <img
               src="/images/Aksesoris_5.webp"
               alt="Bunga Kiri Bawah"
-              className="absolute -bottom-1 -left-30 w-80 sm:w-40 rotate-[8deg] origin-bottom z-30 pointer-events-none select-none reveal-on-scroll-left reveal-delay-5"
+              className="absolute -bottom-1 -left-30 w-80 sm:w-40 z-30 pointer-events-none select-none animate-sway-flower-bl reveal-on-scroll-left reveal-delay-5"
             />
 
             {/* Base Frame: Frame_4_crop.webp */}

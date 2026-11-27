@@ -268,6 +268,44 @@ img {
   will-change: transform;
 }
 
+/* Sway for hanging bouquet (left-center, horizontally flipped via -scale-x-100) */
+@keyframes floralSwayCenter {
+  0%, 100% {
+    transform: scaleX(-1) rotate(0deg) translate3d(0, 0, 0);
+  }
+  33% {
+    transform: scaleX(-1) rotate(-1.5deg) translate3d(-1px, 0.8px, 0);
+  }
+  66% {
+    transform: scaleX(-1) rotate(0.8deg) translate3d(0.5px, -0.5px, 0);
+  }
+}
+
+.animate-sway-flower-center {
+  transform-origin: top center;
+  animation: floralSwayCenter 9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+/* Sway for bottom-left flower (Aksesoris_5, rotate 8deg baseline) */
+@keyframes floralSwayBottomLeft {
+  0%, 100% {
+    transform: rotate(8deg) translate3d(0, 0, 0);
+  }
+  40% {
+    transform: rotate(6.2deg) translate3d(-1.5px, -0.8px, 0);
+  }
+  70% {
+    transform: rotate(9.2deg) translate3d(0.8px, 0.5px, 0);
+  }
+}
+
+.animate-sway-flower-bl {
+  transform-origin: bottom left;
+  animation: floralSwayBottomLeft 8.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
 /* ==========================================================================
    BI-DIRECTIONAL SCROLL REVEAL (Reversible on Scroll Up & Down)
    - Scroll ke bawah -> muncul halus (opacity 1, translateY 0, scale 1)
