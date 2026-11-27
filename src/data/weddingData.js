@@ -108,13 +108,7 @@ export const weddingData = {
       year: "2026",
       title: "Our Forever Begins",
       description:
-        "Hari demi hari kami lalui dengan cerita, tawa, doa, dan proses untuk saling memahami. Perjalanan ini mengajarkan kami bahwa cinta bukan hanya tentang menemukan seseorang, tetapi tentang memilih untuk tetap bersama dan bertumbuh dalam setiap keadaan.",
-    },
-    {
-      year: "",
-      title: "Next Journey Of Love",
-      description:
-        " Kini, dengan penuh rasa syukur, kami siap melangkah ke babak baru. Mengikat janji, menyatukan dua perjalanan, dan menjadikan pertemuan yang dahulu begitu sederhana sebagai awal dari selamanya.",
+        "Hari demi hari kami lalui dengan cerita, tawa, doa, dan proses untuk saling memahami. Perjalanan ini mengajarkan kami bahwa cinta bukan hanya tentang menemukan seseorang, tetapi tentang memilih untuk tetap bersama dan bertumbuh dalam setiap keadaan.\n\nKini, dengan penuh rasa syukur, kami siap melangkah ke babak baru. Mengikat janji, menyatukan dua perjalanan, dan menjadikan pertemuan yang dahulu begitu sederhana sebagai awal dari selamanya.",
     },
   ],
 

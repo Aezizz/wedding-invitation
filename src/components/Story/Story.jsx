@@ -63,13 +63,15 @@ function ScrollytellingCard({ item, index }) {
         >
           {item.title}
         </h3>
-        <p
-          className={`text-[11px] leading-relaxed transition-colors duration-300 ${
+        <div
+          className={`text-[11px] leading-relaxed transition-colors duration-300 flex flex-col gap-2.5 ${
             isActive ? "text-charcoal/90 font-medium" : "text-charcoal/65"
           }`}
         >
-          {item.description}
-        </p>
+          {item.description.split("\n").filter(Boolean).map((para, i) => (
+            <p key={i}>{para.trim()}</p>
+          ))}
+        </div>
       </div>
     </div>
   );
