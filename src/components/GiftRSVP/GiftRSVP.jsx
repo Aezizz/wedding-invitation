@@ -23,7 +23,7 @@ export default function GiftRSVP({
     // =========================================================================
     // SECTION GIFT + RSVP (GABUNGAN)
     // Background: Background_1.webp (krem — sama dengan Event)
-    // Layout: Dua frame Frame_1.webp (Kado & RSVP) seperti Rangkaian Acara
+    // Layout: Dua frame Frame_2-1.webp (Kado & RSVP) seperti Rangkaian Acara
     // =========================================================================
     <section
       id="hadiah"
@@ -51,7 +51,7 @@ export default function GiftRSVP({
       <div className="relative w-full flex flex-col items-center gap-0 pb-20">
         {/* ===================================================================
             FRAME 1: WEDDING GIFT / TANDA KASIH
-            Frame_1.webp + Karangan Bunga Atas
+            Frame_2-1.webp + Karangan Bunga Atas
         =================================================================== */}
         <div className="relative w-full flex flex-col items-center">
           {/* Karangan Bunga Atas Frame Kado */}
@@ -67,9 +67,9 @@ export default function GiftRSVP({
           {/* Frame Card Kado */}
           <div className="relative z-10 w-full max-w-[400px] px-3 reveal-on-scroll-zoom">
             <div className="relative w-full">
-              {/* Frame dekoratif Frame_1.webp */}
+              {/* Frame dekoratif Frame_2-1.webp */}
               <img
-                src="/images/Frame_1.webp"
+                src="/images/Frame_2-1.webp"
                 alt="Bingkai Wedding Gift"
                 className="w-full h-auto block select-none"
                 draggable="false"
@@ -196,7 +196,7 @@ export default function GiftRSVP({
 
         {/* ===================================================================
             FRAME 2: RSVP & UCAPAN DOA
-            Frame_1.webp + Karangan Bunga Atas (Sama seperti Rangkaian Acara & Kado)
+            Frame_2-1.webp + Karangan Bunga Atas (Sama seperti Rangkaian Acara & Kado)
         =================================================================== */}
         <div
           id="rsvp"
@@ -222,9 +222,9 @@ export default function GiftRSVP({
                 className="absolute -bottom-8 -right-6 w-28 sm:w-36 z-30 pointer-events-none select-none animate-sway-flower-br reveal-on-scroll-right"
               />
 
-              {/* Frame dekoratif Frame_1.webp */}
+              {/* Frame dekoratif Frame_2-1.webp */}
               <img
-                src="/images/Frame_1.webp"
+                src="/images/Frame_2-1.webp"
                 alt="Bingkai RSVP"
                 className="w-full h-auto block select-none"
                 draggable="false"
