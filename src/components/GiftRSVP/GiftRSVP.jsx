@@ -31,9 +31,21 @@ export default function GiftRSVP({
       style={{ backgroundImage: "url('/images/Background_1.webp')" }}
     >
       {/* =========================================================================
+          KARANGAN BUNGA PALING ATAS (Tepat setelah batas atas / sebelum teks Gift & Wishes)
+      ========================================================================= */}
+      <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none top-0 reveal-on-scroll">
+        <img
+          src="/images/Karangan_Bunga_5_top.webp"
+          alt="Karangan Bunga Paling Atas"
+          className="w-full h-auto block animate-sway-garland"
+          draggable="false"
+        />
+      </div>
+
+      {/* =========================================================================
           HEADER SECTION — Judul & Dekorasi Atas
       ========================================================================= */}
-      <div className="w-full flex flex-col items-center pt-14 pb-2 px-4">
+      <div className="w-full flex flex-col items-center pt-2 pb-6 px-4">
         <div className="reveal-on-scroll text-center">
           <span className="text-[10px] tracking-[0.3em] font-medium text-[#8b6a2e] uppercase block mb-1">
             Gift &amp; Wishes
@@ -51,19 +63,9 @@ export default function GiftRSVP({
       <div className="relative w-full flex flex-col items-center gap-0 pb-20">
         {/* ===================================================================
             FRAME 1: WEDDING GIFT / TANDA KASIH
-            Frame_2-1.webp + Karangan Bunga Atas
+            Frame_2-1.webp
         =================================================================== */}
         <div className="relative w-full flex flex-col items-center">
-          {/* Karangan Bunga Atas Frame Kado */}
-          <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none -mb-14 top-0 reveal-on-scroll">
-            <img
-              src="/images/Karangan_Bunga_5_top.webp"
-              alt="Karangan Bunga Atas Kado"
-              className="w-full h-auto block animate-sway-garland"
-              draggable="false"
-            />
-          </div>
-
           {/* Frame Card Kado */}
           <div className="relative z-10 w-full max-w-[400px] px-3 reveal-on-scroll-zoom">
             <div className="relative w-full">
@@ -196,22 +198,12 @@ export default function GiftRSVP({
 
         {/* ===================================================================
             FRAME 2: RSVP & UCAPAN DOA
-            Frame_2-1.webp + Karangan Bunga Atas (Sama seperti Rangkaian Acara & Kado)
+            Frame_2-1.webp
         =================================================================== */}
         <div
           id="rsvp"
-          className="relative w-full flex flex-col items-center mt-12"
+          className="relative w-full flex flex-col items-center mt-10"
         >
-          {/* Karangan Bunga Atas Frame RSVP */}
-          <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none -mb-14 top-0 reveal-on-scroll">
-            <img
-              src="/images/Karangan_Bunga_5_top.webp"
-              alt="Karangan Bunga Atas RSVP"
-              className="w-full h-auto block animate-sway-garland"
-              draggable="false"
-            />
-          </div>
-
           {/* Frame Card RSVP */}
           <div className="relative z-10 w-full max-w-[400px] px-3 reveal-on-scroll-zoom">
             <div className="relative w-full">
