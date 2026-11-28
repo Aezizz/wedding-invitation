@@ -43,7 +43,10 @@ export default function BrideGroom() {
 
               {/* Terjemahan Ayat (Animasi Fade In/Out satu blok teks utuh) */}
               <p className="font-roboto text-xs sm:text-[13px] font-normal text-[#1e293b] leading-relaxed mb-6 sm:mb-8 w-full px-2 sm:px-4 reveal-on-scroll">
-                Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.
+                Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan
+                pasangan-pasangan untukmu dari jenismu sendiri, agar kamu
+                cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di
+                antaramu rasa kasih dan sayang.
               </p>
 
               {/* Sumber Ayat (Font Roboto) */}
@@ -182,6 +185,10 @@ export default function BrideGroom() {
                     src={groom.photo}
                     alt={groom.fullName}
                     className="w-full h-full object-cover"
+                    style={{
+                      transform: "scale(1.4)", // Semakin besar angkanya, semakin zoom (misal: 1.2 s/d 1.8)
+                      transformOrigin: "92% 45%", // Atur titik fokus zoom (X% Y%) -> 20% artinya fokus ke area atas (wajah)
+                    }}
                   />
                 </div>
 
@@ -193,7 +200,7 @@ export default function BrideGroom() {
 
                 {/* 3b. Info Orang Tua */}
                 <p className="font-serif text-[11px] sm:text-xs text-[#334155] leading-relaxed max-w-xs reveal-on-scroll reveal-delay-3">
-                  Putra pertama dari {groom.motherName} dan {groom.fatherName}
+                  Putra pertama dari {groom.fatherName} dan {groom.motherName}
                 </p>
 
                 {/* 3c. Turut Mengundang */}
@@ -209,8 +216,15 @@ export default function BrideGroom() {
                     href={`https://instagram.com/${groom.instagram}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2.5 px-4 py-1 rounded-full bg-[#cbd5e1]/70 hover:bg-[#cbd5e1] text-[#334155] text-[11px] font-medium tracking-wide transition-colors flex items-center gap-1 shadow-xs cursor-pointer active:scale-95 reveal-on-scroll reveal-delay-4"
+                    className="mt-2.5 px-4 py-1.5 rounded-full bg-[#cbd5e1]/70 hover:bg-[#cbd5e1] text-[#334155] text-[11px] font-medium tracking-wide transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95 reveal-on-scroll reveal-delay-4"
                   >
+                    <svg
+                      className="w-3.5 h-3.5 fill-current"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
                     <span>@{groom.instagram}</span>
                   </a>
                 )}
@@ -224,10 +238,17 @@ export default function BrideGroom() {
               1. Frame
               2. Foto
               3. Tulisan dari atas ke bawah (Nama -> Orang Tua -> Sosmed)
-              4. Aksesoris Bunga (Bunga Kiri Bawah)
+              4. Aksesoris Bunga (Bunga Kiri Bawah & Bunga Kanan Atas)
           ------------------------------------------------------------------- */}
           <div className="relative w-full">
-            {/* Urutan 4: Aksesoris_5 (Bunga Kiri Bawah) */}
+            {/* Urutan 4a: Karangan_Bungan_6_crop (Bunga Kanan Atas) */}
+            <img
+              src="/images/Karangan_Bungan_6_crop.webp"
+              alt="Bunga Kanan Atas"
+              className="absolute -top-12 -right-8 w-28 sm:w-36 z-30 pointer-events-none select-none animate-sway-flower-tr reveal-on-scroll-right reveal-delay-5"
+            />
+
+            {/* Urutan 4b: Aksesoris_5 (Bunga Kiri Bawah) */}
             <img
               src="/images/Aksesoris_5.webp"
               alt="Bunga Kiri Bawah"
@@ -259,6 +280,10 @@ export default function BrideGroom() {
                     src={bride.photo}
                     alt={bride.fullName}
                     className="w-full h-full object-cover"
+                    style={{
+                      transform: "scale(1.65)", // Perbesar zoom ke wajah (coba antara 1.5 - 1.8)
+                      transformOrigin: "50% 30%", // X% (Kiri-Kanan) | Y% (Atas-Bawah)
+                    }}
                   />
                 </div>
 
@@ -270,7 +295,7 @@ export default function BrideGroom() {
 
                 {/* 3b. Info Orang Tua */}
                 <p className="font-serif text-[11px] sm:text-xs text-[#334155] leading-relaxed max-w-xs reveal-on-scroll reveal-delay-3">
-                  Putri pertama dari {bride.motherName} dan {bride.fatherName}
+                  Putri pertama dari {bride.fatherName} dan {bride.motherName}
                 </p>
 
                 {/* 3c. Turut Mengundang */}
@@ -286,8 +311,15 @@ export default function BrideGroom() {
                     href={`https://instagram.com/${bride.instagram}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2.5 px-4 py-1 rounded-full bg-[#cbd5e1]/70 hover:bg-[#cbd5e1] text-[#334155] text-[11px] font-medium tracking-wide transition-colors flex items-center gap-1 shadow-xs cursor-pointer active:scale-95 reveal-on-scroll reveal-delay-4"
+                    className="mt-2.5 px-4 py-1.5 rounded-full bg-[#cbd5e1]/70 hover:bg-[#cbd5e1] text-[#334155] text-[11px] font-medium tracking-wide transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95 reveal-on-scroll reveal-delay-4"
                   >
+                    <svg
+                      className="w-3.5 h-3.5 fill-current"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
                     <span>@{bride.instagram}</span>
                   </a>
                 )}

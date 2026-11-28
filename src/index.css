@@ -253,6 +253,22 @@ img {
   will-change: transform;
 }
 
+@keyframes floralSwayTopRight {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(1.8deg) translate3d(1px, 1.2px, 0);
+  }
+}
+
+.animate-sway-flower-tr {
+  transform: rotate(0deg);
+  transform-origin: top right;
+  animation: floralSwayTopRight 8.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
 @keyframes floralGarlandSway {
   0%, 100% {
     transform: rotate(0deg) translate3d(0, 0, 0);
@@ -315,41 +331,41 @@ img {
 
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(28px) scale(0.97);
-  filter: blur(2.5px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 0.65s ease-out;
+  transform: translateY(32px) scale(0.97);
+  filter: blur(3px);
+  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.95s ease-out;
   will-change: opacity, transform, filter;
 }
 
 .reveal-on-scroll-zoom {
   opacity: 0;
   transform: scale(0.92);
-  filter: blur(2.5px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 0.65s ease-out;
+  filter: blur(3px);
+  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.95s ease-out;
   will-change: opacity, transform, filter;
 }
 
 .reveal-on-scroll-left {
   opacity: 0;
-  transform: translateX(-28px);
-  filter: blur(2.5px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 0.65s ease-out;
+  transform: translateX(-32px);
+  filter: blur(3px);
+  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.95s ease-out;
   will-change: opacity, transform, filter;
 }
 
 .reveal-on-scroll-right {
   opacity: 0;
-  transform: translateX(28px);
-  filter: blur(2.5px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 0.65s ease-out;
+  transform: translateX(32px);
+  filter: blur(3px);
+  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.95s ease-out;
   will-change: opacity, transform, filter;
 }
 
@@ -364,11 +380,11 @@ img {
 }
 
 /* Staggered Delay Utilities untuk kemunculan objek bertahap (frame -> foto -> tulisan -> bunga) */
-.reveal-delay-1.is-revealed { transition-delay: 140ms; }
-.reveal-delay-2.is-revealed { transition-delay: 280ms; }
-.reveal-delay-3.is-revealed { transition-delay: 420ms; }
-.reveal-delay-4.is-revealed { transition-delay: 560ms; }
-.reveal-delay-5.is-revealed { transition-delay: 700ms; }
-.reveal-delay-6.is-revealed { transition-delay: 840ms; }
+.reveal-delay-1.is-revealed { transition-delay: 160ms; }
+.reveal-delay-2.is-revealed { transition-delay: 320ms; }
+.reveal-delay-3.is-revealed { transition-delay: 480ms; }
+.reveal-delay-4.is-revealed { transition-delay: 640ms; }
+.reveal-delay-5.is-revealed { transition-delay: 800ms; }
+.reveal-delay-6.is-revealed { transition-delay: 960ms; }
 
 

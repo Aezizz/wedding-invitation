@@ -49,7 +49,6 @@ export default function GiftRSVP({
           WRAPPER DUA FRAME (Kado & RSVP) — seperti susunan Rangkaian Acara
       ========================================================================= */}
       <div className="relative w-full flex flex-col items-center gap-0 pb-20">
-
         {/* ===================================================================
             FRAME 1: WEDDING GIFT / TANDA KASIH
             Frame_1.webp + Karangan Bunga Atas
@@ -93,7 +92,8 @@ export default function GiftRSVP({
                     Wedding Gift
                   </h3>
                   <p className="font-roboto text-[10px] text-[#475569] max-w-[220px] mt-1 leading-relaxed">
-                    Doa restu Anda merupakan karunia yang sangat berarti. Jika berkenan memberi tanda kasih:
+                    Doa restu Anda merupakan karunia yang sangat berarti. Jika
+                    berkenan memberi tanda kasih:
                   </p>
                 </div>
 
@@ -139,10 +139,14 @@ export default function GiftRSVP({
                         </div>
                         <button
                           type="button"
-                          onClick={() => handleCopy(acc.accountNumber, `direct-${i}`)}
+                          onClick={() =>
+                            handleCopy(acc.accountNumber, `direct-${i}`)
+                          }
                           className="px-3 py-1.5 bg-[#3b5368] text-white text-[10px] font-bold rounded-lg hover:bg-[#2c3e50] transition-all cursor-pointer shadow-xs active:scale-95 whitespace-nowrap"
                         >
-                          {copiedField === `direct-${i}` ? "✓ Disalin" : "Salin"}
+                          {copiedField === `direct-${i}`
+                            ? "✓ Disalin"
+                            : "Salin"}
                         </button>
                       </div>
                     ))}
@@ -169,7 +173,7 @@ export default function GiftRSVP({
                       onClick={() =>
                         handleCopy(
                           weddingData.gift.shippingAddress.address,
-                          "shipping"
+                          "shipping",
                         )
                       }
                       className="w-full py-2 bg-[#3b5368] text-white text-[10px] font-bold rounded-lg transition-all cursor-pointer text-center block shadow-xs active:scale-98 hover:bg-[#2c3e50]"
@@ -192,15 +196,32 @@ export default function GiftRSVP({
 
         {/* ===================================================================
             FRAME 2: RSVP & UCAPAN DOA
-            Frame_1.webp — layout sama, tanpa garland atas (agar tidak terlalu padat)
+            Frame_1.webp + Karangan Bunga Atas (Sama seperti Rangkaian Acara & Kado)
         =================================================================== */}
         <div
           id="rsvp"
-          className="relative w-full flex flex-col items-center mt-6"
+          className="relative w-full flex flex-col items-center mt-12"
         >
+          {/* Karangan Bunga Atas Frame RSVP */}
+          <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none -mb-14 top-0 reveal-on-scroll">
+            <img
+              src="/images/Karangan_Bunga_5_top.webp"
+              alt="Karangan Bunga Atas RSVP"
+              className="w-full h-auto block animate-sway-garland"
+              draggable="false"
+            />
+          </div>
+
           {/* Frame Card RSVP */}
           <div className="relative z-10 w-full max-w-[400px] px-3 reveal-on-scroll-zoom">
             <div className="relative w-full">
+              {/* Aksesoris Bunga Sudut Kanan Bawah RSVP */}
+              <img
+                src="/images/Karangan_Bunga_7_crop.webp"
+                alt="Bunga Sudut Bawah RSVP"
+                className="absolute -bottom-8 -right-6 w-28 sm:w-36 z-30 pointer-events-none select-none animate-sway-flower-br reveal-on-scroll-right"
+              />
+
               {/* Frame dekoratif Frame_1.webp */}
               <img
                 src="/images/Frame_1.webp"
@@ -316,7 +337,9 @@ export default function GiftRSVP({
                       disabled={submittingRSVP}
                       className="w-full py-2.5 bg-[#3b5368] hover:bg-[#2c3e50] text-white font-semibold rounded-lg text-[10px] tracking-wider uppercase shadow-sm cursor-pointer active:scale-98 transition-all disabled:opacity-50 flex items-center justify-center gap-1.5"
                     >
-                      {submittingRSVP ? "MENGIRIMKAN..." : "KIRIM UCAPAN DOA 💌"}
+                      {submittingRSVP
+                        ? "MENGIRIMKAN..."
+                        : "KIRIM UCAPAN DOA 💌"}
                     </button>
                   </form>
                 )}

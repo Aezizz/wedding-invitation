@@ -26,8 +26,10 @@ export default function useScrollReveal(active = true) {
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -25px 0px",
+        threshold: 0.15,
+        // Root margin negatif bawah (-65px) memastikan elemen sudah benar-benar masuk
+        // dan terlihat oleh pandangan mata pengguna sebelum animasi dipicu.
+        rootMargin: "0px 0px -65px 0px",
       }
     );
 
