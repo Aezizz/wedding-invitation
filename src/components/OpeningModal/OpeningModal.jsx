@@ -145,7 +145,7 @@ export default function OpeningModal({ guestName, onOpen, onCloseComplete }) {
         <div className="w-full max-w-[280px] flex flex-col items-center">
           <button
             onClick={handleOpenClick}
-            className="opacity-85 group w-full py-3.5 px-6 rounded-full bg-[#fffa93] text-charcoal font-semibold text-xs tracking-widest uppercase shadow-xl hover:shadow-accent/50 transition-all duration-300 active:scale-95 cursor-pointer flex items-center justify-center gap-2 animate-pulse-gold"
+            className="group w-[200px] py-2.5 px-5 rounded-full bg-gradient-to-r from-[#BC6730]/50 to-[#FFB56E]/50 text-white font-semibold text-[11px] tracking-widest uppercase shadow-xl hover:from-[#BC6730]/75 hover:to-[#FFB56E]/75 transition-all duration-300 active:scale-95 cursor-pointer flex items-center justify-center gap-2 animate-pulse-gold backdrop-blur-xs"
           >
             <span className="text-sm">✉️</span>
             <span>BUKA UNDANGAN</span>

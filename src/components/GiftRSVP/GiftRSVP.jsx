@@ -100,7 +100,7 @@ export default function GiftRSVP({
                 </div>
 
                 {/* TAB PILLS: Transfer Bank | Kirim Kado */}
-                <div className="flex gap-2 w-full max-w-[260px] justify-center mb-2">
+                <div className="flex gap-2 w-full max-w-[260px] justify-center mb-0">
                   {[
                     { key: "direct", label: "💳 Transfer", emoji: "" },
                     { key: "shipping", label: "📦 Kirim Kado", emoji: "" },
@@ -122,11 +122,11 @@ export default function GiftRSVP({
 
                 {/* TAB CONTENT: Transfer Bank */}
                 {activeGiftTab === "direct" && (
-                  <div className="w-full flex flex-col gap-2 my-auto">
+                  <div className="w-full flex flex-col gap-1 my-auto">
                     {weddingData.gift.directAccounts.map((acc, i) => (
                       <div
                         key={i}
-                        className="p-3 bg-white/80 backdrop-blur-sm rounded-xl border border-[#3b5368]/15 shadow-xs flex items-center justify-between text-left"
+                        className="w-[88%] max-w-[270px] mx-auto px-3 py-1.5 bg-white/80 backdrop-blur-sm rounded-xl border border-[#3b5368]/15 shadow-xs flex items-center justify-between text-left"
                       >
                         <div>
                           <span className="text-[9px] font-bold text-[#c49d48] uppercase block tracking-wider mb-0.5">
@@ -157,8 +157,8 @@ export default function GiftRSVP({
 
                 {/* TAB CONTENT: Kirim Kado Fisik */}
                 {activeGiftTab === "shipping" && (
-                  <div className="w-full p-4 bg-white/80 backdrop-blur-sm rounded-xl border border-[#3b5368]/15 shadow-xs text-left my-auto">
-                    <span className="text-[9px] font-bold text-[#c49d48] uppercase block mb-1 tracking-wider">
+                  <div className="w-[88%] max-w-[270px] mx-auto px-3 py-1.5 bg-white/80 backdrop-blur-sm rounded-xl border border-[#3b5368]/15 shadow-xs text-left my-auto">
+                    <span className="text-[9px] font-bold text-[#c49d48] uppercase block mb-2 tracking-wider">
                       Penerima Kado:
                     </span>
                     <p className="font-semibold text-[#1e293b] mb-1 text-xs">
@@ -268,7 +268,7 @@ export default function GiftRSVP({
                 {rsvpTab === "form" && (
                   <form
                     onSubmit={handleRSVPSubmit}
-                    className="w-full flex flex-col gap-2 my-auto text-left"
+                    className="w-[88%] max-w-[265px] mx-auto flex flex-col gap-2 my-auto text-left"
                   >
                     {/* Nama */}
                     <div>

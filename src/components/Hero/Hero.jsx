@@ -58,8 +58,8 @@ export default function Hero({ isPlaying = false }) {
       </video>
 
       {/* Indikator Scroll Minimalis */}
-      <div className="relative z-10 pb-8 flex flex-col items-center pointer-events-none">
-        <div className="w-5 h-9 rounded-full border border-white/50 flex items-start justify-center p-1 bg-black/25 backdrop-blur-xs shadow-md">
+      <div className="relative z-10 pb-30 flex flex-col items-center pointer-events-none">
+        <div className="w-8 h-14 rounded-full border border-white/50 flex items-start justify-center p-1 bg-black/25 backdrop-blur-xs shadow-md">
           <div className="w-1 h-2 bg-accent rounded-full animate-bounce" />
         </div>
       </div>

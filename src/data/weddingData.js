@@ -81,10 +81,11 @@ export const weddingData = {
       dateNumber: "20",
       monthYear: "Desember 2026",
       dateFormatted: "20 Desember 2026",
-      time: "11.00 - 16.00 WIB",
-      venue: "Gedung Kencana Ballroom",
-      address: "Jl. Jend. Sudirman Kav. 45, Semanggi, Jakarta Selatan",
-      mapsUrl: "https://maps.google.com/?q=Gedung+Kencana+Ballroom",
+      time: "11.00 - 13.00 WIB",
+      venue: "masjid jami an-nur",
+      address:
+        "Jl. Bella Casa Residence, Tirtajaya, Kec. Sukmajaya, Kota Depok, Jawa Barat 16412",
+      mapsUrl: "https://maps.app.goo.gl/dZn6xc3L8T6UR8Az6",
       calendarLink:
         "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi+Pernikahan+Resky+%26+Hana&dates=20261220T040000Z/20261220T090000Z&details=Resepsi+Pernikahan+Resky+%26+Hana&location=Gedung+Kencana+Ballroom",
     },
@@ -152,24 +153,17 @@ export const weddingData = {
   // Rekening Bank & Kirim Kado Fisik
   gift: {
     shippingAddress: {
-      recipient: "Hana Tulip / Resky Oakwood",
-      phone: "+62 812-3456-7890",
-      address:
-        "Cluster Asri Indah Blok B3 No. 12, Jl. Kenanga Raya, Bintaro Sektor 9, Tangerang Selatan 15229",
+      recipient: "Apsari dita",
+      phone: "+62 8213-3848-228",
+      address: `"Ragha Skin Care" By Dr. Irma K.F. Jl. Bidara I No.12, RT.6/RW.2, Jatipulo, Kec. Palmerah, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11430`,
       notes: "Mohon konfirmasi via WhatsApp sebelum pengiriman kurir.",
     },
     directAccounts: [
       {
         bankName: "BCA",
-        accountNumber: "8410293812",
-        accountHolder: "Resky Oakwood",
+        accountNumber: "3100424362",
+        accountHolder: "Rama ",
         logo: "🏦",
-      },
-      {
-        bankName: "Mandiri",
-        accountNumber: "1370019283019",
-        accountHolder: "Hana Tulip",
-        logo: "🏛️",
       },
     ],
   },
