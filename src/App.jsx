@@ -5,6 +5,7 @@ import BrideGroom from "./components/BrideGroom/BrideGroom";
 import Event from "./components/Event/Event";
 import Story from "./components/Story/Story";
 import GiftRSVP from "./components/GiftRSVP/GiftRSVP";
+import Footer from "./components/Footer/Footer";
 import useScrollSpy from "./hooks/useScrollSpy";
 import useScrollReveal from "./hooks/useScrollReveal";
 import { submitRSVP, getRSVPs } from "./utils/api";
@@ -344,28 +345,8 @@ export default function App() {
                 handleRSVPSubmit={handleRSVPSubmit}
               />
 
-              {/* Bagian 9: Footer Penutup (NORMAL - bg1.webp) */}
-              <footer
-                className="py-16 text-center text-xs text-charcoal/80 px-6 relative overflow-hidden bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/images/bg1.webp')" }}
-              >
-                <div className="reveal-on-scroll">
-                  <div className="w-10 h-10 rounded-full border border-accent/40 flex items-center justify-center text-accent text-xs mx-auto mb-3 font-serif">
-                    R&H
-                  </div>
-                  <h3 className="font-serif text-2xl text-secondary font-semibold mb-2">
-                    {weddingData.couple.groom.shortName} & {weddingData.couple.bride.shortName}
-                  </h3>
-                  <p className="text-[11px] text-charcoal/75 max-w-xs mx-auto leading-relaxed mb-6 italic">
-                    Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i
-                    berkenan hadir dan memberikan doa restu.
-                  </p>
-                  <div className="w-12 h-[1px] bg-accent/40 mx-auto mb-4" />
-                  <p className="text-[10px] text-charcoal/50 font-mono tracking-wider">
-                    © 2026 {weddingData.couple.groom.shortName} & {weddingData.couple.bride.shortName} Wedding Invitation
-                  </p>
-                </div>
-              </footer>
+              {/* Bagian 10: Penutup & Footer (FotoPrewed_5 + Background_2 + Redxugar) */}
+              <Footer />
             </main>
 
             {/* 3. Floating Bottom Navigation Bar */}
