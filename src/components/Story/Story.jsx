@@ -87,6 +87,45 @@ export default function Story() {
       id="story"
       className="w-full pt-20 pb-4 sm:pb-6 px-6 text-center flex flex-col items-center relative overflow-hidden"
     >
+      {/* ── Bunga Dekorasi di Belakang Kartu (z-10, di bawah z-20 konten) ── */}
+
+      {/* Bunga Kiri Atas — Aksesoris_1 (bunga vertikal kiri) */}
+      <img
+        src="/images/Aksesoris_1_top.webp"
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+        className="absolute -left-6 top-16 w-[130px] pointer-events-none select-none z-10 animate-sway-flower-tl opacity-90"
+      />
+
+      {/* Bunga Kanan Atas — Karangan_Bunga_7_crop (karangan warna-warni) */}
+      <img
+        src="/images/Karangan_Bunga_7_crop.webp"
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+        className="absolute -right-4 top-24 w-[140px] pointer-events-none select-none z-10 animate-sway-flower-tr opacity-90"
+      />
+
+      {/* Bunga Kiri Tengah-Bawah — Karangan_Bunga_3_crop */}
+      <img
+        src="/images/Karangan_Bunga_3_crop.webp"
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+        className="absolute -left-4 top-[48%] w-[120px] pointer-events-none select-none z-10 animate-sway-flower-bl opacity-85"
+      />
+
+      {/* Bunga Kanan Bawah — Aksesoris_2_top (variasi warna berbeda) */}
+      <img
+        src="/images/Aksesoris_2_top.webp"
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+        className="absolute -right-5 bottom-10 w-[130px] pointer-events-none select-none z-10 animate-sway-flower-br opacity-85"
+      />
+
+      {/* Konten Utama (z-20 di atas bunga) */}
       <div className="max-w-md w-full flex flex-col items-center relative z-20">
         {/* Section Header */}
         <div className="reveal-on-scroll">
