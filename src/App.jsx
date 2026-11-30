@@ -207,10 +207,20 @@ export default function App() {
                 {/* BAGIAN 6: KISAH CINTA / LOVE STORY */}
                 <Story />
 
+                {/* Ornamen Bunga Dekorasi Antara Story & Galeri (Karangan Bunga 8) */}
+                <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none my-3 px-2 reveal-on-scroll">
+                  <img
+                    src="/images/Karangan_Bunga_8_crop.webp"
+                    alt="Karangan Bunga Pembatas"
+                    className="w-full h-auto block animate-sway-garland"
+                    draggable="false"
+                  />
+                </div>
+
                 {/* BAGIAN 7: GALERI FOTO PREWEDDING (Card Stack Swiper) */}
                 <section
                   id="gallery"
-                  className="w-full pt-8 pb-16 px-4 text-center flex flex-col items-center relative overflow-hidden"
+                  className="w-full pt-4 pb-16 px-4 text-center flex flex-col items-center relative overflow-hidden"
                 >
                   <div className="w-full max-w-md flex flex-col items-center relative z-20">
                     <div className="reveal-on-scroll">
