@@ -210,7 +210,7 @@ export default function App() {
                 {/* BAGIAN 7: GALERI FOTO PREWEDDING (Card Stack Swiper) */}
                 <section
                   id="gallery"
-                  className="min-h-screen w-full py-12 px-4 text-center flex flex-col items-center justify-center relative overflow-hidden"
+                  className="w-full pt-8 pb-16 px-4 text-center flex flex-col items-center relative overflow-hidden"
                 >
                   <div className="w-full max-w-md flex flex-col items-center relative z-20">
                     <div className="reveal-on-scroll">

@@ -85,7 +85,7 @@ export default function Story() {
   return (
     <section
       id="story"
-      className="min-h-screen w-full py-16 px-6 text-center flex flex-col items-center justify-center relative overflow-hidden"
+      className="w-full pt-20 pb-8 px-6 text-center flex flex-col items-center relative overflow-hidden"
     >
       <div className="max-w-md w-full flex flex-col items-center relative z-20">
         {/* Section Header */}
