@@ -40,7 +40,7 @@ export const weddingData = {
       "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
     heroImage:
       "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80",
-    heroVideo: "/videos/hero.mp4",
+    heroVideo: "/videos/Opening_2.mp4",
     heroVideoPoster: "/video-poster.webp",
     bgPattern: "/images/bg1.webp",
     musicUrl: "/audio/ardhito-pramono-17-to-70.mp3",
