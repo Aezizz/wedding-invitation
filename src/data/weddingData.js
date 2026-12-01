@@ -66,7 +66,7 @@ export const weddingData = {
       monthYear: "Desember 2026",
       dateFormatted: "20 Desember 2026",
       time: "08.00 - 10.00",
-      venue: "Masjid Baiturrahman",
+      venue: "Masjid Jami An-nur",
       address:
         "Jl. Bella Casa Residence, Tirtajaya, Kec. Sukmajaya, Kota Depok, Jawa Barat 16412",
       mapsUrl: "https://maps.app.goo.gl/jdomYHgHJUTFQqxaA",
@@ -82,7 +82,7 @@ export const weddingData = {
       monthYear: "Desember 2026",
       dateFormatted: "20 Desember 2026",
       time: "11.00 - 13.00 WIB",
-      venue: "masjid jami an-nur",
+      venue: "Masjid jami an-nur",
       address:
         "Jl. Bella Casa Residence, Tirtajaya, Kec. Sukmajaya, Kota Depok, Jawa Barat 16412",
       mapsUrl: "https://maps.app.goo.gl/dZn6xc3L8T6UR8Az6",
@@ -162,7 +162,7 @@ export const weddingData = {
       {
         bankName: "BCA",
         accountNumber: "3100424362",
-        accountHolder: "Rama ",
+        accountHolder: "Rama Rizqullah ",
         logo: "🏦",
       },
       {

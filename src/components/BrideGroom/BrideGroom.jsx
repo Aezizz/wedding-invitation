@@ -203,13 +203,6 @@ export default function BrideGroom() {
                   Putra pertama dari {groom.fatherName} dan {groom.motherName}
                 </p>
 
-                {/* 3c. Turut Mengundang */}
-                {groom.turutMengundang && (
-                  <p className="font-serif text-[10px] sm:text-[11px] text-[#475569] mt-1 italic reveal-on-scroll reveal-delay-3">
-                    Yang turut mengundang : {groom.turutMengundang}
-                  </p>
-                )}
-
                 {/* 3d. Instagram Pill Badge */}
                 {groom.instagram && (
                   <a
