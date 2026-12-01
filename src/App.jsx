@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import OpeningModal from "./components/OpeningModal/OpeningModal";
 import Hero from "./components/Hero/Hero";
 import BrideGroom from "./components/BrideGroom/BrideGroom";
@@ -10,22 +10,45 @@ import useScrollSpy from "./hooks/useScrollSpy";
 import useScrollReveal from "./hooks/useScrollReveal";
 import { submitRSVP, getRSVPs } from "./utils/api";
 import { weddingData } from "./data/weddingData";
+import { GUEST_LIST } from "./data/guests";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCards } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-cards";
 
+/**
+ * Resolves guest entry from URL pathname (/nama-tamu) case-insensitively.
+ * Returns null for root path (/) or unregistered slugs.
+ */
+function resolveGuestFromPath() {
+  if (typeof window === "undefined") return null;
+  try {
+    const rawPath = window.location.pathname.replace(/^\/+|\/+$/g, "");
+    if (!rawPath) return null;
+    const decodedSlug = decodeURIComponent(rawPath).trim().toLowerCase();
+    if (!decodedSlug) return null;
+    return (
+      GUEST_LIST.find((guest) => guest.slug.toLowerCase() === decodedSlug) ||
+      null
+    );
+  } catch {
+    return null;
+  }
+}
+
 export default function App() {
+  const guestData = useMemo(() => resolveGuestFromPath(), []);
+  const guestName = guestData ? guestData.name : "Tamu Undangan";
+
   const [isOpen, setIsOpen] = useState(false);
   const [isCoverDismissed, setIsCoverDismissed] = useState(false);
-  const [guestName, setGuestName] = useState("Tamu Undangan");
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeLightbox, setActiveLightbox] = useState(null);
   const [rsvpTab, setRsvpTab] = useState("form");
 
-  // Form States untuk RSVP
+  // Form States untuk RSVP (otomatis terisi nama tamu yang terdaftar)
   const [form, setForm] = useState({
-    name: "",
+    name: guestData ? guestData.name : "",
     attendance: "Hadir",
     message: "",
   });
@@ -59,20 +82,9 @@ export default function App() {
   // Animasi Bi-directional Scroll Reveal (Reversible saat scroll naik & turun)
   useScrollReveal(isOpen);
 
-  // Baca Nama Tamu dari parameter URL (?to=NamaTamu)
+  // Fetch komentar RSVP dari database saat halaman dibuka untuk tamu valid
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const urlParams = new URLSearchParams(window.location.search);
-      const to = urlParams.get("to");
-      if (to) {
-        setGuestName(to);
-        setForm((prev) => ({ ...prev, name: to }));
-      }
-    }
-  }, []);
-
-  // Fetch komentar RSVP dari database saat halaman dibuka
-  useEffect(() => {
+    if (!guestData) return;
     async function loadRSVPs() {
       const data = await getRSVPs();
       if (data && data.length > 0) {
@@ -80,13 +92,17 @@ export default function App() {
       }
     }
     loadRSVPs();
-  }, []);
+  }, [guestData]);
 
   // Kunci scroll saat cover opening masih aktif ATAU saat lightbox foto terbuka
   useEffect(() => {
+    if (!guestData) {
+      document.body.style.overflow = "unset";
+      return;
+    }
     document.body.style.overflow =
       !isOpen || Boolean(activeLightbox) ? "hidden" : "unset";
-  }, [isOpen, activeLightbox]);
+  }, [guestData, isOpen, activeLightbox]);
 
   // Buka Undangan & Putar Musik
   const handleOpenInvitation = () => {
@@ -153,6 +169,55 @@ export default function App() {
     { id: "hadiah", label: "Kado", icon: "🎁" },
     { id: "rsvp", label: "RSVP", icon: "💌" },
   ];
+
+  // Guest Gatekeeper: Blokir akses jika root (/) atau slug tidak terdaftar di GUEST_LIST
+  if (!guestData) {
+    return (
+      <div className="min-h-screen w-full flex justify-center bg-[#fef9e7]">
+        <div className="w-full max-w-[440px] min-h-screen bg-[#fef9e7] flex flex-col items-center justify-center px-7 py-12 text-center select-none">
+          <div className="w-full max-w-[360px] rounded-3xl border border-[#3b5368]/20 bg-white/65 backdrop-blur-sm px-6 py-10 shadow-sm flex flex-col items-center">
+            <div className="w-14 h-14 rounded-full bg-[#3b5368]/10 border border-[#3b5368]/25 flex items-center justify-center mb-5 text-[#3b5368]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="w-6 h-6"
+                aria-hidden="true"
+              >
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+
+            <span className="font-sans text-[10px] tracking-[0.28em] uppercase font-semibold text-[#3b5368]/75 mb-2">
+              {weddingData.couple.groom.shortName} &amp;{" "}
+              {weddingData.couple.bride.shortName}
+            </span>
+
+            <h1 className="font-serif text-2xl font-semibold text-[#3b5368] tracking-wide mb-3">
+              Undangan Bersifat Privat
+            </h1>
+
+            <div className="w-12 h-[1px] bg-[#3b5368]/30 mx-auto mb-4" />
+
+            <p className="font-sans text-xs sm:text-[13px] text-[#3b5368]/85 leading-relaxed">
+              Mohon maaf, tautan undangan ini hanya dapat diakses melalui link
+              khusus yang dikirimkan secara langsung oleh mempelai.
+            </p>
+
+            <p className="font-sans text-[11px] text-[#3b5368]/60 mt-5 leading-relaxed">
+              Silakan periksa kembali pesan undangan Anda dan buka menggunakan
+              tautan pribadi yang telah dibagikan.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>
