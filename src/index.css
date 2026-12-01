@@ -8,14 +8,14 @@
 
 /* Design System Tokens */
 @theme {
-  --color-primary: #fcfaf7;        /* Ivory Silk */
+  --color-primary: #fcfaf7; /* Ivory Silk */
   --color-primary-dark: #f5f0e6;
-  --color-secondary: #4a5a48;      /* Deep Sage Olive */
+  --color-secondary: #4a5a48; /* Deep Sage Olive */
   --color-secondary-light: #6a7c68;
-  --color-accent: #c49d48;         /* Luxury Gold */
+  --color-accent: #c49d48; /* Luxury Gold */
   --color-accent-dark: #9b792b;
   --color-accent-light: #f7edd7;
-  --color-charcoal: #232826;       /* Soft Slate */
+  --color-charcoal: #232826; /* Soft Slate */
   --color-charcoal-muted: #5e6662;
 
   --font-serif: "Playfair Display", Georgia, serif;
@@ -112,7 +112,8 @@ img {
 }
 
 @keyframes floatGentle {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px);
   }
   50% {
@@ -140,7 +141,8 @@ img {
 }
 
 @keyframes pulseGold {
-  0%, 100% {
+  0%,
+  100% {
     box-shadow: 0 0 0 0 rgba(196, 157, 72, 0.4);
   }
   50% {
@@ -216,7 +218,8 @@ img {
 
 /* Floral Sway Gentle Breeze Animations — Ultra Smooth Harmonic Waves */
 @keyframes floralSwayTopLeft {
-  0%, 100% {
+  0%,
+  100% {
     transform: rotate(0deg) translate3d(0, 0, 0);
   }
   50% {
@@ -225,7 +228,8 @@ img {
 }
 
 @keyframes floralSwayBottomRight {
-  0%, 100% {
+  0%,
+  100% {
     transform: rotate(0deg) translate3d(0, 0, 0);
   }
   50% {
@@ -236,19 +240,22 @@ img {
 .animate-sway-flower-tl {
   transform: rotate(0deg);
   transform-origin: top left;
-  animation: floralSwayTopLeft 8.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  animation: floralSwayTopLeft 8.5s cubic-bezier(0.45, 0.05, 0.55, 0.95)
+    infinite;
   will-change: transform;
 }
 
 .animate-sway-flower-br {
   transform: rotate(0deg);
   transform-origin: bottom right;
-  animation: floralSwayBottomRight 9.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  animation: floralSwayBottomRight 9.2s cubic-bezier(0.45, 0.05, 0.55, 0.95)
+    infinite;
   will-change: transform;
 }
 
 @keyframes floralSwayTopRight {
-  0%, 100% {
+  0%,
+  100% {
     transform: rotate(0deg) translate3d(0, 0, 0);
   }
   50% {
@@ -259,12 +266,14 @@ img {
 .animate-sway-flower-tr {
   transform: rotate(0deg);
   transform-origin: top right;
-  animation: floralSwayTopRight 8.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  animation: floralSwayTopRight 8.8s cubic-bezier(0.45, 0.05, 0.55, 0.95)
+    infinite;
   will-change: transform;
 }
 
 @keyframes floralGarlandSway {
-  0%, 100% {
+  0%,
+  100% {
     transform: rotate(0deg) translate3d(0, 0, 0);
   }
   50% {
@@ -280,7 +289,8 @@ img {
 
 /* Sway for hanging bouquet (left-center, horizontally flipped via -scale-x-100) */
 @keyframes floralSwayCenter {
-  0%, 100% {
+  0%,
+  100% {
     transform: scaleX(-1) rotate(0deg) translate3d(0, 0, 0);
   }
   33% {
@@ -299,7 +309,8 @@ img {
 
 /* Sway for bottom-left flower (Aksesoris_5, rotate 8deg baseline) */
 @keyframes floralSwayBottomLeft {
-  0%, 100% {
+  0%,
+  100% {
     transform: rotate(8deg) translate3d(0, 0, 0);
   }
   40% {
@@ -312,7 +323,8 @@ img {
 
 .animate-sway-flower-bl {
   transform-origin: bottom left;
-  animation: floralSwayBottomLeft 8.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  animation: floralSwayBottomLeft 8.5s cubic-bezier(0.45, 0.05, 0.55, 0.95)
+    infinite;
   will-change: transform;
 }
 
@@ -327,9 +339,10 @@ img {
   opacity: 0;
   transform: translateY(32px) scale(0.97);
   filter: blur(3px);
-  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.95s ease-out;
+  transition:
+    opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.95s ease-out;
   will-change: opacity, transform, filter;
 }
 
@@ -337,9 +350,10 @@ img {
   opacity: 0;
   transform: scale(0.92);
   filter: blur(3px);
-  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.95s ease-out;
+  transition:
+    opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.95s ease-out;
   will-change: opacity, transform, filter;
 }
 
@@ -347,9 +361,10 @@ img {
   opacity: 0;
   transform: translateX(-32px);
   filter: blur(3px);
-  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.95s ease-out;
+  transition:
+    opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.95s ease-out;
   will-change: opacity, transform, filter;
 }
 
@@ -357,9 +372,10 @@ img {
   opacity: 0;
   transform: translateX(32px);
   filter: blur(3px);
-  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.95s ease-out;
+  transition:
+    opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.95s ease-out;
   will-change: opacity, transform, filter;
 }
 
@@ -374,11 +390,21 @@ img {
 }
 
 /* Staggered Delay Utilities untuk kemunculan objek bertahap (frame -> foto -> tulisan -> bunga) */
-.reveal-delay-1.is-revealed { transition-delay: 160ms; }
-.reveal-delay-2.is-revealed { transition-delay: 320ms; }
-.reveal-delay-3.is-revealed { transition-delay: 480ms; }
-.reveal-delay-4.is-revealed { transition-delay: 640ms; }
-.reveal-delay-5.is-revealed { transition-delay: 800ms; }
-.reveal-delay-6.is-revealed { transition-delay: 960ms; }
-
-
+.reveal-delay-1.is-revealed {
+  transition-delay: 120ms;
+}
+.reveal-delay-2.is-revealed {
+  transition-delay: 240ms;
+}
+.reveal-delay-3.is-revealed {
+  transition-delay: 360ms;
+}
+.reveal-delay-4.is-revealed {
+  transition-delay: 480ms;
+}
+.reveal-delay-5.is-revealed {
+  transition-delay: 600ms;
+}
+.reveal-delay-6.is-revealed {
+  transition-delay: 720ms;
+}
