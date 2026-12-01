@@ -40,7 +40,8 @@ export default function App() {
     {
       name: "Budi & Keluarga",
       attendance: "Hadir",
-      message: "Barakallahu lakuma wa baraka alaikuma wa jama'a bainakuma fii khair. Lancar sampai hari H!",
+      message:
+        "Barakallahu lakuma wa baraka alaikuma wa jama'a bainakuma fii khair. Lancar sampai hari H!",
       created_at: new Date(Date.now() - 3600000).toISOString(),
     },
   ]);
@@ -83,7 +84,8 @@ export default function App() {
 
   // Kunci scroll saat cover opening masih aktif ATAU saat lightbox foto terbuka
   useEffect(() => {
-    document.body.style.overflow = !isOpen || Boolean(activeLightbox) ? "hidden" : "unset";
+    document.body.style.overflow =
+      !isOpen || Boolean(activeLightbox) ? "hidden" : "unset";
   }, [isOpen, activeLightbox]);
 
   // Buka Undangan & Putar Musik
@@ -131,10 +133,16 @@ export default function App() {
     };
 
     setComments([newEntry, ...comments]);
-    setForm({ name: guestName !== "Tamu Undangan" ? guestName : "", attendance: "Hadir", message: "" });
+    setForm({
+      name: guestName !== "Tamu Undangan" ? guestName : "",
+      attendance: "Hadir",
+      message: "",
+    });
     setSubmittingRSVP(false);
     setRsvpTab("comments");
-    alert(result?.message || "Terima kasih atas doa dan konfirmasi kehadiran Anda!");
+    alert(
+      result?.message || "Terima kasih atas doa dan konfirmasi kehadiran Anda!",
+    );
   };
 
   const navItems = [
@@ -149,28 +157,33 @@ export default function App() {
   return (
     <>
       <div className="relative min-h-screen bg-primary select-none w-full flex justify-center">
-      <div className="w-full max-w-[440px] shadow-2xl min-h-screen bg-primary relative">
-        {/* Audio Element Background */}
-        <audio ref={audioRef} loop src={weddingData.media.musicUrl} preload="auto" />
-
-        {/* 1. Cover Screen Opening (Overlay Fixed z-50 di atas konten utama) */}
-        {!isCoverDismissed && (
-          <OpeningModal
-            guestName={guestName}
-            onOpen={handleOpenInvitation}
-            onCloseComplete={() => setIsCoverDismissed(true)}
+        <div className="w-full max-w-[440px] shadow-2xl min-h-screen bg-primary relative">
+          {/* Audio Element Background */}
+          <audio
+            ref={audioRef}
+            loop
+            src={weddingData.media.musicUrl}
+            preload="auto"
           />
-        )}
 
-        {/* 2. Main Invitation Content (sudah siap di DOM di balik cover, zero white flash) */}
-        <div className="pb-24">
-          <main className="w-full">
-            {/* =========================================================================
+          {/* 1. Cover Screen Opening (Overlay Fixed z-50 di atas konten utama) */}
+          {!isCoverDismissed && (
+            <OpeningModal
+              guestName={guestName}
+              onOpen={handleOpenInvitation}
+              onCloseComplete={() => setIsCoverDismissed(true)}
+            />
+          )}
+
+          {/* 2. Main Invitation Content (sudah siap di DOM di balik cover, zero white flash) */}
+          <div className="pb-24">
+            <main className="w-full">
+              {/* =========================================================================
                 BAGIAN 1: HERO BANNER (Halaman Pembuka Pertama Setelah Buka Undangan)
                 Komponen: src/components/Hero/Hero.jsx
                 Isi: Nama Mempelai, Tanggal, & Foto Prewedding Utama
             ========================================================================= */}
-            <Hero isPlaying={isOpen} />
+              <Hero isPlaying={isOpen} />
 
               {/* =========================================================================
                   BAGIAN 2 & 3: AYAT SUCI AL-QUR'AN & PASANGAN MEMPELAI
@@ -208,7 +221,7 @@ export default function App() {
                 <Story />
 
                 {/* Ornamen Bunga Dekorasi Antara Story & Galeri (Karangan Bunga 8) */}
-                <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none my-3 px-2 reveal-on-scroll">
+                <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none my-3 px-0 reveal-on-scroll">
                   <img
                     src="/images/Karangan_Bunga_8_crop.webp"
                     alt="Karangan Bunga Pembatas"
@@ -260,7 +273,9 @@ export default function App() {
                                 {/* Foto Landscape Atas */}
                                 <div
                                   className="relative w-full h-1/2 overflow-hidden cursor-pointer group/top border-b border-[#D4A359]/30"
-                                  onClick={() => setActiveLightbox(topPhoto.url)}
+                                  onClick={() =>
+                                    setActiveLightbox(topPhoto.url)
+                                  }
                                 >
                                   <img
                                     src={topPhoto.url}
@@ -280,7 +295,9 @@ export default function App() {
                                 {/* Foto Landscape Bawah */}
                                 <div
                                   className="relative w-full h-1/2 overflow-hidden cursor-pointer group/bot"
-                                  onClick={() => setActiveLightbox(botPhoto.url)}
+                                  onClick={() =>
+                                    setActiveLightbox(botPhoto.url)
+                                  }
                                 >
                                   <img
                                     src={botPhoto.url}
@@ -341,7 +358,7 @@ export default function App() {
                 />
               </div>
 
-                            {/* =========================================================================
+              {/* =========================================================================
                   BAGIAN 8 & 9: WEDDING GIFT + RSVP (GABUNGAN)
                   Komponen: src/components/GiftRSVP/GiftRSVP.jsx
               ========================================================================= */}
@@ -369,7 +386,9 @@ export default function App() {
                       key={item.id}
                       href={`#${item.id}`}
                       className={`flex flex-col items-center transition-all duration-300 ${
-                        isActive ? "text-secondary scale-110 font-bold" : "text-charcoal/45 hover:text-charcoal"
+                        isActive
+                          ? "text-secondary scale-110 font-bold"
+                          : "text-charcoal/45 hover:text-charcoal"
                       }`}
                     >
                       <span className="text-sm">{item.icon}</span>
@@ -387,7 +406,9 @@ export default function App() {
               <button
                 onClick={toggleAudio}
                 className={`fixed top-5 right-5 z-40 w-11 h-11 rounded-full glass-card flex items-center justify-center shadow-lg border border-accent/40 cursor-pointer active:scale-90 transition-transform animate-fade-in ${
-                  isPlaying ? "animate-spin-slow text-accent" : "text-charcoal/40"
+                  isPlaying
+                    ? "animate-spin-slow text-accent"
+                    : "text-charcoal/40"
                 }`}
                 title={isPlaying ? "Jeda Musik" : "Putar Musik"}
               >
@@ -397,34 +418,34 @@ export default function App() {
               </button>
             )}
           </div>
-      </div>
-    </div>
-
-    {/* 5. Lightbox Modal Gallery Zoom - Backdrop transparan tembus pandang dengan animasi smooth zoom */}
-    {activeLightbox && (
-      <div
-        className="fixed inset-0 z-50 bg-black/45 backdrop-blur-md flex items-center justify-center p-4 animate-lightbox-backdrop select-none"
-        onClick={() => setActiveLightbox(null)}
-      >
-        <div
-          className="relative max-w-full max-h-[85vh] flex items-center justify-center animate-lightbox-image"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <img
-            src={activeLightbox}
-            alt="Full Zoom"
-            className="max-w-full max-h-[85vh] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] object-contain border border-white/25"
-          />
-          <button
-            onClick={() => setActiveLightbox(null)}
-            className="absolute -top-3 -right-3 sm:top-3 sm:right-3 text-white/90 hover:text-white text-xl font-light w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 backdrop-blur-md border border-white/30 flex items-center justify-center cursor-pointer shadow-lg transition-transform active:scale-95"
-            title="Tutup"
-          >
-            ✕
-          </button>
         </div>
       </div>
-    )}
-  </>
+
+      {/* 5. Lightbox Modal Gallery Zoom - Backdrop transparan tembus pandang dengan animasi smooth zoom */}
+      {activeLightbox && (
+        <div
+          className="fixed inset-0 z-50 bg-black/45 backdrop-blur-md flex items-center justify-center p-4 animate-lightbox-backdrop select-none"
+          onClick={() => setActiveLightbox(null)}
+        >
+          <div
+            className="relative max-w-full max-h-[85vh] flex items-center justify-center animate-lightbox-image"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={activeLightbox}
+              alt="Full Zoom"
+              className="max-w-full max-h-[85vh] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] object-contain border border-white/25"
+            />
+            <button
+              onClick={() => setActiveLightbox(null)}
+              className="absolute -top-3 -right-3 sm:top-3 sm:right-3 text-white/90 hover:text-white text-xl font-light w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 backdrop-blur-md border border-white/30 flex items-center justify-center cursor-pointer shadow-lg transition-transform active:scale-95"
+              title="Tutup"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

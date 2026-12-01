@@ -51,7 +51,7 @@ export default function Hero({ isPlaying = false }) {
         className="absolute inset-0 w-full h-full object-cover"
       >
         <source
-          src={weddingData.media.heroVideo || "/videos/hero.mp4"}
+          src={weddingData.media.heroVideo || "/videos/Opening_2.mp4"}
           type="video/mp4"
         />
         Browser Anda tidak mendukung pemutaran video.

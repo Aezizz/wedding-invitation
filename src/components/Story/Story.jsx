@@ -29,7 +29,10 @@ function ScrollytellingCard({ item, index }) {
   }, []);
 
   return (
-    <div ref={cardRef} className="relative transition-all duration-500 ease-out">
+    <div
+      ref={cardRef}
+      className="relative transition-all duration-500 ease-out"
+    >
       {/* Dot Bulat Timeline — membesar dan bersinar saat aktif */}
       <div
         className={`absolute top-2 rounded-full border-2 border-primary shadow-sm flex items-center justify-center transition-all duration-500 ${
@@ -58,7 +61,9 @@ function ScrollytellingCard({ item, index }) {
         )}
         <h3
           className={`font-serif text-base font-semibold mb-1 transition-colors duration-300 ${
-            isActive ? "text-secondary font-bold" : "text-secondary/80 font-medium"
+            isActive
+              ? "text-secondary font-bold"
+              : "text-secondary/80 font-medium"
           }`}
         >
           {item.title}
@@ -68,9 +73,12 @@ function ScrollytellingCard({ item, index }) {
             isActive ? "text-charcoal/90 font-medium" : "text-charcoal/65"
           }`}
         >
-          {item.description.split("\n").filter(Boolean).map((para, i) => (
-            <p key={i}>{para.trim()}</p>
-          ))}
+          {item.description
+            .split("\n")
+            .filter(Boolean)
+            .map((para, i) => (
+              <p key={i}>{para.trim()}</p>
+            ))}
         </div>
       </div>
     </div>
@@ -91,38 +99,42 @@ export default function Story() {
 
       {/* Bunga Kiri Atas — Aksesoris_1 (bunga vertikal kiri) */}
       <img
-        src="/images/Aksesoris_1_top.webp"
+        src="/images/Aksesoris_5_crop.webp"
         alt=""
         aria-hidden="true"
         draggable="false"
-        className="absolute -left-6 top-16 w-[130px] pointer-events-none select-none z-10 animate-sway-flower-tl opacity-90"
+        className="absolute -left-5 top-20 w-[130px] pointer-events-none select-none z-10 animate-sway-flower-tl opacity-90 rotate-[8deg]"
       />
 
       {/* Bunga Kanan Atas — Karangan_Bunga_7_crop (karangan warna-warni) */}
-      <img
-        src="/images/Karangan_Bunga_7_crop.webp"
-        alt=""
-        aria-hidden="true"
-        draggable="false"
-        className="absolute -right-4 top-24 w-[140px] pointer-events-none select-none z-10 animate-sway-flower-tr opacity-90"
-      />
+      <div className="absolute -right-4 top-80 w-[120px] pointer-events-none select-none z-20 -scale-x-100">
+        <img
+          src="/images/Karangan_Bunga_7_crop.webp"
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+          className="w-full h-auto animate-sway-flower-tr opacity-90"
+        />
+      </div>
 
       {/* Bunga Kiri Tengah-Bawah — Karangan_Bunga_3_crop */}
-      <img
-        src="/images/Karangan_Bunga_3_crop.webp"
-        alt=""
-        aria-hidden="true"
-        draggable="false"
-        className="absolute -left-4 top-[48%] w-[120px] pointer-events-none select-none z-10 animate-sway-flower-bl opacity-85"
-      />
+      <div className="absolute left-[20px] top-[48%] w-[120px] pointer-events-none select-none z-10 -scale-x-100 rotate-[15deg]">
+        <img
+          src="/images/Karangan_Bunga_3_crop.webp"
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+          className="w-full h-auto animate-sway-flower-bl opacity-85"
+        />
+      </div>
 
       {/* Bunga Kanan Bawah — Aksesoris_2_top (variasi warna berbeda) */}
       <img
-        src="/images/Aksesoris_2_top.webp"
+        src="/images/Karangan_Bungan_6_crop.webp"
         alt=""
         aria-hidden="true"
         draggable="false"
-        className="absolute -right-5 bottom-10 w-[130px] pointer-events-none select-none z-10 animate-sway-flower-br opacity-85"
+        className="absolute -right-5 bottom-[1px] w-[130px] pointer-events-none select-none z-10 animate-sway-flower-br opacity-85"
       />
 
       {/* Konten Utama (z-20 di atas bunga) */}
