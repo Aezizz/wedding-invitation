@@ -104,6 +104,33 @@ export default function App() {
       !isOpen || Boolean(activeLightbox) ? "hidden" : "unset";
   }, [guestData, isOpen, activeLightbox]);
 
+  // Hentikan musik otomatis saat user berpindah tab, minimize browser, atau keluar dari website
+  useEffect(() => {
+    const stopAudio = () => {
+      const audio = audioRef.current;
+      if (audio && !audio.paused) {
+        audio.pause();
+        setIsPlaying(false);
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden || document.visibilityState === "hidden") {
+        stopAudio();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("pagehide", stopAudio);
+    window.addEventListener("beforeunload", stopAudio);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("pagehide", stopAudio);
+      window.removeEventListener("beforeunload", stopAudio);
+    };
+  }, []);
+
   // Buka Undangan & Putar Musik
   const handleOpenInvitation = () => {
     setIsOpen(true);
@@ -170,11 +197,27 @@ export default function App() {
     { id: "rsvp", label: "RSVP", icon: "💌" },
   ];
 
+  // Background foto prewed untuk sisi kiri-kanan layar laptop/desktop (>440px)
+  const desktopBackdrop = (
+    <div
+      aria-hidden="true"
+      className="hidden min-[441px]:block fixed inset-0 z-0 pointer-events-none select-none overflow-hidden"
+    >
+      <img
+        src="/images/FotoPrewed_5.webp"
+        alt=""
+        className="w-full h-full object-cover object-center blur-[2px] scale-105"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0f172a]/35 via-[#0f172a]/20 to-[#0f172a]/45" />
+    </div>
+  );
+
   // Guest Gatekeeper: Blokir akses jika root (/) atau slug tidak terdaftar di GUEST_LIST
   if (!guestData) {
     return (
-      <div className="min-h-screen w-full flex justify-center bg-[#fef9e7]">
-        <div className="w-full max-w-[440px] min-h-screen bg-[#fef9e7] flex flex-col items-center justify-center px-7 py-12 text-center select-none">
+      <div className="relative min-h-screen w-full flex justify-center bg-[#fef9e7] min-[441px]:bg-transparent">
+        {desktopBackdrop}
+        <div className="relative z-10 w-full max-w-[440px] min-h-screen bg-[#fef9e7] shadow-[0_0_60px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center px-7 py-12 text-center select-none">
           <div className="w-full max-w-[360px] rounded-3xl border border-[#3b5368]/20 bg-white/65 backdrop-blur-sm px-6 py-10 shadow-sm flex flex-col items-center">
             <div className="w-14 h-14 rounded-full bg-[#3b5368]/10 border border-[#3b5368]/25 flex items-center justify-center mb-5 text-[#3b5368]">
               <svg
@@ -221,14 +264,17 @@ export default function App() {
 
   return (
     <>
-      <div className="relative min-h-screen bg-primary select-none w-full flex justify-center">
-        <div className="w-full max-w-[440px] shadow-2xl min-h-screen bg-primary relative">
+      <div className="relative min-h-screen bg-primary min-[441px]:bg-transparent select-none w-full flex justify-center">
+        {desktopBackdrop}
+        <div className="w-full max-w-[440px] shadow-[0_0_60px_rgba(0,0,0,0.55)] min-h-screen bg-primary relative z-10 overflow-x-clip">
           {/* Audio Element Background */}
           <audio
             ref={audioRef}
             loop
             src={weddingData.media.musicUrl}
             preload="auto"
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
           />
 
           {/* 1. Cover Screen Opening (Overlay Fixed z-50 di atas konten utama) */}
@@ -466,21 +512,23 @@ export default function App() {
               </nav>
             )}
 
-            {/* 4. Floating Music Player (Spinning Disc) */}
+            {/* 4. Floating Music Player (Spinning Disc - tetap di dalam frame 440px) */}
             {isOpen && (
-              <button
-                onClick={toggleAudio}
-                className={`fixed top-5 right-5 z-40 w-11 h-11 rounded-full glass-card flex items-center justify-center shadow-lg border border-accent/40 cursor-pointer active:scale-90 transition-transform animate-fade-in ${
-                  isPlaying
-                    ? "animate-spin-slow text-accent"
-                    : "text-charcoal/40"
-                }`}
-                title={isPlaying ? "Jeda Musik" : "Putar Musik"}
-              >
-                <div className="w-8 h-8 rounded-full bg-secondary/15 flex items-center justify-center text-sm">
-                  {isPlaying ? "🎵" : "🔇"}
-                </div>
-              </button>
+              <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] z-40 pointer-events-none">
+                <button
+                  onClick={toggleAudio}
+                  className={`pointer-events-auto absolute top-5 right-4 w-11 h-11 rounded-full glass-card flex items-center justify-center shadow-lg border border-accent/40 cursor-pointer active:scale-90 transition-transform animate-fade-in ${
+                    isPlaying
+                      ? "animate-spin-slow text-accent"
+                      : "text-charcoal/40"
+                  }`}
+                  title={isPlaying ? "Jeda Musik" : "Putar Musik"}
+                >
+                  <div className="w-8 h-8 rounded-full bg-secondary/15 flex items-center justify-center text-sm">
+                    {isPlaying ? "🎵" : "🔇"}
+                  </div>
+                </button>
+              </div>
             )}
           </div>
         </div>

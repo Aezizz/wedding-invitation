@@ -42,19 +42,13 @@ body {
   min-height: 100vh;
   margin: 0;
   padding: 0;
-  background-color: #1a1d1c; /* Elegant dark desktop backdrop */
-  display: flex;
-  justify-content: center;
+  background-color: #121922; /* Fallback backdrop sebelum gambar dimuat */
 }
 
 #root {
   width: 100%;
-  max-width: 440px;
   min-height: 100vh;
-  background-color: var(--color-primary);
-  overflow-x: hidden;
   position: relative;
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.45);
 }
 
 body {

@@ -78,16 +78,17 @@ export default function OpeningModal({ guestName, onOpen, onCloseComplete }) {
 
   return (
     // =========================================================================
-    // CONTAINER UTAMA: Full-screen fixed overlay
+    // CONTAINER UTAMA: Centered mobile-width overlay (440px) di semua device
     // isClosing → animasi fade-out + scale sebelum unmount
     // =========================================================================
-    <div
-      className={`fixed inset-0 z-50 overflow-hidden transition-all duration-700 ease-out ${
-        isClosing
-          ? "opacity-0 scale-105 pointer-events-none"
-          : "opacity-100 scale-100"
-      }`}
-    >
+    <div className="fixed inset-0 z-50 flex justify-center pointer-events-none">
+      <div
+        className={`w-full max-w-[440px] h-full relative overflow-hidden pointer-events-auto shadow-[0_0_60px_rgba(0,0,0,0.55)] transition-all duration-700 ease-out ${
+          isClosing
+            ? "opacity-0 scale-105 pointer-events-none"
+            : "opacity-100 scale-100"
+        }`}
+      >
       {/* =====================================================================
           VIDEO BACKGROUND
           src: /videos/Opening_1.mp4
@@ -154,6 +155,7 @@ export default function OpeningModal({ guestName, onOpen, onCloseComplete }) {
             * Sentuh tombol untuk membuka &amp; memutar musik
           </span>
         </div>
+      </div>
       </div>
     </div>
   );
