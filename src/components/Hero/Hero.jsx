@@ -33,7 +33,7 @@ export default function Hero({ isPlaying = false }) {
   return (
     <section
       id="home"
-      className="min-h-screen relative w-full flex flex-col items-center justify-end overflow-hidden"
+      className="min-h-screen min-h-[100dvh] relative w-full flex flex-col items-center justify-end overflow-hidden"
     >
       {/* 
         Video Background Utama:
@@ -43,6 +43,7 @@ export default function Hero({ isPlaying = false }) {
       */}
       <video
         ref={videoRef}
+        autoPlay
         muted
         playsInline
         preload="auto"

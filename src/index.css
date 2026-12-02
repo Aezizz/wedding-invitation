@@ -39,12 +39,19 @@
   font-family: "Instrument Serif", Georgia, serif;
 }
 
-/* Reset dasar DOM */
-html,
+/* Reset dasar DOM — Hindari overflow-x: hidden pada html agar IntersectionObserver aman di iOS Safari */
+html {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
 body {
   overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   padding: 0;
   background-color: #121922; /* Fallback backdrop sebelum gambar dimuat */
@@ -53,6 +60,7 @@ body {
 #root {
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   position: relative;
 }
 
@@ -192,24 +200,18 @@ img {
   animation: zoomSpringIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Swiper Card Stack GPU Smoothness Booster */
+/* Swiper Card Stack Touch & Safari Safe Styling */
 .swiper-cards {
-  /* Aktifkan GPU compositing layer untuk seluruh Swiper */
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  will-change: transform;
-  /* Touch: satu-jari hanya scroll horizontal */
+  /* Touch: satu-jari hanya scroll vertikal halaman, geser horizontal untuk kartu */
   touch-action: pan-y;
 }
 
 .swiper-cards .swiper-slide {
-  /* Tiap kartu punya layer GPU sendiri agar transisi tidak bikin jank */
-  will-change: transform, opacity;
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
   /* Nonaktifkan touch callout (tahan gambar di iOS) agar seret tidak terputus */
   -webkit-touch-callout: none;
   user-select: none;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .swiper-cards .swiper-slide img {
@@ -342,46 +344,34 @@ img {
 
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(32px) scale(0.97);
-  filter: blur(3px);
+  transform: translate3d(0, 28px, 0) scale(0.97);
   transition:
     opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.95s ease-out;
-  will-change: opacity, transform, filter;
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-on-scroll-zoom {
   opacity: 0;
   transform: scale(0.92);
-  filter: blur(3px);
   transition:
     opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.95s ease-out;
-  will-change: opacity, transform, filter;
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-on-scroll-left {
   opacity: 0;
-  transform: translateX(-32px);
-  filter: blur(3px);
+  transform: translate3d(-28px, 0, 0);
   transition:
     opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.95s ease-out;
-  will-change: opacity, transform, filter;
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-on-scroll-right {
   opacity: 0;
-  transform: translateX(32px);
-  filter: blur(3px);
+  transform: translate3d(28px, 0, 0);
   transition:
     opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.95s ease-out;
-  will-change: opacity, transform, filter;
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* State Aktif saat elemen berada di dalam viewport */
@@ -390,8 +380,7 @@ img {
 .reveal-on-scroll-left.is-revealed,
 .reveal-on-scroll-right.is-revealed {
   opacity: 1;
-  transform: translateY(0) translateX(0) scale(1);
-  filter: blur(0px);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* Staggered Delay Utilities untuk kemunculan objek bertahap (frame -> foto -> tulisan -> bunga) */

@@ -389,9 +389,8 @@ export default function App() {
                                 >
                                   <img
                                     src={topPhoto.url}
-                                    alt={topPhoto.caption}
+                                    alt={topPhoto.caption || `Galeri ${idx + 1}a`}
                                     className="w-full h-full object-cover select-none group-hover/top:scale-105 transition-transform duration-500"
-                                    loading="lazy"
                                   />
                                   {topPhoto.caption && (
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-2.5 text-left pointer-events-none">
@@ -411,9 +410,8 @@ export default function App() {
                                 >
                                   <img
                                     src={botPhoto.url}
-                                    alt={botPhoto.caption}
+                                    alt={botPhoto.caption || `Galeri ${idx + 1}b`}
                                     className="w-full h-full object-cover select-none group-hover/bot:scale-105 transition-transform duration-500"
-                                    loading="lazy"
                                   />
                                   {botPhoto.caption && (
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-2.5 text-left pointer-events-none">
@@ -438,7 +436,6 @@ export default function App() {
                                 src={item.url}
                                 alt={item.caption || `Galeri ${idx + 1}`}
                                 className="w-full h-full object-cover select-none pointer-events-none group-hover:scale-105 transition-transform duration-500"
-                                loading="lazy"
                               />
                               {item.caption && (
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-4 text-left pointer-events-none">

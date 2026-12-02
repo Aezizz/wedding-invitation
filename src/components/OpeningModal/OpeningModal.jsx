@@ -35,6 +35,12 @@ export default function OpeningModal({ guestName, onOpen, onCloseComplete }) {
     video.muted = true;
     video.play().catch(() => {});
 
+    // Fallback pengaman untuk iOS Safari (misal Low Power Mode memblokir autoplay video):
+    // memastikan UI tombol "BUKA UNDANGAN" tetap muncul meski timeupdate tidak berjalan
+    timerRef.current = setTimeout(() => {
+      setShowUI(true);
+    }, UI_APPEAR_AT_SECOND * 1000 + 500);
+
     // Handler timeupdate: cek loop point & UI appear
     const handleTimeUpdate = () => {
       const t = video.currentTime;
@@ -81,7 +87,7 @@ export default function OpeningModal({ guestName, onOpen, onCloseComplete }) {
     // CONTAINER UTAMA: Centered mobile-width overlay (440px) di semua device
     // isClosing → animasi fade-out + scale sebelum unmount
     // =========================================================================
-    <div className="fixed inset-0 z-50 flex justify-center pointer-events-none">
+    <div className="fixed inset-x-0 top-0 h-[100vh] h-[100dvh] z-50 flex justify-center pointer-events-none">
       <div
         className={`w-full max-w-[440px] h-full relative overflow-hidden pointer-events-auto shadow-[0_0_60px_rgba(0,0,0,0.55)] transition-all duration-700 ease-out ${
           isClosing
@@ -99,6 +105,7 @@ export default function OpeningModal({ guestName, onOpen, onCloseComplete }) {
         ref={videoRef}
         src="/videos/Opening_1.mp4"
         className="absolute inset-0 w-full h-full object-cover"
+        autoPlay
         playsInline
         muted
         preload="auto"
