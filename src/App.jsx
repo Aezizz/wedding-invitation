@@ -159,17 +159,19 @@ export default function App() {
     }
   };
 
-  // Submit RSVP & Ucapan
+  // Submit RSVP & Ucapan (nama dikunci sesuai nama tamu undangan)
   const handleRSVPSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.message.trim()) {
+    const lockedName = guestData ? guestData.name : form.name.trim();
+    if (!lockedName || !form.message.trim()) {
       return alert("Mohon lengkapi nama dan ucapan Anda!");
     }
 
+    const payload = { ...form, name: lockedName };
     setSubmittingRSVP(true);
-    const result = await submitRSVP(form);
+    const result = await submitRSVP(payload);
     const newEntry = {
-      name: form.name.trim(),
+      name: lockedName,
       attendance: form.attendance,
       message: form.message.trim(),
       created_at: new Date().toISOString(),
@@ -247,7 +249,7 @@ export default function App() {
 
             <div className="w-12 h-[1px] bg-[#3b5368]/30 mx-auto mb-4" />
 
-            <p className="font-sans text-xs sm:text-[13px] text-[#3b5368]/85 leading-relaxed">
+            <p className="font-sans text-xs text-[#3b5368]/85 leading-relaxed">
               Mohon maaf, tautan undangan ini hanya dapat diakses melalui link
               khusus yang dikirimkan secara langsung oleh mempelai.
             </p>
@@ -348,17 +350,14 @@ export default function App() {
                 >
                   <div className="w-full max-w-md flex flex-col items-center relative z-20">
                     <div className="reveal-on-scroll">
-                      <span className="text-xs tracking-[0.3em] font-medium text-accent uppercase block mb-1">
-                        Moments
-                      </span>
-                      <h2 className="font-serif text-3xl md:text-4xl text-accent-light font-medium tracking-wide drop-shadow-sm">
+                      <h2 className="font-serif text-3xl text-accent-light font-medium tracking-wide drop-shadow-sm">
                         Galeri Bahagia
                       </h2>
                       <div className="w-12 h-[1px] bg-accent/50 mx-auto mt-2 mb-2" />
                     </div>
 
                     {/* Swiper Card Stack Container */}
-                    <div className="w-[270px] sm:w-[310px] aspect-[3/4] mx-auto py-8 reveal-on-scroll-zoom">
+                    <div className="w-[270px] aspect-[3/4] mx-auto py-8 reveal-on-scroll-zoom">
                       <Swiper
                         effect="cards"
                         grabCursor={true}
@@ -489,7 +488,7 @@ export default function App() {
 
             {/* 3. Floating Bottom Navigation Bar */}
             {isOpen && (
-              <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 glass-card px-4 py-2.5 rounded-full flex gap-4 sm:gap-5 shadow-xl backdrop-blur-md border border-accent/30 max-w-[390px] w-[90%] justify-around animate-fade-in-up">
+              <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 glass-card px-4 py-2.5 rounded-full flex gap-4 shadow-xl backdrop-blur-md border border-accent/30 max-w-[390px] w-[90%] justify-around animate-fade-in-up">
                 {navItems.map((item) => {
                   const isActive = activeSection === item.id;
                   return (
@@ -551,7 +550,7 @@ export default function App() {
             />
             <button
               onClick={() => setActiveLightbox(null)}
-              className="absolute -top-3 -right-3 sm:top-3 sm:right-3 text-white/90 hover:text-white text-xl font-light w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 backdrop-blur-md border border-white/30 flex items-center justify-center cursor-pointer shadow-lg transition-transform active:scale-95"
+              className="absolute -top-3 -right-3 text-white/90 hover:text-white text-xl font-light w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 backdrop-blur-md border border-white/30 flex items-center justify-center cursor-pointer shadow-lg transition-transform active:scale-95"
               title="Tutup"
             >
               ✕

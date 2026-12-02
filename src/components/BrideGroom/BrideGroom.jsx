@@ -32,9 +32,9 @@ export default function BrideGroom() {
               className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center"
               style={{ padding: "18% 14%" }}
             >
-              {/* Teks Arab (Font Amiri Quran) - Jarak bawah diatur oleh mb-6 sm:mb-8 */}
+              {/* Teks Arab (Font Amiri Quran) - Jarak bawah diatur oleh mb-6 */}
               <p
-                className="font-amiri text-[#1e293b] text-xl sm:text-xl font-normal leading-[2.2] sm:leading-[2.4] w-full text-center mb-6 sm:mb-8 reveal-on-scroll"
+                className="font-amiri text-[#1e293b] text-xl font-normal leading-[2.2] w-full text-center mb-6 reveal-on-scroll"
                 style={{ direction: "rtl" }}
               >
                 وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا
@@ -42,7 +42,7 @@ export default function BrideGroom() {
               </p>
 
               {/* Terjemahan Ayat (Animasi Fade In/Out satu blok teks utuh) */}
-              <p className="font-roboto text-xs sm:text-[13px] font-normal text-[#1e293b] leading-relaxed mb-6 sm:mb-8 w-full px-2 sm:px-4 reveal-on-scroll">
+              <p className="font-roboto text-xs font-normal text-[#1e293b] leading-relaxed mb-6 w-full px-2 reveal-on-scroll">
                 Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan
                 pasangan-pasangan untukmu dari jenismu sendiri, agar kamu
                 cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di
@@ -50,7 +50,7 @@ export default function BrideGroom() {
               </p>
 
               {/* Sumber Ayat (Font Roboto) */}
-              <p className="font-roboto font-semibold text-[#1e293b] text-xs sm:text-sm tracking-wider reveal-on-scroll">
+              <p className="font-roboto font-semibold text-[#1e293b] text-xs tracking-wider reveal-on-scroll">
                 QS. Ar-Rum: 21
               </p>
             </div>
@@ -106,7 +106,7 @@ export default function BrideGroom() {
             1. HEADING: "Pasangan Mempelai" (Bi-directional Scroll Reveal)
         ===================================================================== */}
         <div className="relative z-20 text-center mt-10 mb-12 reveal-on-scroll">
-          <h2 className="font-serif text-2xl sm:text-4xl text-[#1e293b] font-medium tracking-wide">
+          <h2 className="font-serif text-2xl text-[#1e293b] font-medium tracking-wide">
             Pasangan Mempelai
           </h2>
         </div>
@@ -114,32 +114,25 @@ export default function BrideGroom() {
         {/* =====================================================================
             2. CONTAINER KARTU MEMPELAI (RAMA & APSARI)
             - Lebar frame: max-w-[400px] (bisa diubah: max-w-[380px] s/d max-w-[440px])
-            - Jarak samping (kiri-kanan): px-2 sm:px-4
-            - Jarak antar kartu (Rama & Apsari): gap-10 (bisa diubah: gap-6, gap-8, gap-12)
+            - Jarak samping (kiri-kanan): px-2
+            - Jarak antar kartu (Rama & Apsari): gap-50
             - Jarak bawah section: mb-8
         ===================================================================== */}
-        <div className="relative z-20 w-full max-w-[400px] px-2 sm:px-4 flex flex-col gap-50 mb-8">
+        <div className="relative z-20 w-full max-w-[400px] px-2 flex flex-col gap-50 mb-8">
           {/* ===================================================================
               BUNGA KIRI TENGAH (Tepat Di Antara Kartu 1 & Kartu 2)
-              - Menggunakan top-1/2 -translate-y-1/2 agar otomatis 100% di tengah-tengah
-              - Posisi horizontal: -left-3 sm:-left-5
-              - Lebar bunga: w-28 sm:w-36
-              - Geser naik/turun jika perlu: ganti top-1/2 (misal top-[48%] atau top-[52%])
           =================================================================== */}
           <img
             src="/images/Karangan_Bunga_3_crop.webp"
             alt="Bunga Kiri Tengah"
-            className="absolute top-100 -translate-y-1/2 -left-4 sm:-left-5 w-28 sm:w-36 z-30 pointer-events-none select-none animate-sway-flower-center reveal-on-scroll-left"
+            className="absolute top-100 -translate-y-1/2 -left-4 w-28 z-30 pointer-events-none select-none animate-sway-flower-center reveal-on-scroll-left"
           />
 
           {/* ===================================================================
               SIMBOL "&" DI TENGAH-TENGAH ANTARA KARTU 1 & KARTU 2
-              - Otomatis pas di tengah: top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
-              - Ukuran teks: text-3xl sm:text-4xl (bisa diganti text-2xl s/d text-5xl)
-              - Warna teks: text-white/90 (bisa diganti text-accent, text-[#1e293b], dll)
           =================================================================== */}
           <div className="absolute top-135 left-1/2 -translate-x-1/2 -translate-y-1/2 z-25 pointer-events-none select-none text-center reveal-on-scroll-zoom">
-            <span className="font-serif italic text-8xl sm:text-4xl text-white/90 drop-shadow-md font-normal leading-none block">
+            <span className="font-serif italic text-8xl text-white/90 drop-shadow-md font-normal leading-none block">
               &
             </span>
           </div>
@@ -157,7 +150,7 @@ export default function BrideGroom() {
             <img
               src="/images/Aksesoris_2.webp"
               alt="Janur Kuning"
-              className="absolute -top-40 -right-48 w-100 sm:w-44 z-30 pointer-events-none select-none reveal-on-scroll-zoom reveal-delay-5"
+              className="absolute -top-40 -right-48 w-100 z-30 pointer-events-none select-none reveal-on-scroll-zoom reveal-delay-5"
             />
 
             {/* Base Frame: Frame_4_crop.webp */}
@@ -180,7 +173,7 @@ export default function BrideGroom() {
                 }}
               >
                 {/* Urutan 2: Foto Bulat */}
-                <div className="w-36 h-36 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5 bg-white reveal-on-scroll-zoom reveal-delay-1">
+                <div className="w-36 h-36 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5 bg-white reveal-on-scroll-zoom reveal-delay-1">
                   <img
                     src={groom.photo}
                     alt={groom.fullName}
@@ -194,12 +187,12 @@ export default function BrideGroom() {
 
                 {/* Urutan 3: Tulisan dari atas ke bawah */}
                 {/* 3a. Nama Lengkap */}
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1e293b] tracking-wide mb-1 reveal-on-scroll reveal-delay-2">
+                <h3 className="font-serif text-lg font-bold text-[#1e293b] tracking-wide mb-1 reveal-on-scroll reveal-delay-2">
                   {groom.fullName}
                 </h3>
 
                 {/* 3b. Info Orang Tua */}
-                <p className="font-serif text-[11px] sm:text-xs text-[#334155] leading-relaxed max-w-xs reveal-on-scroll reveal-delay-3">
+                <p className="font-serif text-[11px] text-[#334155] leading-relaxed max-w-xs reveal-on-scroll reveal-delay-3">
                   Putra pertama dari {groom.fatherName} dan {groom.motherName}
                 </p>
 
@@ -238,14 +231,14 @@ export default function BrideGroom() {
             <img
               src="/images/Karangan_Bungan_6_crop.webp"
               alt="Bunga Kanan Atas"
-              className="absolute -top-12 -right-8 w-28 sm:w-36 z-30 pointer-events-none select-none animate-sway-flower-tr reveal-on-scroll-right reveal-delay-5"
+              className="absolute -top-12 -right-8 w-28 z-30 pointer-events-none select-none animate-sway-flower-tr reveal-on-scroll-right reveal-delay-5"
             />
 
             {/* Urutan 4b: Aksesoris_5 (Bunga Kiri Bawah) */}
             <img
               src="/images/Aksesoris_5.webp"
               alt="Bunga Kiri Bawah"
-              className="absolute -bottom-1 -left-30 w-80 sm:w-40 z-30 pointer-events-none select-none animate-sway-flower-bl reveal-on-scroll-left reveal-delay-5"
+              className="absolute -bottom-1 -left-30 w-80 z-30 pointer-events-none select-none animate-sway-flower-bl reveal-on-scroll-left reveal-delay-5"
             />
 
             {/* Base Frame: Frame_4_crop.webp */}
@@ -268,7 +261,7 @@ export default function BrideGroom() {
                 }}
               >
                 {/* Urutan 2: Foto Bulat */}
-                <div className="w-36 h-36 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5 bg-white reveal-on-scroll-zoom reveal-delay-1">
+                <div className="w-36 h-36 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5 bg-white reveal-on-scroll-zoom reveal-delay-1">
                   <img
                     src={bride.photo}
                     alt={bride.fullName}
@@ -282,18 +275,18 @@ export default function BrideGroom() {
 
                 {/* Urutan 3: Tulisan dari atas ke bawah */}
                 {/* 3a. Nama Lengkap */}
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1e293b] tracking-wide mb-1 reveal-on-scroll reveal-delay-2">
+                <h3 className="font-serif text-lg font-bold text-[#1e293b] tracking-wide mb-1 reveal-on-scroll reveal-delay-2">
                   {bride.fullName}
                 </h3>
 
                 {/* 3b. Info Orang Tua */}
-                <p className="font-serif text-[11px] sm:text-xs text-[#334155] leading-relaxed max-w-xs reveal-on-scroll reveal-delay-3">
+                <p className="font-serif text-[11px] text-[#334155] leading-relaxed max-w-xs reveal-on-scroll reveal-delay-3">
                   Putri pertama dari {bride.fatherName} dan {bride.motherName}
                 </p>
 
                 {/* 3c. Turut Mengundang */}
                 {bride.turutMengundang && (
-                  <p className="font-serif text-[10px] sm:text-[11px] text-[#475569] mt-1 italic reveal-on-scroll reveal-delay-3">
+                  <p className="font-serif text-[10px] text-[#475569] mt-1 italic reveal-on-scroll reveal-delay-3">
                     Yang turut mengundang : {bride.turutMengundang}
                   </p>
                 )}

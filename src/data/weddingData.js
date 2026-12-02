@@ -113,40 +113,76 @@ export const weddingData = {
     },
   ],
 
-  // Galeri Foto Prewedding (Mendukung Single Portrait & Duo Landscape Stack)
+  // Galeri Foto Prewedding (15 foto unik: kombinasi Single Portrait & Duo Landscape Stack)
   gallery: [
     {
       type: "single",
       url: "/images/FotoPrewed_1.webp",
-      caption: "Cinta Dalam Keheningan",
     },
     {
       type: "single",
-      url: "/images/FotoPrewed_2.webp",
-      caption: "Langkah Pertama",
-    },
-    {
-      type: "single",
-      url: "/images/FotoPrewed_4.webp",
-      caption: "Menatap Masa Depan",
+      url: "/images/FotoPrewed_18.webp",
     },
     {
       type: "duo",
       photos: [
         {
           url: "/images/FotoPrewed_5.webp",
-          caption: "Satu Detak Jantung",
         },
         {
           url: "/images/FotoPrewed_3.webp",
-          caption: "Tawa dan Peluk",
+        },
+      ],
+    },
+    {
+      type: "single",
+      url: "/images/FotoPrewed_2.webp",
+    },
+    {
+      type: "single",
+      url: "/images/FotoPrewed_21.webp",
+    },
+    {
+      type: "duo",
+      photos: [
+        {
+          url: "/images/FotoPrewed_14.webp",
+        },
+        {
+          url: "/images/FotoPrewed_24.webp",
+        },
+      ],
+    },
+    {
+      type: "single",
+      url: "/images/FotoPrewed_4.webp",
+    },
+    {
+      type: "single",
+      url: "/images/FotoPrewed_25.webp",
+    },
+    {
+      type: "duo",
+      photos: [
+        {
+          url: "/images/FotoPrewed_17.webp",
+        },
+        {
+          url: "/images/FotoPrewed_28.webp",
         },
       ],
     },
     {
       type: "single",
       url: "/images/FotoPrewed_6.webp",
-      caption: "Menuju Pelaminan",
+    },
+    {
+      type: "single",
+      url: "/images/FotoPrewed_29.webp",
+    },
+    {
+      type: "single",
+      url: "/images/FotoPrewed_31.webp",
     },
   ],
 

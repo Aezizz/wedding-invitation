@@ -93,7 +93,7 @@ export default function Story() {
   return (
     <section
       id="story"
-      className="w-full pt-20 pb-4 sm:pb-6 px-6 text-center flex flex-col items-center relative overflow-hidden"
+      className="w-full pt-20 pb-4 px-6 text-center flex flex-col items-center relative overflow-hidden"
     >
       {/* ── Bunga Dekorasi di Belakang Kartu (z-10, di bawah z-20 konten) ── */}
 
@@ -141,17 +141,14 @@ export default function Story() {
       <div className="max-w-md w-full flex flex-col items-center relative z-20">
         {/* Section Header */}
         <div className="reveal-on-scroll">
-          <span className="text-xs tracking-[0.3em] font-medium text-accent uppercase block mb-1">
-            Our Journey
-          </span>
-          <h2 className="font-serif text-3xl md:text-4xl text-secondary font-medium tracking-wide">
+          <h2 className="font-serif text-3xl text-secondary font-medium tracking-wide">
             Kisah Cinta Kami
           </h2>
           <div className="w-12 h-[1px] bg-accent/50 mx-auto mt-2 mb-6" />
         </div>
 
         {/* Timeline Container dengan Scrollytelling */}
-        <div className="relative border-l-2 border-accent/35 ml-2 md:ml-4 pl-5 flex flex-col gap-4 text-left w-full max-w-xs">
+        <div className="relative border-l-2 border-accent/35 ml-2 pl-5 flex flex-col gap-4 text-left w-full max-w-xs">
           {story.map((item, index) => (
             <div key={index} className="reveal-on-scroll">
               <ScrollytellingCard item={item} index={index} />

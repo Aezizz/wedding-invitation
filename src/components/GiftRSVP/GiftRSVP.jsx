@@ -33,7 +33,7 @@ export default function GiftRSVP({
       {/* =========================================================================
           KARANGAN BUNGA PALING ATAS (Tepat setelah batas atas / sebelum teks Gift & Wishes)
       ========================================================================= */}
-      <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none top-0 reveal-on-scroll">
+      <div className="w-full top-16 max-w-[440px] relative z-20 pointer-events-none select-none top-0 reveal-on-scroll">
         <img
           src="/images/Karangan_Bunga_5_top.webp"
           alt="Karangan Bunga Paling Atas"
@@ -47,9 +47,6 @@ export default function GiftRSVP({
       ========================================================================= */}
       <div className="w-full flex flex-col items-center pt-2 pb-6 px-4">
         <div className="reveal-on-scroll text-center">
-          <span className="text-[10px] tracking-[0.3em] font-medium text-[#8b6a2e] uppercase block mb-1">
-            Gift &amp; Wishes
-          </span>
           <h2 className="font-serif text-3xl text-[#1e293b] font-normal tracking-wide">
             Kasih &amp; Doa
           </h2>
@@ -90,8 +87,8 @@ export default function GiftRSVP({
                 {/* Judul Kado */}
                 <div className="flex flex-col items-center mb-1">
                   <span className="text-lg">🎁</span>
-                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#1e293b] tracking-wide">
-                    Wedding Gift
+                  <h3 className="font-serif text-xl font-medium text-[#1e293b] tracking-wide">
+                    Tanda Kasih
                   </h3>
                   <p className="font-roboto text-[10px] text-[#475569] max-w-[220px] mt-1 leading-relaxed">
                     Doa restu Anda merupakan karunia yang sangat berarti. Jika
@@ -209,9 +206,9 @@ export default function GiftRSVP({
             <div className="relative w-full">
               {/* Aksesoris Bunga Sudut Kanan Bawah RSVP */}
               <img
-                src="/images/Karangan_Bunga_7_crop.webp"
+                src="/images/Karangan Bunga_3.webp"
                 alt="Bunga Sudut Bawah RSVP"
-                className="absolute -bottom-8 -right-6 w-28 sm:w-36 z-30 pointer-events-none select-none animate-sway-flower-br reveal-on-scroll-right"
+                className="absolute -bottom-45 -right-23 w-60 z-30 pointer-events-none select-none animate-sway-flower-br reveal-on-scroll-right" //animate-sway-flower-br
               />
 
               {/* Frame dekoratif Frame_2-1.webp */}
@@ -235,12 +232,9 @@ export default function GiftRSVP({
                 {/* Judul RSVP */}
                 <div className="flex flex-col items-center mb-1">
                   <span className="text-lg">💌</span>
-                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#1e293b] tracking-wide">
+                  <h3 className="font-serif text-xl font-medium text-[#1e293b] tracking-wide">
                     RSVP &amp; Doa Restu
                   </h3>
-                  <p className="font-roboto text-[10px] text-[#475569] mt-0.5">
-                    Wishes &amp; Greetings
-                  </p>
                 </div>
 
                 {/* TAB PILLS: Kirim Ucapan | Doa Tamu */}
@@ -270,7 +264,7 @@ export default function GiftRSVP({
                     onSubmit={handleRSVPSubmit}
                     className="w-[88%] max-w-[265px] mx-auto flex flex-col gap-2 my-auto text-left"
                   >
-                    {/* Nama */}
+                    {/* Nama (Terkunci sesuai nama tamu undangan) */}
                     <div>
                       <label className="text-[9px] font-semibold uppercase text-[#475569] tracking-wider block mb-0.5">
                         Nama Anda
@@ -278,12 +272,10 @@ export default function GiftRSVP({
                       <input
                         type="text"
                         required
+                        readOnly
                         placeholder="Nama lengkap Anda"
-                        className="w-full px-3 py-2 bg-white/80 border border-[#3b5368]/20 rounded-lg focus:outline-none focus:border-[#3b5368] text-[11px] text-[#1e293b]"
+                        className="w-full px-3 py-2 bg-[#3b5368]/10 border border-[#3b5368]/20 rounded-lg focus:outline-none text-[11px] text-[#1e293b]/85 font-medium cursor-not-allowed select-none"
                         value={form.name}
-                        onChange={(e) =>
-                          setForm({ ...form, name: e.target.value })
-                        }
                       />
                     </div>
 

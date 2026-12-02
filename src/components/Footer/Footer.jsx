@@ -10,7 +10,7 @@ export default function Footer() {
           - Bunga Kanan Bawah: Karangan_Bungan_6_top_crop.webp
       ========================================================================= */}
       <section
-        className="w-full relative aspect-[4/3] min-h-[280px] sm:min-h-[320px] flex flex-col items-center justify-center overflow-hidden bg-cover bg-no-repeat text-center"
+        className="w-full relative aspect-[4/3] min-h-[280px] flex flex-col items-center justify-center overflow-hidden bg-cover bg-no-repeat text-center"
         style={{
           backgroundImage: "url('/images/FotoPrewed_5.webp')",
           backgroundPosition: "center 32%",
@@ -31,7 +31,7 @@ export default function Footer() {
         <img
           src="/images/Aksesoris_5_crop.webp"
           alt="Bunga Kiri"
-          className="absolute -left-9 sm:-left-10 top-[42%] -translate-y-1/2 w-36 sm:w-32 z-10 pointer-events-none select-none animate-sway-flower-tl reveal-on-scroll-left rotate-[10deg]"
+          className="absolute -left-9 top-[42%] -translate-y-1/2 w-36 z-10 pointer-events-none select-none animate-sway-flower-tl reveal-on-scroll-left rotate-[10deg]"
           draggable="false"
         />
 
@@ -39,14 +39,14 @@ export default function Footer() {
         <img
           src="/images/Karangan_Bungan_6_top_crop.webp"
           alt="Bunga Kanan Bawah"
-          className="absolute -right-5 sm:-right-6 bottom-3 sm:bottom-5 w-24 sm:w-32 z-10 pointer-events-none select-none animate-sway-flower-br reveal-on-scroll-right"
+          className="absolute -right-5 bottom-3 w-24 z-10 pointer-events-none select-none animate-sway-flower-br reveal-on-scroll-right"
           draggable="false"
         />
 
         {/* Konten Teks Penutup (z-20 agar selalu di atas ornamen + padding samping diperlebar) */}
-        <div className="relative z-20 flex flex-col items-center text-center pl-14 pr-10 sm:px-16 py-10 sm:py-12 my-auto">
+        <div className="relative z-20 flex flex-col items-center text-center pl-14 pr-10 py-10 my-auto">
           {/* Judul: RAMA & APSARI */}
-          <h2 className="font-serif text-xl sm:text-4xl text-white font-normal tracking-[0.14em] drop-shadow-md mb-2 sm:mb-3 reveal-on-scroll uppercase">
+          <h2 className="font-serif text-xl text-white font-normal tracking-[0.14em] drop-shadow-md mb-2 reveal-on-scroll uppercase">
             Rama{" "}
             <span className="font-serif italic font-light lowercase">
               &amp;
@@ -54,8 +54,8 @@ export default function Footer() {
             Apsari
           </h2>
 
-          {/* Pesan Terima Kasih (Dibatasi max-w-[235px] di mobile agar aman dari kelopak bunga) */}
-          <p className="font-roboto text-[10px] sm:text-[13px] text-white/95 leading-relaxed max-w-[235px] sm:max-w-[330px] drop-shadow-sm reveal-on-scroll reveal-delay-2 font-light">
+          {/* Pesan Terima Kasih (Dibatasi max-w-[235px] agar aman dari kelopak bunga) */}
+          <p className="font-roboto text-[10px] text-white/95 leading-relaxed max-w-[235px] drop-shadow-sm reveal-on-scroll reveal-delay-2 font-light">
             Merupakan suatu kehormatan dan kebahagiaan bagi kami, apabila
             Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas
             kehadiran dan doa restunya, kami mengucapkan terima kasih.
@@ -99,7 +99,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             style={{ fontFamily: "'JetBrains Mono', monospace" }}
-            className="group flex flex-wrap items-center justify-center gap-1.5 text-[10px] sm:text-[11px] tracking-[0.18em] text-white/95 hover:text-white uppercase font-medium drop-shadow-sm transition-all duration-300"
+            className="group flex flex-wrap items-center justify-center gap-1.5 text-[10px] tracking-[0.18em] text-white/95 hover:text-white uppercase font-medium drop-shadow-sm transition-all duration-300"
             aria-label="Instagram Atmam Aziz"
           >
             <span>Crafted &amp; Developed By</span>
@@ -123,7 +123,7 @@ export default function Footer() {
             href="https://instagram.com/redxugar_"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-wrap items-center justify-center gap-1.5 text-[10px] sm:text-[11px] tracking-[0.2em] text-white/85 hover:text-white uppercase transition-all duration-300"
+            className="group flex flex-wrap items-center justify-center gap-1.5 text-[10px] tracking-[0.2em] text-white/85 hover:text-white uppercase transition-all duration-300"
             aria-label="Instagram Redxugar"
           >
             <span>Visual Design By</span>
@@ -147,7 +147,7 @@ export default function Footer() {
             href="https://instagram.com/potretbyidjoel"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-wrap items-center justify-center gap-1.5 text-[10px] sm:text-[11px] tracking-[0.2em] text-white/85 hover:text-white uppercase transition-all duration-300"
+            className="group flex flex-wrap items-center justify-center gap-1.5 text-[10px] tracking-[0.2em] text-white/85 hover:text-white uppercase transition-all duration-300"
             aria-label="Instagram Potretbyidjoel"
           >
             <span>Photography By</span>
