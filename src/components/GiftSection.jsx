@@ -35,9 +35,9 @@ export default function GiftSection() {
           <div className="w-12 h-[1px] bg-accent/50 mx-auto mt-2 mb-3" />
 
           <p className="text-[11px] text-charcoal/75 max-w-xs mx-auto mb-5 leading-relaxed">
-            Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Dan jika
-            memberi adalah ungkapan tanda kasih Anda, Anda dapat memberi kado secara
-            cashless:
+            Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Dan
+            jika memberi adalah ungkapan tanda kasih Anda, Anda dapat memberi
+            kado secara cashless:
           </p>
         </div>
 
@@ -114,10 +114,7 @@ export default function GiftSection() {
             <button
               type="button"
               onClick={() =>
-                handleCopy(
-                  weddingData.gift.shippingAddress.address,
-                  "shipping"
-                )
+                handleCopy(weddingData.gift.shippingAddress.address, "shipping")
               }
               className="w-full py-2.5 bg-secondary text-primary text-xs font-bold rounded-xl transition-all cursor-pointer text-center block shadow-xs active:scale-98 hover:bg-secondary/90"
             >

@@ -116,26 +116,26 @@ export default function Event() {
 
                 {/* 2. Hierarki Tanggal: Hari -> Angka Tanggal Besar -> Bulan & Tahun */}
                 <div className="flex flex-col items-center my-0.5">
-                  <span className="font-instrument text-base text-[#1e293b] font-normal leading-tight">
+                  <span className="font-instrument text-base text-[#1e293b] font-normal leading-tight tracking-widest">
                     {currentEvent.dayName ? `${currentEvent.dayName},` : ""}
                   </span>
-                  <span className="font-instrument text-5xl text-[#1e293b] font-normal leading-none my-1 tracking-tight">
+                  <span className="font-instrument text-5xl text-[#1e293b] font-normal leading-none my-1 tracking-tight ">
                     {currentEvent.dateNumber ||
                       currentEvent.dateFormatted?.split(" ")[0]}
                   </span>
-                  <span className="font-instrument text-base text-[#1e293b] font-normal leading-tight">
+                  <span className="font-instrument text-base text-[#1e293b] font-normal leading-tight tracking-widest">
                     {currentEvent.monthYear ||
                       currentEvent.dateFormatted?.split(" ").slice(1).join(" ")}
                   </span>
                 </div>
 
                 {/* 3. Waktu Acara */}
-                <p className="font-instrument text-sm text-[#1e293b] font-normal mt-2.5 mb-0.5">
+                <p className="font-instrument text-sm text-[#1e293b] font-normal mt-2.5 mb-0.5 tracking-widest">
                   {currentEvent.time}
                 </p>
 
                 {/* 4. Nama Venue */}
-                <p className="font-instrument text-sm text-[#1e293b] font-normal leading-snug max-w-[280px]">
+                <p className="font-instrument text-sm text-[#1e293b] font-normal leading-snug max-w-[280px] tracking-wide">
                   {currentEvent.venue}
                 </p>
                 <div className="w-16 h-[1px] bg-[#3b5368]/20 my-1" />
