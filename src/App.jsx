@@ -131,11 +131,21 @@ export default function App() {
     };
   }, []);
 
-  // Buka Undangan & Putar Musik
+  // Buka Undangan & Putar Musik + Sinkron Play Video Hero di gesture klik iOS
   const handleOpenInvitation = () => {
     setIsOpen(true);
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "instant" });
+      const heroVid = document.querySelector("#home video");
+      if (heroVid) {
+        try {
+          heroVid.muted = true;
+          heroVid.currentTime = 0;
+        } catch {
+          // Abaikan jika metadata belum siap
+        }
+        heroVid.play().catch(() => {});
+      }
     }
     if (audioRef.current) {
       audioRef.current

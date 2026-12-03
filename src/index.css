@@ -74,6 +74,17 @@ img {
   height: auto;
 }
 
+/* Sembunyikan overlay tombol play bawaan iOS Safari pada video background */
+.bg-video-clean::-webkit-media-controls,
+.bg-video-clean::-webkit-media-controls-panel,
+.bg-video-clean::-webkit-media-controls-play-button,
+.bg-video-clean::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 /* Glassmorphism Card Premium */
 .glass-card {
   background: rgba(252, 250, 247, 0.82);

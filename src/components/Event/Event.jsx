@@ -107,48 +107,48 @@ export default function Event() {
                 ))}
               </div>
 
-              {/* DETAIL ACARA (Hierarki tipografi sesuai desain — Instrument Serif) */}
-              <div className="w-full flex flex-col items-center text-center my-auto font-instrument">
+              {/* DETAIL ACARA (Font serif sama dengan Kisah Cinta Kami) */}
+              <div className="w-full flex flex-col items-center text-center my-auto font-serif">
                 {/* 1. Judul Acara */}
-                <h3 className="font-instrument text-2xl font-normal text-[#1e293b] tracking-wide mb-2">
+                <h3 className="font-serif text-2xl font-medium text-[#1e293b] tracking-wide mb-2">
                   {currentEvent.title}
                 </h3>
 
                 {/* 2. Hierarki Tanggal: Hari -> Angka Tanggal Besar -> Bulan & Tahun */}
                 <div className="flex flex-col items-center my-0.5">
-                  <span className="font-instrument text-base text-[#1e293b] font-normal leading-tight tracking-widest">
+                  <span className="font-serif text-base text-[#1e293b] font-normal leading-tight tracking-widest">
                     {currentEvent.dayName ? `${currentEvent.dayName},` : ""}
                   </span>
-                  <span className="font-instrument text-5xl text-[#1e293b] font-normal leading-none my-1 tracking-tight ">
+                  <span className="font-serif text-5xl text-[#1e293b] font-normal leading-none my-1 tracking-tight ">
                     {currentEvent.dateNumber ||
                       currentEvent.dateFormatted?.split(" ")[0]}
                   </span>
-                  <span className="font-instrument text-base text-[#1e293b] font-normal leading-tight tracking-widest">
+                  <span className="font-serif text-base text-[#1e293b] font-normal leading-tight tracking-widest">
                     {currentEvent.monthYear ||
                       currentEvent.dateFormatted?.split(" ").slice(1).join(" ")}
                   </span>
                 </div>
 
                 {/* 3. Waktu Acara */}
-                <p className="font-instrument text-sm text-[#1e293b] font-normal mt-2.5 mb-0.5 tracking-widest">
+                <p className="font-serif text-sm text-[#1e293b] font-normal mt-2.5 mb-0.5 tracking-widest">
                   {currentEvent.time}
                 </p>
 
                 {/* 4. Nama Venue */}
-                <p className="font-instrument text-sm text-[#1e293b] font-normal leading-snug max-w-[280px] tracking-wide">
+                <p className="font-serif text-sm text-[#1e293b] font-normal leading-snug max-w-[280px] tracking-wide">
                   {currentEvent.venue}
                 </p>
                 <div className="w-16 h-[1px] bg-[#3b5368]/20 my-1" />
                 {/* Alamat Tambahan (Hanya ditampilkan di Resepsi jika ada) */}
                 {activeTab !== 0 && currentEvent.address && (
-                  <p className="font-instrument text-[11px] text-[#475569] mt-1 max-w-[280px] leading-relaxed line-clamp-2">
+                  <p className="font-serif text-[11px] text-[#475569] mt-1 max-w-[280px] leading-relaxed line-clamp-2">
                     {currentEvent.address}
                   </p>
                 )}
 
                 {/* 5. Catatan Khusus (HANYA untuk Akad Nikah, TIDAK digabung dengan Resepsi) */}
                 {activeTab === 0 && currentEvent.note && (
-                  <p className="font-instrument italic text-sm text-[#1e293b] mt-3">
+                  <p className="font-serif italic text-sm text-[#1e293b] mt-3">
                     {currentEvent.note}
                   </p>
                 )}

@@ -15,6 +15,9 @@ export default function Hero({ isPlaying = false }) {
 
     video.muted = true;
     video.defaultMuted = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
 
     const startFromBeginning = () => {
       try {
@@ -84,11 +87,13 @@ export default function Hero({ isPlaying = false }) {
         src={videoSrc}
         muted
         playsInline
+        controls={false}
+        disablePictureInPicture
         preload="auto"
         onTimeUpdate={handleTimeUpdate}
         onEnded={handleEnded}
         poster={weddingData.media.heroVideoPoster || "/video-poster.webp"}
-        className="absolute inset-0 w-full h-full object-cover"
+        className="bg-video-clean absolute inset-0 w-full h-full object-cover"
       />
 
       {/* Indikator Scroll Minimalis */}

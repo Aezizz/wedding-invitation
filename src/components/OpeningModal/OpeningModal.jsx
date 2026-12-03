@@ -31,9 +31,40 @@ export default function OpeningModal({ guestName, onOpen, onCloseComplete }) {
     const video = videoRef.current;
     if (!video) return;
 
-    // Autoplay muted (diperlukan browser policy)
+    // Pastikan atribut HTML muted + playsinline diset eksplisit untuk Safari/WebView
     video.muted = true;
-    video.play().catch(() => {});
+    video.defaultMuted = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+
+    const tryPlay = () => {
+      if (!video || !video.paused) return;
+      video.muted = true;
+      const p = video.play();
+      if (p !== undefined) {
+        p.catch(() => {});
+      }
+    };
+
+    tryPlay();
+
+    // Retry otomatis begitu metadata / frame siap & pada interaksi sentuh pertama jika diblokir browser
+    video.addEventListener("loadedmetadata", tryPlay);
+    video.addEventListener("loadeddata", tryPlay);
+    video.addEventListener("canplay", tryPlay);
+
+    const handleFirstTouch = () => {
+      tryPlay();
+    };
+    window.addEventListener("touchstart", handleFirstTouch, {
+      passive: true,
+      once: true,
+    });
+    window.addEventListener("pointerdown", handleFirstTouch, {
+      passive: true,
+      once: true,
+    });
 
     // Fallback pengaman untuk iOS Safari (misal Low Power Mode memblokir autoplay video):
     // memastikan UI tombol "BUKA UNDANGAN" tetap muncul meski timeupdate tidak berjalan
@@ -59,6 +90,11 @@ export default function OpeningModal({ guestName, onOpen, onCloseComplete }) {
 
     video.addEventListener("timeupdate", handleTimeUpdate);
     return () => {
+      video.removeEventListener("loadedmetadata", tryPlay);
+      video.removeEventListener("loadeddata", tryPlay);
+      video.removeEventListener("canplay", tryPlay);
+      window.removeEventListener("touchstart", handleFirstTouch);
+      window.removeEventListener("pointerdown", handleFirstTouch);
       video.removeEventListener("timeupdate", handleTimeUpdate);
       clearTimeout(timerRef.current);
     };
@@ -84,12 +120,12 @@ export default function OpeningModal({ guestName, onOpen, onCloseComplete }) {
 
   return (
     // =========================================================================
-    // CONTAINER UTAMA: Centered mobile-width overlay (440px) di semua device
+    // CONTAINER UTAMA: Centered mobile-width overlay (440px) full top-to-bottom
     // isClosing → animasi fade-out + scale sebelum unmount
     // =========================================================================
-    <div className="fixed inset-x-0 top-0 h-[100vh] h-[100dvh] z-50 flex justify-center pointer-events-none">
+    <div className="fixed inset-0 z-50 flex justify-center pointer-events-none">
       <div
-        className={`w-full max-w-[440px] h-full relative overflow-hidden pointer-events-auto shadow-[0_0_60px_rgba(0,0,0,0.55)] transition-all duration-700 ease-out ${
+        className={`w-full max-w-[440px] h-full bg-[#152f4b] relative overflow-hidden pointer-events-auto shadow-[0_0_60px_rgba(0,0,0,0.55)] transition-all duration-700 ease-out ${
           isClosing
             ? "opacity-0 scale-105 pointer-events-none"
             : "opacity-100 scale-100"
@@ -104,10 +140,12 @@ export default function OpeningModal({ guestName, onOpen, onCloseComplete }) {
       <video
         ref={videoRef}
         src="/videos/Opening_1.mp4"
-        className="absolute inset-0 w-full h-full object-cover"
+        className="bg-video-clean absolute inset-0 w-full h-full object-cover object-bottom"
         autoPlay
         playsInline
         muted
+        controls={false}
+        disablePictureInPicture
         preload="auto"
       />
 
@@ -116,7 +154,7 @@ export default function OpeningModal({ guestName, onOpen, onCloseComplete }) {
 
       {/* =====================================================================
           KONTEN UI — Muncul pada detik UI_APPEAR_AT_SECOND
-          Posisi: top-[70%] = sekitar 70% dari atas layar
+          Posisi: top-[50%]
           Animasi: fade + slide-up saat showUI = true
       ===================================================================== */}
       <div

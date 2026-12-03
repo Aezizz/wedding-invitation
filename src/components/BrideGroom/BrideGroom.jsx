@@ -106,7 +106,7 @@ export default function BrideGroom() {
             1. HEADING: "Pasangan Mempelai" (Bi-directional Scroll Reveal)
         ===================================================================== */}
         <div className="relative z-20 text-center mt-10 mb-12 reveal-on-scroll">
-          <h2 className="font-serif text-2xl text-[#1e293b] font-medium tracking-wide">
+          <h2 className="font-serif text-3xl text-secondary font-medium tracking-wide">
             Pasangan Mempelai
           </h2>
         </div>
