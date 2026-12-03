@@ -4,24 +4,56 @@ import { weddingData } from "../../data/weddingData";
 export default function Hero({ isPlaying = false }) {
   const videoRef = useRef(null);
 
-  // Batas waktu: putar intro 0 - 8 detik, potong akhir video, lalu loop di detik 6.0 - 8.0
+  // Batas waktu: putar intro 0 - 8 detik, lalu loop di detik 5.0 - 8.0
   const LOOP_START = 5.0;
   const LOOP_END = 8.0;
+  const videoSrc = weddingData.media.heroVideo || "/videos/Opening_2.mp4";
 
   useEffect(() => {
-    if (videoRef.current && isPlaying) {
-      const playPromise = videoRef.current.play();
+    const video = videoRef.current;
+    if (!video || !isPlaying) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+
+    const startFromBeginning = () => {
+      try {
+        video.currentTime = 0;
+      } catch {
+        // Abaikan jika metadata video belum siap
+      }
+      const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise.catch((err) => {
           console.warn("Autoplay video background dicegah oleh browser:", err);
         });
       }
+    };
+
+    const handleCanPlay = () => {
+      if (video.paused) {
+        video.play().catch(() => {});
+      }
+    };
+
+    if (video.readyState >= 1) {
+      startFromBeginning();
+    } else {
+      video.addEventListener("loadedmetadata", startFromBeginning, {
+        once: true,
+      });
     }
+
+    video.addEventListener("canplay", handleCanPlay);
+    return () => {
+      video.removeEventListener("loadedmetadata", startFromBeginning);
+      video.removeEventListener("canplay", handleCanPlay);
+    };
   }, [isPlaying]);
 
   const handleTimeUpdate = (e) => {
     const video = e.target;
-    // Begitu menyentuh detik ke-8, langsung potong dan lompat ke detik ke-6
+    if (!isPlaying) return;
     if (video.currentTime >= LOOP_END) {
       video.currentTime = LOOP_START;
       if (video.paused) {
@@ -30,33 +62,34 @@ export default function Hero({ isPlaying = false }) {
     }
   };
 
+  const handleEnded = (e) => {
+    const video = e.target;
+    if (!isPlaying) return;
+    video.currentTime = LOOP_START;
+    video.play().catch(() => {});
+  };
+
   return (
     <section
       id="home"
       className="min-h-screen min-h-[100dvh] relative w-full flex flex-col items-center justify-end overflow-hidden"
     >
-      {/* 
+      {/*
         Video Background Utama:
-        - Detik 0 s/d 8 diputar sebagai intro.
-        - Detik 8 s/d 10 otomatis terpotong (tidak akan pernah dimainkan).
-        - Setelah detik ke-8, video otomatis melompat ke detik 6 dan loop di rentang 6 - 8 detik.
+        - Hanya mulai play dari detik 0 setelah tombol "BUKA UNDANGAN" diklik (isPlaying = true).
+        - Setelah melewati detik ke-8 (LOOP_END), melompat ke detik ke-5 (LOOP_START) dan looping terus.
       */}
       <video
         ref={videoRef}
-        autoPlay
+        src={videoSrc}
         muted
         playsInline
         preload="auto"
         onTimeUpdate={handleTimeUpdate}
+        onEnded={handleEnded}
         poster={weddingData.media.heroVideoPoster || "/video-poster.webp"}
         className="absolute inset-0 w-full h-full object-cover"
-      >
-        <source
-          src={weddingData.media.heroVideo || "/videos/Opening_2.mp4"}
-          type="video/mp4"
-        />
-        Browser Anda tidak mendukung pemutaran video.
-      </video>
+      />
 
       {/* Indikator Scroll Minimalis */}
       <div className="relative z-10 pb-30 flex flex-col items-center pointer-events-none">
