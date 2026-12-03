@@ -33,7 +33,7 @@ export default function GiftRSVP({
       {/* =========================================================================
           KARANGAN BUNGA PALING ATAS (Tepat setelah batas atas / sebelum teks Gift & Wishes)
       ========================================================================= */}
-      <div className="w-full top-16 max-w-[440px] relative z-20 pointer-events-none select-none top-0 reveal-on-scroll">
+      <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none top-0 reveal-on-scroll">
         <img
           src="/images/Karangan_Bunga_5_top.webp"
           alt="Karangan Bunga Paling Atas"
@@ -205,11 +205,13 @@ export default function GiftRSVP({
           <div className="relative z-10 w-full max-w-[400px] px-3 reveal-on-scroll-zoom">
             <div className="relative w-full">
               {/* Aksesoris Bunga Sudut Kanan Bawah RSVP */}
-              <img
-                src="/images/Karangan Bunga_3.webp"
-                alt="Bunga Sudut Bawah RSVP"
-                className="absolute -bottom-45 -right-23 w-60 z-30 pointer-events-none select-none animate-sway-flower-br reveal-on-scroll-right" //animate-sway-flower-br
-              />
+              <div className="absolute -bottom-45 -right-23 w-60 z-30 pointer-events-none select-none reveal-on-scroll-right reveal-delay-4">
+                <img
+                  src="/images/Karangan Bunga_3.webp"
+                  alt="Bunga Sudut Bawah RSVP"
+                  className="w-full h-auto block animate-sway-flower-br"
+                />
+              </div>
 
               {/* Frame dekoratif Frame_2-1.webp */}
               <img
