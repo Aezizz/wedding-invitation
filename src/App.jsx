@@ -166,7 +166,14 @@ export default function App() {
     const payload = { ...form, name: lockedName };
     setSubmittingRSVP(true);
     const result = await submitRSVP(payload);
-    const newEntry = {
+    setSubmittingRSVP(false);
+
+    if (!result?.success) {
+      alert(result?.message || "Gagal mengirim ucapan. Mohon coba lagi.");
+      return;
+    }
+
+    const newEntry = result.rsvp || {
       name: lockedName,
       attendance: form.attendance,
       message: form.message.trim(),
@@ -179,7 +186,6 @@ export default function App() {
       attendance: "Hadir",
       message: "",
     });
-    setSubmittingRSVP(false);
     setRsvpTab("comments");
     alert(
       result?.message || "Terima kasih atas doa dan konfirmasi kehadiran Anda!",
