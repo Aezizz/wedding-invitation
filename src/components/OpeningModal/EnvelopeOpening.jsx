@@ -23,9 +23,9 @@ const EnvelopeOpening = ({ onOpen }) => {
       {/* Konten */}
       <div className="relative z-10 flex flex-col items-center">
         <h1 className="font-serif text-4xl text-white mb-8 font-medium flex flex-col items-center gap-1 capitalize">
-          <span>Resky</span>
+          <span>Rama</span>
           <span className="text-3xl my-1">&</span>
-          <span>Hana</span>
+          <span>Apsari</span>
         </h1>
 
         <button

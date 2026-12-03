@@ -72,7 +72,7 @@ export const weddingData = {
       mapsUrl: "https://maps.app.goo.gl/jdomYHgHJUTFQqxaA",
       note: "Note : Khusus Keluarga",
       calendarLink:
-        "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+Nikah+Resky+%26+Hana&dates=20261220T010000Z/20261220T030000Z&details=Pernikahan+Resky+%26+Hana&location=Masjid+Agung+Baiturrahman",
+        "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+Nikah+Rama+%26+Apsari&dates=20261220T010000Z/20261220T030000Z&details=Akad+Nikah+Rama+%26+Apsari&location=Masjid+Jami+An-nur,+Jl.+Bella+Casa+Residence,+Depok",
     },
     resepsi: {
       number: "02",
@@ -87,7 +87,7 @@ export const weddingData = {
         "Jl. Bella Casa Residence, Tirtajaya, Kec. Sukmajaya, Kota Depok, Jawa Barat 16412",
       mapsUrl: "https://maps.app.goo.gl/dZn6xc3L8T6UR8Az6",
       calendarLink:
-        "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi+Pernikahan+Resky+%26+Hana&dates=20261220T040000Z/20261220T090000Z&details=Resepsi+Pernikahan+Resky+%26+Hana&location=Gedung+Kencana+Ballroom",
+        "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi+Pernikahan+Rama+%26+Apsari&dates=20261220T040000Z/20261220T060000Z&details=Resepsi+Pernikahan+Rama+%26+Apsari&location=Masjid+Jami+An-nur,+Jl.+Bella+Casa+Residence,+Depok",
     },
   },
 

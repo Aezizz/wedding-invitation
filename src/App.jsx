@@ -53,21 +53,7 @@ export default function App() {
     message: "",
   });
   const [submittingRSVP, setSubmittingRSVP] = useState(false);
-  const [comments, setComments] = useState([
-    {
-      name: "Atmam Aziez",
-      attendance: "Hadir",
-      message: "Selamat ya Resky & Hana! Semoga sakinah mawaddah warahmah.",
-      created_at: new Date().toISOString(),
-    },
-    {
-      name: "Budi & Keluarga",
-      attendance: "Hadir",
-      message:
-        "Barakallahu lakuma wa baraka alaikuma wa jama'a bainakuma fii khair. Lancar sampai hari H!",
-      created_at: new Date(Date.now() - 3600000).toISOString(),
-    },
-  ]);
+  const [comments, setComments] = useState([]);
 
   const audioRef = useRef(null);
   const activeSection = useScrollSpy([

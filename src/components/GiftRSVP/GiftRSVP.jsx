@@ -333,30 +333,39 @@ export default function GiftRSVP({
                 {/* TAB 2: Doa Tamu */}
                 {rsvpTab === "comments" && (
                   <div className="w-full max-h-[200px] overflow-y-auto text-left flex flex-col gap-2 pr-0.5 my-auto">
-                    {comments.map((c, i) => (
-                      <div
-                        key={i}
-                        className="p-3 bg-white/80 backdrop-blur-sm border border-[#3b5368]/15 rounded-xl text-xs shadow-xs"
-                      >
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="font-semibold text-[#1e293b] text-[11px]">
-                            {c.name}
-                          </span>
-                          <span
-                            className={`text-[8px] font-bold px-2 py-0.5 rounded-full ${
-                              c.attendance === "Hadir"
-                                ? "bg-[#3b5368]/10 text-[#3b5368] border border-[#3b5368]/20"
-                                : "bg-[#c49d48]/15 text-[#8b6a2e] border border-[#c49d48]/25"
-                            }`}
-                          >
-                            {c.attendance}
-                          </span>
-                        </div>
-                        <p className="text-[#475569] leading-relaxed text-[10px]">
-                          "{c.message}"
+                    {comments.length === 0 ? (
+                      <div className="p-4 bg-white/75 backdrop-blur-sm border border-[#3b5368]/15 rounded-xl text-center shadow-xs">
+                        <p className="text-[#475569] text-[11px] leading-relaxed">
+                          Belum ada ucapan doa. Jadilah yang pertama mengirimkan
+                          doa restu untuk Rama &amp; Apsari.
                         </p>
                       </div>
-                    ))}
+                    ) : (
+                      comments.map((c, i) => (
+                        <div
+                          key={i}
+                          className="p-3 bg-white/80 backdrop-blur-sm border border-[#3b5368]/15 rounded-xl text-xs shadow-xs"
+                        >
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="font-semibold text-[#1e293b] text-[11px]">
+                              {c.name}
+                            </span>
+                            <span
+                              className={`text-[8px] font-bold px-2 py-0.5 rounded-full ${
+                                c.attendance === "Hadir"
+                                  ? "bg-[#3b5368]/10 text-[#3b5368] border border-[#3b5368]/20"
+                                  : "bg-[#c49d48]/15 text-[#8b6a2e] border border-[#c49d48]/25"
+                              }`}
+                            >
+                              {c.attendance}
+                            </span>
+                          </div>
+                          <p className="text-[#475569] leading-relaxed text-[10px]">
+                            "{c.message}"
+                          </p>
+                        </div>
+                      ))
+                    )}
                   </div>
                 )}
               </div>
