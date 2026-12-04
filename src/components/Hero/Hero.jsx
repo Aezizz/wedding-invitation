@@ -93,7 +93,7 @@ export default function Hero({ isPlaying = false }) {
         onTimeUpdate={handleTimeUpdate}
         onEnded={handleEnded}
         poster={weddingData.media.heroVideoPoster || "/video-poster.webp"}
-        className="bg-video-clean absolute inset-0 w-full h-full object-cover"
+        className="bg-video-clean pointer-events-none absolute inset-0 w-full h-full object-cover"
       />
 
       {/* Indikator Scroll Minimalis */}

@@ -140,7 +140,7 @@ export default function OpeningModal({ guestName, onOpen, onCloseComplete }) {
       <video
         ref={videoRef}
         src="/videos/Opening_1.mp4"
-        className="bg-video-clean absolute inset-0 w-full h-full object-cover object-bottom"
+        className="bg-video-clean pointer-events-none absolute inset-0 w-full h-full object-cover object-bottom"
         autoPlay
         playsInline
         muted
