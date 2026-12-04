@@ -150,7 +150,7 @@ export default function BrideGroom() {
             <img
               src="/images/Aksesoris_2.webp"
               alt="Janur Kuning"
-              className="absolute -top-40 -right-48 w-100 z-30 pointer-events-none select-none reveal-on-scroll-zoom reveal-delay-5"
+              className="absolute -top-49 -right-48 w-100 z-30 pointer-events-none select-none reveal-on-scroll-zoom reveal-delay-5"
             />
 
             {/* Base Frame: Frame_4_crop.webp */}
