@@ -113,9 +113,11 @@ export default async function handler(req, res) {
     const sheetsWebhookUrl =
       process.env.GOOGLE_SHEETS_WEBHOOK_URL ||
       process.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL;
+    let sheetSynced = false;
+    let sheetStatus = null;
     if (sheetsWebhookUrl) {
       try {
-        await fetch(sheetsWebhookUrl.trim(), {
+        const sheetRes = await fetch(sheetsWebhookUrl.trim(), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           redirect: "follow",
@@ -129,6 +131,9 @@ export default async function handler(req, res) {
             message: baseRecord.message,
           }),
         });
+        sheetStatus = sheetRes.status;
+        sheetSynced = sheetRes.ok;
+        console.log("[RSVP Google Sheets]:", sheetRes.status);
       } catch (sheetErr) {
         console.warn("[RSVP Google Sheets Error]:", sheetErr);
       }
@@ -137,6 +142,9 @@ export default async function handler(req, res) {
     return res.status(200).json({
       success: true,
       message: "Terima kasih atas doa dan konfirmasinya!",
+      sheetSynced,
+      sheetStatus,
+      hasSheetEnv: Boolean(sheetsWebhookUrl),
       rsvp: Array.isArray(saved) && saved[0] ? saved[0] : fullRecord,
     });
   } catch (err) {
