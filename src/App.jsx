@@ -46,10 +46,18 @@ export default function App() {
   const [activeLightbox, setActiveLightbox] = useState(null);
   const [rsvpTab, setRsvpTab] = useState("form");
 
-  // Form States untuk RSVP (otomatis terisi nama tamu yang terdaftar)
+  const defaultMaxPax =
+    typeof guestData?.maxPax === "number" && guestData.maxPax > 0
+      ? guestData.maxPax
+      : /(&|partner|keluarga)/i.test(guestData?.name || "")
+        ? 2
+        : 1;
+
+  // Form States untuk RSVP (otomatis terisi nama tamu & kuota pax yang terdaftar)
   const [form, setForm] = useState({
     name: guestData ? guestData.name : "",
-    attendance: "Hadir",
+    attendance: "hadir",
+    pax: defaultMaxPax,
     message: "",
   });
   const [submittingRSVP, setSubmittingRSVP] = useState(false);
@@ -163,7 +171,18 @@ export default function App() {
       return alert("Mohon lengkapi nama dan ucapan Anda!");
     }
 
-    const payload = { ...form, name: lockedName };
+    const isAttending = form.attendance === "hadir";
+    const finalPax = isAttending ? Number(form.pax) || defaultMaxPax : 0;
+    const payload = {
+      timestamp: new Date().toISOString(),
+      slug: guestData?.slug || "",
+      side: guestData?.side || "",
+      name: lockedName,
+      attendance: isAttending ? "Hadir" : "Tidak Hadir",
+      pax: finalPax,
+      message: form.message.trim(),
+    };
+
     setSubmittingRSVP(true);
     const result = await submitRSVP(payload);
     setSubmittingRSVP(false);
@@ -173,17 +192,34 @@ export default function App() {
       return;
     }
 
+    // Tujuan 2: Google Sheets Realtime Webhook (non-blocking, tidak gagalkan submit utama)
+    const sheetsWebhookUrl = import.meta.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL;
+    if (sheetsWebhookUrl) {
+      try {
+        await fetch(sheetsWebhookUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload),
+        });
+      } catch (err) {
+        console.warn("Google Sheets webhook gagal:", err);
+      }
+    }
+
     const newEntry = result.rsvp || {
       name: lockedName,
-      attendance: form.attendance,
-      message: form.message.trim(),
-      created_at: new Date().toISOString(),
+      attendance: payload.attendance,
+      pax: finalPax,
+      message: payload.message,
+      created_at: payload.timestamp,
     };
 
     setComments([newEntry, ...comments]);
     setForm({
       name: guestName !== "Tamu Undangan" ? guestName : "",
-      attendance: "Hadir",
+      attendance: "hadir",
+      pax: defaultMaxPax,
       message: "",
     });
     setRsvpTab("comments");
@@ -472,6 +508,7 @@ export default function App() {
                   Komponen: src/components/GiftRSVP/GiftRSVP.jsx
               ========================================================================= */}
               <GiftRSVP
+                guestData={guestData}
                 form={form}
                 setForm={setForm}
                 rsvpTab={rsvpTab}

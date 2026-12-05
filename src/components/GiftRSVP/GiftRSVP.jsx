@@ -1,7 +1,19 @@
 import { useState } from "react";
 import { weddingData } from "../../data/weddingData";
 
+function resolveMaxPax(guestData, fallbackName = "") {
+  if (typeof guestData?.maxPax === "number" && guestData.maxPax > 0) {
+    return guestData.maxPax;
+  }
+  const rawName = guestData?.name || fallbackName || "";
+  if (/(&|partner|keluarga)/i.test(rawName)) {
+    return 2;
+  }
+  return 1;
+}
+
 export default function GiftRSVP({
+  guestData,
   form,
   setForm,
   rsvpTab,
@@ -10,6 +22,7 @@ export default function GiftRSVP({
   submittingRSVP,
   handleRSVPSubmit,
 }) {
+  const maxPax = resolveMaxPax(guestData, form?.name);
   const [copiedField, setCopiedField] = useState(null);
   const [activeGiftTab, setActiveGiftTab] = useState("direct");
 
@@ -281,24 +294,62 @@ export default function GiftRSVP({
                       />
                     </div>
 
-                    {/* Kehadiran */}
+                    {/* Kehadiran & Jumlah Tamu (2 Dropdown Berdampingan) */}
                     <div>
                       <label className="text-[9px] font-semibold uppercase text-[#475569] tracking-wider block mb-0.5">
                         Konfirmasi Kehadiran
                       </label>
-                      <select
-                        className="w-full px-3 py-2 bg-white/80 border border-[#3b5368]/20 rounded-lg focus:outline-none focus:border-[#3b5368] text-[11px] text-[#1e293b]"
-                        value={form.attendance}
-                        onChange={(e) =>
-                          setForm({ ...form, attendance: e.target.value })
-                        }
-                      >
-                        <option value="Hadir">🎉 Insya Allah Hadir</option>
-                        <option value="Tidak Hadir">
-                          🙏 Mohon Maaf Belum Bisa
-                        </option>
-                        <option value="Masih Ragu">⏳ Belum Pasti</option>
-                      </select>
+                      <div className="grid grid-cols-2 gap-2.5">
+                        {/* Dropdown Kiri: Status Kehadiran */}
+                        <select
+                          className="w-full px-2.5 py-1.5 bg-white/80 border border-[#3b5368]/20 rounded-lg focus:outline-none focus:border-[#3b5368] text-base text-[#1e293b]"
+                          value={form.attendance}
+                          onChange={(e) => {
+                            const nextStatus = e.target.value;
+                            setForm({
+                              ...form,
+                              attendance: nextStatus,
+                              pax: nextStatus === "hadir" ? maxPax : 0,
+                            });
+                          }}
+                        >
+                          <option value="hadir">Hadir</option>
+                          <option value="tidak_hadir">Tidak Hadir</option>
+                        </select>
+
+                        {/* Dropdown Kanan: Jumlah Person sesuai kuota maxPax */}
+                        <select
+                          disabled={form.attendance === "tidak_hadir"}
+                          className={`w-full px-2.5 py-1.5 bg-white/80 border border-[#3b5368]/20 rounded-lg focus:outline-none focus:border-[#3b5368] text-base text-[#1e293b] transition-opacity ${
+                            form.attendance === "tidak_hadir"
+                              ? "opacity-50 cursor-not-allowed"
+                              : ""
+                          }`}
+                          value={
+                            form.attendance === "tidak_hadir"
+                              ? 0
+                              : form.pax || maxPax
+                          }
+                          onChange={(e) =>
+                            setForm({
+                              ...form,
+                              pax: Number(e.target.value),
+                            })
+                          }
+                        >
+                          {form.attendance === "tidak_hadir" ? (
+                            <option value={0}>0 Person</option>
+                          ) : (
+                            Array.from({ length: maxPax }, (_, i) => i + 1).map(
+                              (num) => (
+                                <option key={num} value={num}>
+                                  {num} Person
+                                </option>
+                              ),
+                            )
+                          )}
+                        </select>
+                      </div>
                     </div>
 
                     {/* Ucapan */}

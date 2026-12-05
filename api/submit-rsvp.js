@@ -22,7 +22,7 @@ export default async function handler(req, res) {
     }
   }
 
-  const { name, attendance, message } = body || {};
+  const { name, attendance, pax, side, message, timestamp } = body || {};
   if (!name || !message) {
     return res.status(400).json({ message: "Nama dan ucapan wajib diisi" });
   }
@@ -38,15 +38,28 @@ export default async function handler(req, res) {
   }
 
   const supabaseUrl = formatSupabaseUrl(rawUrl);
-  const newRecord = {
+  const attendanceLabel =
+    attendance === "hadir"
+      ? "Hadir"
+      : attendance === "tidak_hadir"
+        ? "Tidak Hadir"
+        : attendance || "Hadir";
+
+  const baseRecord = {
     name: name.trim().slice(0, 60),
-    attendance: attendance || "Hadir",
+    attendance: attendanceLabel,
     message: message.trim().slice(0, 500),
-    created_at: new Date().toISOString(),
+    created_at: timestamp || new Date().toISOString(),
+  };
+
+  const fullRecord = {
+    ...baseRecord,
+    pax: Number.isFinite(Number(pax)) ? Number(pax) : 1,
+    side: side ? String(side).slice(0, 20) : null,
   };
 
   try {
-    const response = await fetch(`${supabaseUrl}/rest/v1/rsvps`, {
+    let response = await fetch(`${supabaseUrl}/rest/v1/rsvps`, {
       method: "POST",
       headers: {
         apikey: supabaseKey,
@@ -54,8 +67,36 @@ export default async function handler(req, res) {
         "Content-Type": "application/json",
         Prefer: "return=representation",
       },
-      body: JSON.stringify(newRecord),
+      body: JSON.stringify(fullRecord),
     });
+
+    // Fallback aman jika kolom pax / side belum ditambahkan di skema tabel Supabase
+    if (!response.ok) {
+      const errBody = await response.text();
+      if (
+        response.status === 400 &&
+        (errBody.includes("pax") ||
+          errBody.includes("side") ||
+          errBody.includes("column"))
+      ) {
+        response = await fetch(`${supabaseUrl}/rest/v1/rsvps`, {
+          method: "POST",
+          headers: {
+            apikey: supabaseKey,
+            Authorization: `Bearer ${supabaseKey}`,
+            "Content-Type": "application/json",
+            Prefer: "return=representation",
+          },
+          body: JSON.stringify(baseRecord),
+        });
+      } else {
+        console.warn("[RSVP Supabase Error]:", response.status, errBody);
+        return res.status(502).json({
+          success: false,
+          message: "Gagal menyimpan ucapan ke database.",
+        });
+      }
+    }
 
     if (!response.ok) {
       const errBody = await response.text();
@@ -70,7 +111,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       success: true,
       message: "Terima kasih atas doa dan konfirmasinya!",
-      rsvp: Array.isArray(saved) && saved[0] ? saved[0] : newRecord,
+      rsvp: Array.isArray(saved) && saved[0] ? saved[0] : fullRecord,
     });
   } catch (err) {
     console.warn("[RSVP Supabase Error]:", err);
