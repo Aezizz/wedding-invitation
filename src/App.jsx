@@ -192,21 +192,6 @@ export default function App() {
       return;
     }
 
-    // Tujuan 2: Google Sheets Realtime Webhook (non-blocking, tidak gagalkan submit utama)
-    const sheetsWebhookUrl = import.meta.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL;
-    if (sheetsWebhookUrl) {
-      try {
-        await fetch(sheetsWebhookUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload),
-        });
-      } catch (err) {
-        console.warn("Google Sheets webhook gagal:", err);
-      }
-    }
-
     const newEntry = result.rsvp || {
       name: lockedName,
       attendance: payload.attendance,

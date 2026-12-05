@@ -22,7 +22,7 @@ export default async function handler(req, res) {
     }
   }
 
-  const { name, attendance, pax, side, message, timestamp } = body || {};
+  const { name, attendance, pax, side, slug, message, timestamp } = body || {};
   if (!name || !message) {
     return res.status(400).json({ message: "Nama dan ucapan wajib diisi" });
   }
@@ -108,6 +108,32 @@ export default async function handler(req, res) {
     }
 
     const saved = await response.json();
+
+    // Tujuan 2: Kirim ke Google Sheets Webhook dari server (bebas CORS & adblocker browser)
+    const sheetsWebhookUrl =
+      process.env.GOOGLE_SHEETS_WEBHOOK_URL ||
+      process.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL;
+    if (sheetsWebhookUrl) {
+      try {
+        await fetch(sheetsWebhookUrl.trim(), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          redirect: "follow",
+          body: JSON.stringify({
+            timestamp: baseRecord.created_at,
+            slug: slug || "",
+            side: fullRecord.side || "",
+            name: baseRecord.name,
+            attendance: attendanceLabel,
+            pax: fullRecord.pax,
+            message: baseRecord.message,
+          }),
+        });
+      } catch (sheetErr) {
+        console.warn("[RSVP Google Sheets Error]:", sheetErr);
+      }
+    }
+
     return res.status(200).json({
       success: true,
       message: "Terima kasih atas doa dan konfirmasinya!",
