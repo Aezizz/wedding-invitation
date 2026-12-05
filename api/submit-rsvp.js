@@ -110,14 +110,18 @@ export default async function handler(req, res) {
     const saved = await response.json();
 
     // Tujuan 2: Kirim ke Google Sheets Webhook dari server (bebas CORS & adblocker browser)
-    const sheetsWebhookUrl =
+    const rawWebhookUrl =
       process.env.GOOGLE_SHEETS_WEBHOOK_URL ||
       process.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL;
+    const sheetsWebhookUrl = rawWebhookUrl
+      ? rawWebhookUrl.trim().replace(/^["']|["']$/g, "")
+      : "";
     let sheetSynced = false;
     let sheetStatus = null;
+    let sheetError = null;
     if (sheetsWebhookUrl) {
       try {
-        const sheetRes = await fetch(sheetsWebhookUrl.trim(), {
+        const sheetRes = await fetch(sheetsWebhookUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           redirect: "follow",
@@ -135,7 +139,8 @@ export default async function handler(req, res) {
         sheetSynced = sheetRes.ok;
         console.log("[RSVP Google Sheets]:", sheetRes.status);
       } catch (sheetErr) {
-        console.warn("[RSVP Google Sheets Error]:", sheetErr);
+        sheetError = sheetErr?.message || String(sheetErr);
+        console.warn("[RSVP Google Sheets Error]:", sheetError);
       }
     }
 
@@ -144,6 +149,7 @@ export default async function handler(req, res) {
       message: "Terima kasih atas doa dan konfirmasinya!",
       sheetSynced,
       sheetStatus,
+      sheetError,
       hasSheetEnv: Boolean(sheetsWebhookUrl),
       rsvp: Array.isArray(saved) && saved[0] ? saved[0] : fullRecord,
     });
