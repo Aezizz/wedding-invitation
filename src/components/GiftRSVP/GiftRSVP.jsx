@@ -23,6 +23,7 @@ export default function GiftRSVP({
   handleRSVPSubmit,
 }) {
   const maxPax = resolveMaxPax(guestData, form?.name);
+  const isFamilyGuest = /keluarga/i.test(guestData?.name || form?.name || "");
   const [copiedField, setCopiedField] = useState(null);
   const [activeGiftTab, setActiveGiftTab] = useState("direct");
 
@@ -339,6 +340,8 @@ export default function GiftRSVP({
                         >
                           {form.attendance === "tidak_hadir" ? (
                             <option value={0}>0 Person</option>
+                          ) : isFamilyGuest ? (
+                            <option value={1}>Keluarga</option>
                           ) : (
                             Array.from({ length: maxPax }, (_, i) => i + 1).map(
                               (num) => (
