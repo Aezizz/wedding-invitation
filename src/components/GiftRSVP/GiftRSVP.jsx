@@ -303,7 +303,7 @@ export default function GiftRSVP({
                       <div className="grid grid-cols-2 gap-2.5">
                         {/* Dropdown Kiri: Status Kehadiran */}
                         <select
-                          className="w-full px-2.5 py-1.5 bg-white/80 border border-[#3b5368]/20 rounded-lg focus:outline-none focus:border-[#3b5368] text-base text-[#1e293b]"
+                          className="font-serif w-full px-2.5 py-1.5 bg-white/80 border border-[#3b5368]/20 rounded-lg focus:outline-none focus:border-[#3b5368] text-base text-[#1e293b]"
                           value={form.attendance}
                           onChange={(e) => {
                             const nextStatus = e.target.value;
@@ -321,7 +321,7 @@ export default function GiftRSVP({
                         {/* Dropdown Kanan: Jumlah Person sesuai kuota maxPax */}
                         <select
                           disabled={form.attendance === "tidak_hadir"}
-                          className={`w-full px-2.5 py-1.5 bg-white/80 border border-[#3b5368]/20 rounded-lg focus:outline-none focus:border-[#3b5368] text-base text-[#1e293b] transition-opacity ${
+                          className={`font-serif w-full px-2.5 py-1.5 bg-white/80 border border-[#3b5368]/20 rounded-lg focus:outline-none focus:border-[#3b5368] text-base text-[#1e293b] transition-opacity ${
                             form.attendance === "tidak_hadir"
                               ? "opacity-50 cursor-not-allowed"
                               : ""
