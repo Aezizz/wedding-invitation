@@ -65,7 +65,7 @@ export const weddingData = {
       dateNumber: "20",
       monthYear: "Desember 2026",
       dateFormatted: "20 Desember 2026",
-      time: "08.00 - 10.00",
+      time: "08.00 - 10.00 WIB",
       venue: "Masjid Jami An-nur",
       address:
         "Jl. Bella Casa Residence, Tirtajaya, Kec. Sukmajaya, Kota Depok, Jawa Barat 16412",

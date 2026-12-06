@@ -62,7 +62,7 @@ export default function Event() {
         </div>
 
         {/* JUDUL SECTION: Akad & Resepsi */}
-        <div className="relative z-20 text-center pt-2 pb-5 px-4 reveal-on-scroll">
+        <div className="relative z-20 text-center -top-10 pt-1 px-4 reveal-on-scroll">
           <h2 className="font-serif text-3xl text-secondary font-medium tracking-wide">
             Akad &amp; Resepsi
           </h2>
