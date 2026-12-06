@@ -163,9 +163,10 @@ export default function App() {
     }
   };
 
-  // Submit RSVP & Ucapan (nama dikunci sesuai nama tamu undangan)
+  // Submit RSVP & Ucapan (nama dikunci sesuai nama tamu undangan, cegah double-submit)
   const handleRSVPSubmit = async (e) => {
     e.preventDefault();
+    if (submittingRSVP) return;
     const lockedName = guestData ? guestData.name : form.name.trim();
     if (!lockedName || !form.message.trim()) {
       return alert("Mohon lengkapi nama dan ucapan Anda!");

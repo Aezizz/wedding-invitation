@@ -59,6 +59,26 @@ export default async function handler(req, res) {
   };
 
   try {
+    // Cek duplikat (nama + pesan sama persis) sebelum insert agar tidak spam ke Supabase & Sheets
+    const dupCheckUrl = `${supabaseUrl}/rest/v1/rsvps?select=id,name,attendance,message,created_at&name=eq.${encodeURIComponent(baseRecord.name)}&message=eq.${encodeURIComponent(baseRecord.message)}&limit=1`;
+    const dupRes = await fetch(dupCheckUrl, {
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+      },
+    });
+    if (dupRes.ok) {
+      const existing = await dupRes.json();
+      if (Array.isArray(existing) && existing.length > 0) {
+        return res.status(200).json({
+          success: true,
+          duplicate: true,
+          message: "Ucapan Anda sudah tercatat. Terima kasih!",
+          rsvp: existing[0],
+        });
+      }
+    }
+
     let response = await fetch(`${supabaseUrl}/rest/v1/rsvps`, {
       method: "POST",
       headers: {

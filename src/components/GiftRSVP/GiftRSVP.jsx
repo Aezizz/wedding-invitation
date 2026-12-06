@@ -24,6 +24,17 @@ export default function GiftRSVP({
 }) {
   const maxPax = resolveMaxPax(guestData, form?.name);
   const isFamilyGuest = /keluarga/i.test(guestData?.name || form?.name || "");
+
+  // Filter duplikat ucapan (nama + isi pesan sama persis) agar tidak tampil ganda di frontend
+  const uniqueComments = [];
+  const seenComments = new Set();
+  for (const c of comments) {
+    const key = `${(c.name || "").trim().toLowerCase()}|${(c.message || "").trim().toLowerCase()}`;
+    if (!seenComments.has(key)) {
+      seenComments.add(key);
+      uniqueComments.push(c);
+    }
+  }
   const [copiedField, setCopiedField] = useState(null);
   const [activeGiftTab, setActiveGiftTab] = useState("direct");
 
@@ -257,7 +268,7 @@ export default function GiftRSVP({
                 <div className="flex gap-2 w-full max-w-[260px] justify-center mb-2">
                   {[
                     { key: "form", label: "✍️ Kirim Ucapan" },
-                    { key: "comments", label: `💌 Doa (${comments.length})` },
+                    { key: "comments", label: `💌 Doa (${uniqueComments.length})` },
                   ].map((tab) => (
                     <button
                       key={tab.key}
@@ -387,7 +398,7 @@ export default function GiftRSVP({
                 {/* TAB 2: Doa Tamu */}
                 {rsvpTab === "comments" && (
                   <div className="w-full max-h-[200px] overflow-y-auto text-left flex flex-col gap-2 pr-0.5 my-auto">
-                    {comments.length === 0 ? (
+                    {uniqueComments.length === 0 ? (
                       <div className="p-4 bg-white/75 backdrop-blur-sm border border-[#3b5368]/15 rounded-xl text-center shadow-xs">
                         <p className="text-[#475569] text-[11px] leading-relaxed">
                           Belum ada ucapan doa. Jadilah yang pertama mengirimkan
@@ -395,7 +406,7 @@ export default function GiftRSVP({
                         </p>
                       </div>
                     ) : (
-                      comments.map((c, i) => (
+                      uniqueComments.map((c, i) => (
                         <div
                           key={i}
                           className="p-3 bg-white/80 backdrop-blur-sm border border-[#3b5368]/15 rounded-xl text-xs shadow-xs"
