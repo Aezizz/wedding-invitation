@@ -48,19 +48,25 @@ export default function Event() {
       </div>
 
       {/* =========================================================================
-          2. RANGKAIAN ACARA: Karangan Bunga Atas + Frame Card
+          2. RANGKAIAN ACARA: Karangan Bunga Atas + Judul + Frame Card
       ========================================================================= */}
-      <div className="relative w-full flex flex-col items-center pb-20">
-        {/* KARANGAN BUNGA ATAS
-            -mb-18 = overlap ke bawah agar nempel ke frame
-            w-full max-w-[440px] = lebar garland (ubah max-w untuk resize) */}
-        <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none -mb-18 top-0 reveal-on-scroll">
+      <div className="relative w-full flex flex-col items-center pb-24">
+        {/* KARANGAN BUNGA ATAS */}
+        <div className="w-full max-w-[440px] relative z-20 pointer-events-none select-none top-0 reveal-on-scroll">
           <img
             src="/images/Karangan_Bunga_5_top.webp"
             alt="Karangan Bunga Atas"
             className="w-full h-auto block animate-sway-garland"
             draggable="false"
           />
+        </div>
+
+        {/* JUDUL SECTION: Akad & Resepsi */}
+        <div className="relative z-20 text-center pt-2 pb-5 px-4 reveal-on-scroll">
+          <h2 className="font-serif text-3xl text-secondary font-medium tracking-wide">
+            Akad &amp; Resepsi
+          </h2>
+          <div className="w-12 h-[1px] bg-accent/50 mx-auto mt-2" />
         </div>
 
         {/* FRAME CARD CONTAINER
