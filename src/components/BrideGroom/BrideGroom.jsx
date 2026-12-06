@@ -193,7 +193,11 @@ export default function BrideGroom() {
 
                 {/* 3b. Info Orang Tua */}
                 <p className="font-serif text-[11px] text-[#334155] leading-relaxed max-w-xs reveal-on-scroll reveal-delay-3">
-                  Putra pertama dari {groom.fatherName} dan {groom.motherName}
+                  Putra pertama dari
+                  <br />
+                  {groom.fatherName} dan
+                  <br />
+                  {groom.motherName}
                 </p>
 
                 {/* 3d. Instagram Pill Badge */}
@@ -281,7 +285,11 @@ export default function BrideGroom() {
 
                 {/* 3b. Info Orang Tua */}
                 <p className="font-serif text-[11px] text-[#334155] leading-relaxed max-w-xs reveal-on-scroll reveal-delay-3">
-                  Putri pertama dari {bride.fatherName} dan {bride.motherName}
+                  Putri pertama dari
+                  <br />
+                  {bride.fatherName} dan
+                  <br />
+                  {bride.motherName}
                 </p>
 
                 {/* 3c. Turut Mengundang */}

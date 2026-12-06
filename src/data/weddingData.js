@@ -143,34 +143,8 @@ export const weddingData = {
       url: "/images/FotoPrewed_21.webp",
     },
     {
-      type: "duo",
-      photos: [
-        {
-          url: "/images/FotoPrewed_14.webp",
-        },
-        {
-          url: "/images/FotoPrewed_24.webp",
-        },
-      ],
-    },
-    {
       type: "single",
       url: "/images/FotoPrewed_4.webp",
-    },
-    {
-      type: "single",
-      url: "/images/FotoPrewed_25.webp",
-    },
-    {
-      type: "duo",
-      photos: [
-        {
-          url: "/images/FotoPrewed_17.webp",
-        },
-        {
-          url: "/images/FotoPrewed_28.webp",
-        },
-      ],
     },
     {
       type: "single",
