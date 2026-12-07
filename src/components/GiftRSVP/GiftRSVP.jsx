@@ -23,7 +23,10 @@ export default function GiftRSVP({
   handleRSVPSubmit,
 }) {
   const maxPax = resolveMaxPax(guestData, form?.name);
-  const isFamilyGuest = /keluarga/i.test(guestData?.name || form?.name || "");
+  const guestDisplayName = guestData?.name || form?.name || "";
+  const isFamilyGuest = /keluarga/i.test(guestDisplayName);
+  const isTeamGuest = /\bteam\b/i.test(guestDisplayName);
+  const isLargeGroup = !isFamilyGuest && !isTeamGuest && maxPax > 10;
 
   // Filter duplikat ucapan (nama + isi pesan sama persis) agar tidak tampil ganda di frontend
   const uniqueComments = [];
@@ -351,8 +354,10 @@ export default function GiftRSVP({
                         >
                           {form.attendance === "tidak_hadir" ? (
                             <option value={0}>0 Person</option>
-                          ) : isFamilyGuest ? (
+                          ) : isFamilyGuest || isLargeGroup ? (
                             <option value={1}>Keluarga</option>
+                          ) : isTeamGuest ? (
+                            <option value={1}>Team</option>
                           ) : (
                             Array.from({ length: maxPax }, (_, i) => i + 1).map(
                               (num) => (
