@@ -177,7 +177,7 @@ export const weddingData = {
       },
       {
         bankName: "Mandiri",
-        accountNumber: "1660004083407",
+        accountNumber: "1660004083507",
         accountHolder: "Apsari Dita Indah Ra",
         logo: "🏦",
       },
